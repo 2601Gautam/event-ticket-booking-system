@@ -3,8 +3,8 @@
 | Phase | Status | Evidence |
 |---|---|---|
 | 1. In-memory engine | Merged and tagged v0.1.0 | Event and booking rules, deterministic tests, original and indexed in-memory benchmarks |
-| 2. PostgreSQL and REST | Merged and tagged v0.2.0 | Shared Prisma migrations, transactional booking and cancellation, local REST API, Docker benchmarks |
-| 3. Authentication and authorization | Ready for owner review | JWT authentication, Argon2id credentials, USER and ADMIN permissions, staging verification, regression coverage and performance reports |
-| 4. Contention and scalability | Pending | No implementation started |
+| 2. PostgreSQL and REST | Merged and tagged v0.2.0 | Prisma migrations, atomic booking and cancellation, REST API, Docker benchmarks |
+| 3. Authentication and authorization | Merged and tagged v0.3.0 | Authenticated API, role permissions, staging verification and performance reports |
+| 4. Concurrent booking and high-load handling | Awaiting owner review | PostgreSQL concurrency matrix, multi-process tests, Docker saturation and isolated staging results |
 
-Phase 3 remains on `feature/authentication-rbac` until the owner approves a non-squash merge. The release tag follows the merge.
+Phase 3 merged in `148f54b`. Phase 4 is on `feature/concurrent-booking`. The merge and release tag follow explicit owner approval.

@@ -144,3 +144,21 @@ flowchart LR
     RBAC --> Services[Event and booking use cases]
     Services --> Rules[Domain ownership and inventory rules]
 ```
+
+[Phase 4 concurrency analysis](PHASE4-CONCURRENCY.md) records the multi-instance baseline, lock ordering and pool-sizing decision.
+
+## Phase 4 concurrency across API processes
+
+```mermaid
+flowchart LR
+    Clients[Authenticated clients] --> A[API process A]
+    Clients --> B[API process B]
+    A --> P1[Pool A]
+    B --> P2[Pool B]
+    P1 --> DB[(PostgreSQL)]
+    P2 --> DB
+    DB --> Row[Shared event-row lock]
+    Row --> Tx[Inventory and booking committed together]
+```
+
+Independent API processes contend on PostgreSQL event rows. All inventory mutations lock the event first. Cancellation then locks and revalidates the booking before restoring seats. The transaction adapter releases its client after commit or rollback and discards broken connections. Database-deadlock victims surface as a sanitized temporary error without automatic replay. [Engineering review and decision record](PHASE4-REVIEW.md)

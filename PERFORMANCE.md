@@ -81,3 +81,7 @@ The Phase 3 Docker baseline measured 192 protected and control trials totaling 2
 ## Release benchmark reproduction
 
 The Docker rerun reproduced 192 protected and control trials and 25,200 requests, with 318 expected input rejections, zero unexpected failures, and zero inventory discrepancies. The 120 authentication trials reproduced 870 expected rate-limit responses. Dataset seed, workload matrix, resource sampling and PostgreSQL image matched the baseline. The rerun included the reused JWT key and preceded the runtime factory wiring refactor, which was covered by the final regression suite. At 50 VUs, the rerun measured 392.5 control ops/s and 327.3 authenticated ops/s. Separate campaigns vary, so the original baseline remains the reference.
+
+## Phase 4 concurrent workloads
+
+The Docker campaign measured 123 trials and 146,459 requests with zero unexpected failures and zero inventory discrepancies. Single-process mixed traffic sustained 787.7 requests/s at 250 VUs within the documented thresholds. The 10-connection default remains in place. Higher connection counts at 100 VUs sometimes improved distributed throughput, but lengthened hot-event transactions and increased the backend connection budget. The limited Neon staging campaign stopped after a five-VU trial exceeded its p95 threshold. [Phase 4 methods, graphs and results](PHASE4-STRESS.md)

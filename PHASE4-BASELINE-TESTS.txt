@@ -1,0 +1,29 @@
+✔ catalog and booking use cases preserve capacity when mutations overlap (4799.9043ms)
+✔ a failure after the booking status write rolls back both changes (4825.8711ms)
+✔ a blocked purchase times out, rolls back and releases its pooled connection (5362.9895ms)
+✔ statement timeout rolls back the deduction and the pool remains usable (5472.0118ms)
+✔ idle transaction termination rolls back and discards the dead connection (4444.3363ms)
+✔ 100 distinct JWT actors share 10 seats across two API instances (5270.4346ms)
+ℹ {"attempts":100,"confirmed":10,"rejected":90,"p95Ms":642.8540000000003,"p99Ms":649.1536999999998}
+✔ mixed quantities and independent event rows conserve inventory (5466.7901ms)
+✔ duplicate cancellation and simultaneous purchase restore inventory only once (4449.4567ms)
+✔ booking shares the event lock with seat addition, edits, pricing and deletion (4565.6054ms)
+✔ PostgreSQL chooses one deadlock victim and rolls back the victim write (5066.0947ms)
+✔ PostgreSQL satisfies the shared repository contract (4747.7888ms)
+✔ a failed booking insert rolls back the seat change and confirmed bookings block deletion (4650.7268ms)
+✔ a stale purchase cannot overwrite inventory committed by another writer (4728.1887ms)
+✔ books atomically and preserves the historical price after an event edit (4305.2642ms)
+✔ invalid, insufficient and started purchases leave the database unchanged (4381.0701ms)
+✔ a booking foreign-key violation rolls back an inventory deduction (3511.4427ms)
+✔ a database exception after deduction rolls back both booking writes (3054.7875ms)
+✔ only the owner can cancel once before the event starts (2933.0114ms)
+✔ a database exception after restoration rolls back both cancellation writes (3006.7697ms)
+✔ a colliding booking primary key rolls back the second deduction (3076.2526ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40497.92

@@ -1,0 +1,476 @@
+USER
+Start Phase 4: Concurrent Booking and High-Load Handling.
+
+
+
+Follow the assessment PDF, AGENTS.md and established architectural decisions.
+
+
+
+Verify that Phase 3 has been merged into main and tagged v0.3.0. Synchronize main and create feature/concurrent-booking. If the previous phase is not merged, report the blocker.
+
+
+
+First inspect the existing PostgreSQL transaction implementation, isolation levels, locking mechanisms, connection pooling, runtime timeouts and Phase 3 benchmark results.
+
+
+
+Before changing the implementation, execute baseline concurrency tests against the existing system to identify actual correctness issues and performance bottlenecks.
+
+
+
+**Concurrency scenarios:**
+
+- 100 users attempting to book an event with only 10 available seats.
+- Multiple users requesting different ticket quantities simultaneously.
+- Concurrent bookings for different events.
+- Concurrent cancellation of the same booking.
+- Simultaneous booking and cancellation.
+- Simultaneous booking and admin seat addition.
+- Concurrent event updates and bookings.
+- Concurrent event deletion and booking.
+- Concurrent ticket price updates and booking.
+- Database failure during a transaction.
+- Lock timeout and deadlock handling.
+- Multiple API instances accessing the same database.
+
+**Correctness guarantees:**
+
+- Zero overselling.
+- Zero negative inventory.
+- Zero duplicate seat restoration.
+- Atomic booking and cancellation.
+- Consistent historical booking prices.
+- No partial updates.
+- Correct transaction rollback.
+- No unauthorized booking cancellation.
+
+Evaluate the suitability of:
+
+- Pessimistic locking using SELECT FOR UPDATE.
+- Optimistic locking using version fields.
+- Atomic conditional SQL updates.
+- Transaction isolation levels.
+- Bounded retries with exponential backoff and jitter.
+- Consistent lock ordering.
+- Idempotency keys for duplicate booking requests caused by retries.
+- Database connection pool configuration.
+
+Compare these approaches based on correctness, contention, complexity and performance. Do not implement every mechanism unnecessarily.
+
+
+
+Retain the existing implementation if it already satisfies correctness and performance requirements. Make changes only when supported by evidence.
+
+
+
+Do not introduce process-local mutexes as the primary inventory protection mechanism because the application must support horizontal scaling.
+
+
+
+PostgreSQL must remain the authoritative source of inventory.
+
+
+
+Implement justified improvements using strict Red-Green-Refactor TDD, SOLID principles and meaningful Git commits with AI co-authorship.
+
+
+
+Continue using NeonDB for deployed environments and the verified Neon staging branch for controlled cloud workloads. Never benchmark production.
+
+
+
+Document the selected concurrency strategy, rejected alternatives, transaction boundaries and trade-offs.
+
+
+
+Do not introduce Redis, message queues or microservices without demonstrated necessity.
+
+
+
+Run relevant concurrency and regression tests and report actual results.
+
+
+
+Do not merge or start Phase 5.
+
+
+ASSISTANT
+I’ll verify the Phase 3 merge and `v0.3.0` tag first. Once that gate is clear, I’ll inspect the transaction paths and measure the requested concurrency scenarios before changing the implementation.
+
+ASSISTANT
+GitHub confirms that PR #2 merged without squashing, but `v0.3.0` is missing. Automatic approval review blocked publishing the tag because this message asks me to verify the release gate rather than explicitly authorize the tag. I’ll leave the Phase 4 branch untouched and review the existing transaction code and concurrency tests.
+
+ASSISTANT
+**Phase 4 is blocked by the missing `v0.3.0` release tag.** GitHub confirms that [PR #2](https://github.com/2601Gautam/event-ticket-booking-system/pull/2) merged without squashing at `148f54b`. Automatic approval review rejected publishing the tag because your request asked me to verify the release gate. I left the working tree clean and did not create the Phase 4 branch.
+
+I ran the **15 existing PostgreSQL regression tests** for overlapping mutations, rollback, lock and statement timeouts, and connection recovery. All passed. The new 100-user and multi-instance scenarios are still pending.
+
+The existing design uses `READ COMMITTED` transactions and event-row locks. Cancellation locks the event before rechecking the booking, and failed writes roll back before the connection is released or discarded. The Phase 3 benchmark reached the 10-connection pool limit and recorded up to 90 waiting requests at 100 virtual users. That gives Phase 4 a measured queueing bottleneck to investigate alongside same-event contention. [Phase 3 performance report](</./PHASE3-PERFORMANCE.md>)
+
+Please explicitly authorize creating and pushing the annotated `v0.3.0` tag on `148f54b`. Once the tag is verified on GitHub, I can synchronize `main`, create `feature/concurrent-booking`, and run the full baseline matrix before changing the implementation.
+
+USER
+I explicitly authorize creating and pushing the annotated v0.3.0 release tag on the verified Phase 3 merge commit 148f54b.
+
+
+
+Complete the following:
+
+- Verify that 148f54b is the correct Phase 3 merge commit.
+- Create and push the annotated v0.3.0 tag.
+- Verify the tag on GitHub.
+- Synchronize main with origin/main.
+- Create feature/concurrent-booking from the synchronized main branch.
+- Continue implementing the original Phase 4 Prompt 1.
+
+Preserve the existing successful PostgreSQL regression test results.
+
+
+
+Before modifying the concurrency implementation, execute the complete baseline concurrency test matrix.
+
+
+
+Pay particular attention to the measured connection pool bottleneck: a 10-connection pool with up to 90 waiting requests at 100 virtual users.
+
+
+
+Evaluate connection pool sizing, transaction duration, lock contention and Neon connection limits using actual measurements. Do not simply increase the pool size without benchmarking its impact.
+
+
+
+Follow the existing TDD, SOLID, Git and AI co-authorship requirements.
+
+
+
+Do not merge Phase 4 or start Phase 5.
+
+
+ASSISTANT
+I’ll verify the merge commit, publish `v0.3.0`, and create the Phase 4 branch from synchronized `main`. I’ll preserve the prior regression evidence and run the full concurrency matrix and pool-size comparison before changing runtime code.
+
+ASSISTANT
+The annotated `v0.3.0` tag is on GitHub and points to the verified Phase 3 merge commit. `feature/concurrent-booking` is based on synchronized `main`. The baseline is now running against the unchanged implementation, including 100 distinct JWT actors split across two API instances.
+
+ASSISTANT
+The baseline confirmed 10 bookings and 90 inventory rejections with no overselling. In the local hot-event trials, raising the pool from 10 to 40 cut peak queued requests from 90 to 60, but increased transaction p95 from 42.0 to 94.9 ms and reduced throughput. I’ll keep the default at 10 and add a regression test for how the API reports a rolled-back deadlock.
+
+ASSISTANT
+Verified `148f54b` as the Phase 3 merge commit and confirmed that the annotated `v0.3.0` tag on GitHub points to it. Synchronized `main` with `origin/main` and created `feature/concurrent-booking` from that commit.
+
+**Concurrency baseline.** Before changing runtime behavior, all 20 PostgreSQL baseline tests passed, including the 15 existing regressions. Across two API instances, 100 authenticated users competing for 10 seats produced exactly 10 bookings and 90 insufficient-seat rejections. The matrix found no overselling, duplicate seat restoration, unauthorized cancellation, or partial writes.
+
+**Pool decision.** Kept the default at 10 connections. In the hot-event benchmark, increasing the pool from 10 to 40 reduced peak queued requests from 90 to 60, but increased sampled lock waiters from 9 to 39, raised transaction p95 from 42.0 to 94.9 ms, and reduced throughput from 475.3 to 451.1 requests/s. All 24 measured trials had zero unexpected errors and zero inventory discrepancies. [Concurrency report and reproduction steps](./PHASE4-CONCURRENCY.md)
+
+**Implementation.** Retained PostgreSQL row locking and the existing transaction boundaries. A failing regression reproduced HTTP 500 for a deadlock victim. The fix returns a sanitized `503 DATABASE_BUSY`, and the test verifies rollback, unchanged inventory, and a successful subsequent booking. The full suite passed **81 of 81 tests**, with no skips, and type checking passed. [Regression report](./PHASE4-TEST-REPORT.txt)
+
+**Neon staging.** Both the pooled and direct paths passed read-only probes at up to five clients. Staging reported `max_connections = 901`. The probe did not establish the managed pooler’s saturation point or the deployed runtime’s usable connection budget. Production was untouched. [Raw staging observations](./phase4-neon-observation.json)
+
+The Phase 4 work is in seven co-authored commits, with a clean working tree at `2f87339`. The feature branch remains local and unmerged. Phase 5 has not started.
+
+USER
+Perform comprehensive Phase 4 concurrency testing, stress testing and performance benchmarking.
+
+
+
+Preserve the existing Phase 3 results and the Phase 4 pre-optimization baseline.
+
+
+
+Execute all regression, integration, security and concurrency tests.
+
+
+
+**Benchmark workloads:**
+
+1. Single-event contention: All users attempt to book tickets for the same event.
+2. Distributed-event workload: Users book tickets across many different events.
+3. Mixed workload: Event browsing, searching, booking, cancellation and booking history retrieval.
+4. Flash-sale workload: A sudden burst of users attempts to book limited inventory.
+5. Sustained workload: Continuous traffic to evaluate resource utilization and connection stability.
+6. Duplicate-request workload: Repeated requests with the same idempotency key where implemented.
+7. Multi-instance correctness: Multiple application processes access the same PostgreSQL database to verify that correctness does not depend on process-local state.
+
+**Load progression:**
+
+- 1 virtual user.
+- 10 virtual users.
+- 50 virtual users.
+- 100 virtual users.
+- 250 virtual users.
+- 500 virtual users.
+- 1,000 virtual users, if resources permit.
+
+Increase load gradually and stop when resource exhaustion or unacceptable error rates occur. Identify the actual saturation point rather than claiming support for arbitrary user counts.
+
+
+
+**Connection pool optimization:**
+
+
+
+Phase 3 recorded up to 90 waiting requests at 100 virtual users with a 10-connection pool.
+
+
+
+Investigate this measured bottleneck.
+
+
+
+Compare different connection pool sizes, such as 5, 10, 20 and 30, subject to database connection limits.
+
+
+
+Determine whether increasing connections actually improves throughput or increases database contention.
+
+
+
+Evaluate connection acquisition time, transaction duration, event-row locking, timeout configuration and retry overhead.
+
+
+
+Keep database connection budgets compatible with future horizontal scaling.
+
+
+
+**Measure:**
+
+- Throughput.
+- Successful bookings per second.
+- Average latency.
+- p50, p95 and p99 latency.
+- Unexpected error rate.
+- Expected insufficient-inventory rejection rate.
+- Lock wait duration.
+- Transaction duration.
+- Deadlock frequency.
+- Retry frequency.
+- Database connection acquisition time.
+- Connection pool utilization.
+- Application and database CPU.
+- Memory usage.
+- Oversold seats.
+- Inventory discrepancies.
+- Duplicate booking or cancellation effects.
+
+Verify inventory invariants after every workload.
+
+
+
+Use sufficient inventory for throughput benchmarks and limited inventory for contention correctness benchmarks. Report these workloads separately.
+
+
+
+Use identical seeded datasets, warm-up periods, workload durations, resource limits and at least three measured runs where practical.
+
+
+
+Compare the original concurrency implementation against any optimized implementation using equivalent workloads.
+
+
+
+Evaluate connection pool sizes, locking strategies, transaction duration, retry behavior and database timeout configurations based on actual measurements.
+
+
+
+**Cloud benchmarking:**
+
+
+
+Perform controlled local PostgreSQL benchmarks and separate Neon staging benchmarks.
+
+
+
+For Neon staging, begin with 1, 5, 10 and 25 virtual users. Increase only if service limits and costs permit.
+
+
+
+Never execute uncontrolled stress testing against production or shared cloud resources.
+
+
+
+Use existing staging safeguards and least-privilege credentials. Clean up synthetic benchmark records safely.
+
+
+
+**Performance reports:**
+
+
+
+Generate comparison tables and graphs showing:
+
+- Concurrent users versus throughput.
+- Concurrent users versus p95 and p99 latency.
+- Concurrent users versus error rate.
+- Concurrent users versus lock wait duration.
+- Connection pool size versus throughput and latency.
+- Before versus after optimization.
+- Local versus Neon staging performance.
+
+Identify the maximum sustainable throughput under explicitly documented latency and error-rate thresholds.
+
+
+
+Do not confuse virtual users, requests per second and simultaneous database transactions.
+
+
+
+If optimizations are justified by measurements, implement them using TDD and repeat the same benchmarks.
+
+
+
+Preserve correctness, SOLID principles and existing architectural boundaries.
+
+
+
+Save raw results, scripts, configurations and performance reports.
+
+
+
+Never fabricate results or hide performance regressions.
+
+
+
+Commit changes with AI co-authorship.
+
+
+
+Do not merge or start Phase 5.
+
+
+ASSISTANT
+I’ll preserve the existing baselines, run the full regression suite, and build a controlled workload runner that measures correctness and saturation separately. I’ll keep local and Neon staging results separate.
+
+ASSISTANT
+All 81 regression tests passed, including the PostgreSQL, security and concurrency tests. The Docker run has crossed the latency threshold for a single contested event at 100 users. Throughput held at about 235 requests per second from 50 to 100 users, so the added users increased waiting without increasing completed work. The distributed and mixed runs continue independently.
+
+ASSISTANT
+The local campaign is complete. At 250 mixed VUs, all three 15-second trials passed the latency and error thresholds, averaging 787.7 requests per second. The first staging attempt failed during setup, so it produced no cloud measurements. I’ll verify whether it left a temporary role behind before retrying.
+
+ASSISTANT
+Phase 4 stress testing is complete. All **81 regression, integration, security and concurrency tests passed**, and type checking passed. The Phase 3 results and Phase 4 pre-optimization baseline were preserved.
+
+| Local workload | Highest tested load within thresholds | First failing load |
+| --- | ---: | ---: |
+| Single hot event | 50 VUs | 100 VUs |
+| Distributed booking | 250 VUs | 500 VUs |
+| Mixed traffic | 250 VUs | 500 VUs |
+| 10-seat flash sale | 250 VUs | 500 VUs |
+
+**Sustained mixed traffic reached 787.7 requests/s and 240.0 successful bookings/s at 250 VUs** across three 15-second trials. Mean trial p95 was **359.0 ms** and p99 was **376.8 ms**, with zero unexpected errors. Every workload crossed a latency threshold before 1,000 VUs, so the progression stopped. Across **146,459 local requests**, including the two-process tests, there were zero oversold seats, inventory discrepancies, duplicate cancellation effects, or unexpected errors.
+
+**The pool default remains 10 connections per process.** At 100 hot-event VUs, increasing the pool from 10 to 30 reduced peak queued checkouts from 90 to 70, but raised locking-statement p95 from 272.0 to 397.1 ms while throughput stayed near 225 requests/s. The 30-connection pool improved mixed throughput in the short sweep, but tripled the connection budget and lengthened transactions. The results did not justify changing the shared default or the locking strategy.
+
+**Neon staging stopped at 5 VUs** after one trial exceeded the 1,800 ms p95 threshold. The campaign completed 72 requests with zero unexpected errors or inventory discrepancies. The temporary role and synthetic records were removed and cleanup was verified. Production received no connections.
+
+[Performance report and graphs](./PHASE4-STRESS.md) · [Raw local results](./phase4-stress-local.json) · [Raw staging results](./phase4-stress-staging.json)
+
+Committed the scripts, reports and results with AI co-authorship. `feature/concurrent-booking` is clean at `a6cd526` and remains unmerged.
+
+USER
+Finalize Phase 4: Concurrent Booking and High-Load Handling.
+
+
+
+Perform a senior software engineering review of the complete implementation.
+
+
+
+**Correctness verification:**
+
+- All assessment business rules remain satisfied.
+- All unit, integration, security and concurrency tests pass.
+- Zero overselling and inventory corruption across tested workloads.
+- Booking and cancellation remain atomic.
+- Duplicate requests and cancellations are handled safely.
+- Database locks and connections are released correctly.
+- Transactions are short and bounded.
+- Retry mechanisms cannot create duplicate side effects.
+- Concurrency correctness is independent of application instance count.
+
+**Architecture review:**
+
+- Verify all five SOLID principles.
+- Maintain existing modular boundaries.
+- Remove unnecessary code and abstractions.
+- Verify transaction management and dependency injection.
+- Ensure future Redis integration and horizontal scaling can be introduced without rewriting core business logic.
+- Verify that Neon staging and production remain isolated.
+
+**Performance review:**
+
+
+
+Compare Phase 3, Phase 4 baseline and Phase 4 optimized benchmark results.
+
+
+
+Document:
+
+- Selected concurrency strategy.
+- Why alternative strategies were rejected.
+- Connection pool optimization results.
+- Actual maximum tested load.
+- Maximum sustainable throughput under documented thresholds.
+- Measured latency improvements or regressions.
+- Remaining bottlenecks.
+- Cloud database limitations.
+- Future scaling opportunities.
+
+Report actual percentage improvements only for equivalent workloads.
+
+
+
+**Documentation:**
+
+
+
+Update README, architecture documentation, concurrency diagrams, architectural decision records, test reports, cumulative performance reports, project progress and the mandatory My AI Usage section.
+
+
+
+Preserve complete original AI conversation histories according to the assessment policy.
+
+
+
+**GitHub workflow:**
+
+- Review Git history and verify mandatory AI co-authorship.
+- Verify that the working tree is clean.
+- Commit all remaining relevant changes.
+- Push feature/concurrent-booking to GitHub.
+- Create a pull request against main.
+- Include implementation details, architecture decisions, test results, actual benchmark comparisons and known limitations.
+
+Request my approval before merging.
+
+
+
+After my explicit approval, merge without squashing and synchronize main with GitHub.
+
+
+
+I explicitly authorize creating and pushing the annotated v0.4.0 release tag on the verified Phase 4 merge commit after the pull request is approved and merged.
+
+
+
+Verify the remote branch, merge commit and release tag.
+
+
+
+Do not overwrite or force-push any existing tag.
+
+
+
+Report the final results and stop. Do not start Phase 5.
+
+
+ASSISTANT
+I’ll review the Phase 4 implementation and evidence, rerun the full suite, and update the release documentation before pushing the branch and opening the pull request. I’ll stop at the approval gate.
+
+ASSISTANT
+I’m using the PDF skill to check the Phase 4 acceptance criteria and the AI disclosure requirements against the repository.
+
+ASSISTANT
+The release rerun passed all 81 tests and type checking. The review confirmed that duplicate cancellation restores seats only once. Booking POSTs are independent purchases, so the API documentation now tells callers to reconcile booking history before retrying after a lost response.

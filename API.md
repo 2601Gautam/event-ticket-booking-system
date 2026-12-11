@@ -57,7 +57,7 @@ Success bodies wrap the record or array in `data`. Errors return:
 - `404` for missing resources or routes.
 - `409` for duplicate codes, insufficient seats, started events, repeat cancellation, or deletion blocked by confirmed bookings.
 - `413` for bodies above the JSON limit and `415` for unsupported request media or encoding.
-- `503` with `DATABASE_UNAVAILABLE` for database connectivity failures or `DATABASE_BUSY` for database statement and lock timeouts.
+- `503` with `DATABASE_UNAVAILABLE` for database connectivity failures or `DATABASE_BUSY` for database timeouts and rolled-back deadlocks.
 - `429` for excessive authentication requests.
 - `500` for other unexpected errors. Server logs retain the diagnostic detail.
 

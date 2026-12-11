@@ -144,3 +144,5 @@ flowchart LR
     RBAC --> Services[Event and booking use cases]
     Services --> Rules[Domain ownership and inventory rules]
 ```
+
+[Phase 4 concurrency analysis](PHASE4-CONCURRENCY.md) records the multi-instance baseline, lock ordering and pool-sizing decision.

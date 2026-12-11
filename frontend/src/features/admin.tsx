@@ -1,0 +1,119 @@
+import { useRef,useState,type FormEvent } from 'react'
+import { Link,Route,Routes,useNavigate,useParams } from 'react-router-dom'
+import { useInfiniteQuery,useQuery,useQueryClient } from '@tanstack/react-query'
+import { Plus } from 'lucide-react'
+import { useApi } from '../app/session'
+import { ambiguous,type EventRecord,type Page } from '../shared/api'
+import { date,minorUnits,money,quantity } from '../shared/format'
+import { Dialog,Empty,ErrorNotice,Field,Loading } from '../shared/ui'
+
+export default function Admin(){
+  return <Routes><Route index element={<Catalog/>}/><Route path="new" element={<Editor/>}/><Route path=":id/edit" element={<Editor/>}/><Route path="*" element={<><h1>Page not found</h1><Link to="/admin/events">Manage events</Link></>}/></Routes>
+}
+
+function Catalog(){
+  const [filter,setFilter]=useState('')
+  const call=useApi()
+  const results=useInfiniteQuery({queryKey:['admin-events',filter],initialPageParam:0,queryFn:({pageParam,signal})=>
+    call<Page<EventRecord>>('/events'+(filter?'/search':'')+'?limit=20&offset='+pageParam+(filter?'&name='+encodeURIComponent(filter):''),{signal}), getNextPageParam:p=>p.page.nextOffset??undefined})
+  const rows=results.data?.pages.flatMap(p=>p.data)??[]
+  return <><div className="section-head"><div><h1 className="admin-title">Manage events</h1></div>
+    <Link className="button primary" to="new"><Plus size={17} aria-hidden/> New event</Link></div>
+    <form className="admin-search" onSubmit={e=>{e.preventDefault();setFilter(String(new FormData(e.currentTarget).get('name')).trim())}}>
+      <Field label="Event name"><input name="name" placeholder="Find an event"/></Field><button className="button">Search</button>
+    </form>
+    {results.isPending&&<Loading/>}{results.isError&&<><ErrorNotice error={results.error}/><button className="button" onClick={()=>void results.refetch()}>Try again</button></>}
+    {results.isSuccess&&!rows.length&&<Empty title={filter?'No matching events':'No upcoming events'}/>}
+    {rows.length>0&&<><table className="catalog-table"><thead><tr>{['Event','Date','Venue','Price','Seats','Actions'].map(k=><th scope="col" key={k}>{k}</th>)}</tr></thead>
+      <tbody>{rows.map(event=><tr key={event.id}><th scope="row">{event.name}<small>{event.code} · {event.category}</small></th>
+      <td>{date(event.startsAt)}</td><td>{event.venue}</td><td>{money(event.price)}</td><td>{event.seats}</td><td><Link to={event.id+'/edit'} aria-label={'Manage '+event.name}>Manage</Link></td></tr>)}</tbody></table>
+      <ul className="catalog-mobile ruled">{rows.map(event=><li key={event.id}><h2>{event.name}</h2><p>{event.code} · {event.venue}</p><p>{date(event.startsAt)}</p><p>{money(event.price)} · {event.seats} seats</p><Link to={event.id+'/edit'}>Manage {event.name}</Link></li>)}</ul></>}
+    {results.hasNextPage&&<button disabled={results.isFetchingNextPage} className="button" onClick={()=>void results.fetchNextPage()}>Load more</button>}
+  </>
+}
+
+function Editor(){
+  const {id}=useParams(), call=useApi()
+  const result=useQuery({queryKey:['event',id],enabled:!!id,queryFn:({signal})=>call<{data:EventRecord}>('/events/'+encodeURIComponent(id!),{signal})})
+  return <><Link className="back" to="/admin/events">← Manage events</Link>
+    <h1 className='admin-title'>{id?'Edit event':'New event'}</h1>
+    {id&&result.isPending?<Loading/>:id&&!result.data?<ErrorNotice error={result.error}/>:<EventForm key={id??'new'} event={id?result.data?.data:undefined}/>}
+  </>
+}
+
+function EventForm({event}:{event?:EventRecord}){
+  const call=useApi(), cache=useQueryClient(), nav=useNavigate()
+  const [action,setAction]=useState<'seats'|'archive'|null>(null)
+  const [error,setError]=useState<unknown>(null),[dialogError,setDialogError]=useState<unknown>(null)
+  const [notice,setNotice]=useState(''),[pending,setPending]=useState(false),[uncertain,setUncertain]=useState(false)
+  const lock=useRef(false)
+  async function refresh(){
+    await Promise.all(['admin-events','events','event','bookings'].map(key=>cache.invalidateQueries({queryKey:[key]})))
+  }
+  async function run(operation:()=>Promise<void>,report:(error:unknown)=>void){
+    if(lock.current||uncertain) return
+    lock.current=true;setPending(true);report(null)
+    try{await operation()}
+    catch(failure){
+      if(ambiguous(failure)){
+        setUncertain(true)
+        setAction(null)
+        report(new Error('The result is unknown. Check the catalog before repeating this action.'))
+        setError(new Error('The result is unknown. Check the catalog before repeating this action.'))
+        await refresh()
+      }else report(failure)
+    }finally{setPending(false);lock.current=false}
+  }
+  function save(form:FormEvent<HTMLFormElement>){
+    form.preventDefault()
+    const input=new FormData(form.currentTarget)
+    void run(async()=>{
+      const value=(name:string)=>String(input.get(name)??'').trim()
+      const startsAt=value('startsAt')
+      if(!/\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(startsAt)||!Number.isFinite(Date.parse(startsAt))) throw new Error('Enter a valid date and time with an explicit UTC offset.')
+      const body={code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
+        ...(!event?{seats:minorSeats(value('seats'))}:{})}
+      await call('/events'+(event?'/'+event.id:''),{method:event?'PUT':'POST',body})
+      await refresh()
+      nav('/admin/events')
+    },setError)
+  }
+  function minorSeats(raw:string){return raw==='0'?0:quantity(raw)}
+  return <><form className="form editor" onSubmit={save}>
+    <div className="fields">
+      {(['name','code','venue','category'] as const).map(key=><Field key={key} label={{name:'Event name',code:'Event code',venue:'Venue',category:'Category'}[key]}><input name={key} maxLength={200} required defaultValue={event?.[key]}/></Field>)}
+      <Field label="Start time with timezone"><input name="startsAt" required defaultValue={event?.startsAt} placeholder="2030-12-04T19:30:00+05:30" aria-describedby="time-hint"/></Field>
+      <Field label="Ticket price"><input name="price" inputMode="decimal" required defaultValue={event?(event.price/100).toFixed(2):undefined}/></Field>
+      {!event&&<Field label="Initial seats"><input name="seats" type="number" min="0" step="1" required/></Field>}
+    </div>
+    <p id="time-hint" className="muted">Include seconds and a UTC offset, for example 2030-12-04T19:30:00+05:30.</p>
+    {error!=null&&<ErrorNotice error={error}/>}
+    <div className="actions"><Link className="button" to="/admin/events">Back to catalog</Link><button className="button primary" disabled={pending||uncertain}>{pending?'Please wait…':'Save event'}</button></div>
+    </form>
+    {event&&<section className="admin-inventory"><h2>Inventory</h2><p>{event.seats} seats available</p>
+      {notice&&<p className="notice success" role="status">{notice}</p>}
+      <div className="actions">
+        <button className="button" disabled={pending||uncertain} onClick={()=>{setDialogError(null);setAction('seats')}}>Add seats</button>
+        <button className="button danger" disabled={pending||uncertain} onClick={()=>{setDialogError(null);setAction('archive')}}>Archive event</button>
+      </div></section>}
+    {event&&action&&<Dialog title={action==='seats'?'Add seats':'Archive event?'} close={()=>{if(!pending)setAction(null)}}>
+      <p>{event.name}</p>
+      <form className="form" onSubmit={e=>{
+        e.preventDefault()
+        const fields=new FormData(e.currentTarget)
+        void run(async()=>{
+          if(action==='seats'){
+            await call('/events/'+event.id+'/add-seats',{method:'POST',body:{seats:quantity(String(fields.get('seats'))) }})
+            setNotice('Seats added.')
+          }else{await call('/events/'+event.id,{method:'DELETE'})}
+          setAction(null);await refresh()
+          if(action==='archive') nav('/admin/events')
+        },setDialogError)
+      }}>
+        {action==='seats'?<Field label="Seats to add"><input name="seats" type="number" min="1" step="1" required/></Field>:<p>The event will leave the active catalog.</p>}
+        {dialogError!=null&&<ErrorNotice error={dialogError}/>}
+        <div className="actions"><button type="button" className="button" disabled={pending} onClick={()=>setAction(null)}>Go back</button>
+        <button className="button primary" disabled={pending}>{pending?'Please wait…':action==='seats'?'Add seats':'Archive event'}</button></div>
+      </form>
+    </Dialog>}</>
+}

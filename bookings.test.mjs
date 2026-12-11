@@ -82,3 +82,49 @@ test('cancels a booking, restores inventory, and keeps the original purchase in 
   assert.deepEqual(bookings.mine(), [cancelled])
   assert.equal(events.upcoming()[0].seats, 7)
 })
+
+test('rejects duplicate cancellations without restoring seats again', () => {
+  const { store, event, bookings } = setup()
+  const purchase = bookings.book(event.id, 2)
+  const cancelled = bookings.cancel(purchase.id)
+
+  assert.throws(() => bookings.cancel(purchase.id), /Booking already cancelled/)
+  assert.deepEqual(bookings.mine(), [cancelled])
+  assert.equal(store.findEvent(event.id).seats, 3)
+})
+
+test('rejects cancellation at or after event start without changing the purchase or seats', () => {
+  const { store, event, bookings } = setup()
+  const purchase = bookings.book(event.id, 2)
+  for (const time of [event.startsAt, event.startsAt + 1]) {
+    const later = new Bookings(store, 'buyer', () => time)
+    assert.throws(() => later.cancel(purchase.id), /Event has started/)
+    assert.deepEqual(later.mine(), [purchase])
+    assert.equal(store.findEvent(event.id).seats, 1)
+  }
+})
+
+test('rejects cancellation by another user and an unknown booking without changing stored state', () => {
+  const { store, event, bookings } = setup()
+  const purchase = bookings.book(event.id, 2)
+  const other = new Bookings(store, 'other-buyer', clock)
+
+  assert.throws(() => other.cancel(purchase.id), /Booking belongs to another user/)
+  assert.deepEqual(bookings.mine(), [purchase])
+  assert.deepEqual(other.mine(), [])
+  assert.equal(store.findEvent(event.id).seats, 1)
+
+  assert.throws(() => bookings.cancel('missing'), /Unknown booking/)
+  assert.deepEqual(bookings.mine(), [purchase])
+  assert.equal(store.findEvent(event.id).seats, 1)
+})
+
+test('rejects cancellation when restoring seats would exceed the safe integer range', () => {
+  const { store, events, event, bookings } = setup()
+  const purchase = bookings.book(event.id, 2)
+  events.addSeats(event.id, Number.MAX_SAFE_INTEGER - 1)
+
+  assert.throws(() => bookings.cancel(purchase.id), /Seat count out of range/)
+  assert.deepEqual(bookings.mine(), [purchase])
+  assert.equal(store.findEvent(event.id).seats, Number.MAX_SAFE_INTEGER)
+})

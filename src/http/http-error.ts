@@ -30,7 +30,7 @@ function databaseUnavailable(error: unknown): boolean {
 
 function databaseBusy(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error &&
-    (error.code === '55P03' || error.code === '57014' || error.code === '25P03')
+    (error.code === '55P03' || error.code === '57014' || error.code === '25P03' || error.code === '40P01')
 }
 
 export function logUnexpected(error: unknown): void {
@@ -53,7 +53,7 @@ export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler
         failure = new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Unsupported JSON encoding')
       } else if (databaseBusy(error)) {
         log(error)
-        failure = new HttpError(503, 'DATABASE_BUSY', 'Database operation timed out')
+        failure = new HttpError(503, 'DATABASE_BUSY', 'Database temporarily busy')
       } else {
         log(error)
         failure = databaseUnavailable(error)

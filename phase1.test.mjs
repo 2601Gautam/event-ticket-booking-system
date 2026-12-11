@@ -1,0 +1,77 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Events } from './events.ts'
+import { Bookings } from './bookings.ts'
+import { MemoryStore } from './memory-store.ts'
+
+function setup() {
+  const store = new MemoryStore()
+  const clock = () => 0
+  const events = new Events(store, clock)
+  const bookings = new Bookings(store, 'buyer', clock)
+  const event = events.create({
+    code: 'SHOW', name: 'Show', venue: 'Hall', category: 'Music',
+    startsAt: 1000, price: 500, seats: 4,
+  })
+  return { events, bookings, event, store }
+}
+
+test('confirmed bookings block event deletion and cancelled history survives deletion', () => {
+  const { events, bookings, event } = setup()
+  const purchase = bookings.book(event.id, 2)
+  assert.throws(() => events.delete(event.id), /confirmed bookings/)
+  assert.equal(events.upcoming()[0].seats, 2)
+  assert.deepEqual(bookings.mine(), [purchase])
+
+  const cancelled = bookings.cancel(purchase.id)
+  events.delete(event.id)
+  assert.deepEqual(events.upcoming(), [])
+  assert.deepEqual(bookings.mine(), [cancelled])
+  assert.throws(() => bookings.book(event.id, 1), /Unknown event/)
+})
+
+test('available seats plus confirmed tickets tracks capacity through mixed operations', () => {
+  const { events, bookings, event } = setup()
+  let capacity = event.seats
+  const otherEvent = events.create({ ...event, code: 'OTHER', seats: 5 })
+  const check = () => {
+    const activeTickets = bookings.mine()
+      .filter(booking => booking.eventId === event.id && booking.status === 'confirmed')
+      .reduce((total, booking) => total + booking.tickets, 0)
+    const catalog = events.upcoming()
+    const available = catalog.find(entry => entry.id === event.id).seats
+    assert.ok(Number.isSafeInteger(available) && available >= 0)
+    assert.equal(available + activeTickets, capacity)
+    assert.deepEqual(catalog.find(entry => entry.id === otherEvent.id), otherEvent)
+  }
+
+  check()
+  const first = bookings.book(event.id, 3)
+  check()
+  assert.throws(() => bookings.book(event.id, 2), /Insufficient seats/)
+  check()
+  events.addSeats(event.id, 2)
+  capacity += 2
+  check()
+  const second = bookings.book(event.id, 3)
+  check()
+  bookings.cancel(first.id)
+  check()
+  assert.throws(() => bookings.cancel(first.id), /already cancelled/)
+  check()
+  events.addSeats(event.id, 1)
+  capacity += 1
+  bookings.cancel(second.id)
+  check()
+  assert.equal(events.upcoming().find(entry => entry.id === event.id).seats, 7)
+})
+
+test('rejects seat additions that would prevent a future cancellation', () => {
+  const { events, bookings, event } = setup()
+  const purchase = bookings.book(event.id, 4)
+  assert.throws(() => events.addSeats(event.id, Number.MAX_SAFE_INTEGER), /Invalid seats/)
+  assert.equal(events.upcoming()[0].seats, 0)
+  assert.deepEqual(bookings.mine(), [purchase])
+  bookings.cancel(purchase.id)
+  assert.equal(events.upcoming()[0].seats, 4)
+})

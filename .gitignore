@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+.nyc_output/
+dist/
+*.tsbuildinfo
+*.log
+benchmark-output.json
+.DS_Store
+Thumbs.db

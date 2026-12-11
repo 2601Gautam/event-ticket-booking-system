@@ -34,3 +34,16 @@ test('a failed booking insert rolls back the seat change and confirmed bookings 
   assert.equal((await pool.query('SELECT count(*)::int AS count FROM events')).rows[0].count, 1)
   assert.equal((await store.findBooking(purchase.id)).status, 'cancelled')
 })
+
+test('a stale purchase cannot overwrite inventory committed by another writer', { skip: !adminUrl }, async t => {
+  const { store } = await fixture(t)
+  await store.save(event)
+  const attempts = await Promise.allSettled([
+    store.commitBooking({ ...event, seats: 2 }, purchase),
+    store.commitBooking({ ...event, seats: 2 }, { ...purchase, id: other }),
+  ])
+  assert.equal(attempts.filter(result => result.status === 'fulfilled').length, 1)
+  assert.equal(attempts.find(result => result.status === 'rejected').reason.code, 'STALE_INVENTORY')
+  assert.equal((await store.findEvent(event.id)).seats, 2)
+  assert.equal(await store.confirmedTickets(event.id), 2)
+})

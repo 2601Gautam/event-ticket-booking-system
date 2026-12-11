@@ -2,7 +2,7 @@ import { useRef,useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useInfiniteQuery,useQueryClient } from '@tanstack/react-query'
 import { useApi } from '../app/session'
-import { ambiguous,type Booking,type Page } from '../shared/api'
+import { ambiguous,ApiError,type Booking,type Page } from '../shared/api'
 import { date,money } from '../shared/format'
 import { Dialog,Empty,ErrorNotice,Loading } from '../shared/ui'
 
@@ -21,7 +21,10 @@ export default function Bookings(){
       await call('/bookings/'+selected.id+'/cancel',{method:'POST'})
       setSelected(null);setNotice('Booking cancelled. Tickets returned to availability.')
     } catch(failure){
-      if(ambiguous(failure)){setSelected(null);setNotice('Cancellation status is unknown. Check the updated booking below.')}
+      if(failure instanceof ApiError && failure.code==='BOOKING_CANCELLED'){
+        setSelected(null)
+        setNotice('This booking was already cancelled.')
+      } else if(ambiguous(failure)){setSelected(null);setNotice('Cancellation status is unknown. Check the updated booking below.')}
       else setError(failure)
     } finally{
       await Promise.all([cache.invalidateQueries({queryKey:['bookings']}),cache.invalidateQueries({queryKey:['event']}),cache.invalidateQueries({queryKey:['events']})])

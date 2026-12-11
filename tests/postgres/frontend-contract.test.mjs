@@ -30,7 +30,7 @@ test('frontend reads verified identity, event details and owner-scoped booking c
   await bearer(api.post('/api/bookings/'+booking.id+'/cancel')).expect(200)
   await bearer(api.delete('/api/events/'+event.id)).expect(204)
   await bearer(api.get('/api/events/'+event.id)).expect(404)
-  const history = (await bearer(api.get('/api/bookings/me')).expect(200)).body.data
+  const history = (await bearer(api.get('/api/bookings/me?include=event')).expect(200)).body.data
   assert.deepEqual(history[0].event,{name:event.name,startsAt:event.startsAt,archived:true})
   assert.equal(history[0].totalPrice,event.price)
 })

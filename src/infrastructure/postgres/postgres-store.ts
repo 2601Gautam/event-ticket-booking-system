@@ -143,6 +143,18 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     return countConfirmed(this.pool, id)
   }
 
+  async bookingHistory(id: string, window: ReadWindow) {
+    const { rows } = await this.pool.query<BookingRow & {
+      event_name: string; event_start: Date; archived: boolean
+    }>(`SELECT b.*, e.name AS event_name, e.starts_at AS event_start, e.deleted_at IS NOT NULL AS archived
+      FROM bookings b JOIN events e ON e.id = b.event_id WHERE b.user_id = $1
+      ORDER BY b.booked_at, b.id LIMIT $2 OFFSET $3`, [id, window.limit, window.offset])
+    return rows.map(row => ({
+      ...bookingFromRow(row),
+      event: { name: row.event_name, startsAt: row.event_start.toISOString(), archived: row.archived },
+    }))
+  }
+
   async bookingsFor(id: string, window?: ReadWindow): Promise<Booking[]> {
     const { rows } = await this.pool.query<BookingRow>(
       `SELECT ${bookingColumns} FROM bookings WHERE user_id = $1 ORDER BY booked_at, id LIMIT $2 OFFSET $3`, [id, window?.limit, window?.offset],

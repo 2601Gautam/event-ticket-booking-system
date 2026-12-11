@@ -7,13 +7,17 @@ import type { Booking } from '../bookings/booking.ts'
 import type { TransactionalEvents } from '../events/transactional-events.ts'
 import type { Event } from '../events/event.ts'
 import { errorHandler, HttpError } from './http-error.ts'
-import { eventChanges, eventDetails, noQuery, pathId, quantity, searchFilter, optionalEmptyBody, readPage } from './validation.ts'
+import { body, eventChanges, eventDetails, noQuery, pathId, quantity, searchFilter, optionalEmptyBody, readPage } from './validation.ts'
 
 type BookingOperations = Pick<TransactionalBookings, 'book' | 'mine' | 'cancel'>
 
 interface CatalogServices {
   events: Pick<TransactionalEvents, 'create' | 'upcoming' | 'update' | 'delete' | 'addSeats'>
   bookings: (response: Response) => BookingOperations
+  eventDetail?: (id: string) => Promise<Event | undefined>
+  bookingContext?: (response: Response, window: ReadWindow) => Promise<(Booking & {
+    event: { name: string; startsAt: string; archived: boolean }
+  })[]>
   logError?: (error: unknown) => void
 }
 
@@ -50,7 +54,7 @@ export function createHttpShell(beforeJson: RequestHandler[] = []) {
   return app
 }
 
-export function mountCatalog(app: Express, { events, bookings }: CatalogServices, admin: RequestHandler) {
+export function mountCatalog(app: Express, { events, bookings, eventDetail, bookingContext }: CatalogServices, admin: RequestHandler) {
 
   app.post('/api/events', admin, async (request, response) => {
     response.status(201).json({ data: eventJson(await events.create(eventDetails(request))) })
@@ -65,6 +69,11 @@ export function mountCatalog(app: Express, { events, bookings }: CatalogServices
     const records = await events.upcoming(searchFilter(request.query), { ...page, limit: page.limit + 1 })
     response.json(paged(records, page, eventJson))
   })
+  if (eventDetail) app.get('/api/events/:id', async (request, response) => {
+    const event = await eventDetail(pathId(request.params.id))
+    if (!event) throw new HttpError(404, 'EVENT_NOT_FOUND', 'Unknown event')
+    response.json({ data: eventJson(event) })
+  })
   app.put('/api/events/:id', admin, async (request, response) => {
     response.json({ data: eventJson(await events.update(pathId(request.params.id), eventChanges(request))) })
   })
@@ -77,10 +86,26 @@ export function mountCatalog(app: Express, { events, bookings }: CatalogServices
   })
 
   app.post('/api/events/:id/book', async (request, response) => {
-    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), quantity(request, 'tickets'))) })
+    const input = body(request, ['tickets', 'expectedUnitPrice'])
+    const tickets = input.tickets
+    const price = input.expectedUnitPrice
+    if (typeof tickets !== 'number' || !Number.isSafeInteger(tickets) || tickets < 1 ||
+        (price !== undefined && (typeof price !== 'number' || !Number.isSafeInteger(price) || price < 0))) {
+      throw new HttpError(400, 'INVALID_INPUT', 'Invalid ticket quantity or expected price')
+    }
+    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), tickets, price as number | undefined)) })
   })
   app.get('/api/bookings/me', async (request, response) => {
-    const page = readPage(request.query)
+    const { include, ...query } = request.query
+    if (include !== undefined && (include !== 'event' || !bookingContext)) {
+      throw new HttpError(400, 'INVALID_INPUT', 'Invalid booking include')
+    }
+    const page = readPage(query)
+    const window = { ...page, limit: page.limit + 1 }
+    if (include === 'event' && bookingContext) {
+      response.json(paged(await bookingContext(response, window), page, bookingJson))
+      return
+    }
     const records = await bookings(response).mine({ ...page, limit: page.limit + 1 })
     response.json(paged(records, page, bookingJson))
   })
@@ -101,13 +126,13 @@ interface ApiServices extends CatalogServices {
   security: { authRoutes: RequestHandler; authenticate: RequestHandler; beforeJson?: RequestHandler[] }
 }
 
-export function createApi({ events, bookings, security, logError }: ApiServices) {
+export function createApi({ events, bookings, security, logError, eventDetail, bookingContext }: ApiServices) {
   if (!security || typeof security.authenticate !== 'function' || typeof security.authRoutes !== 'function') {
     throw new Error('Authentication wiring is required')
   }
   const app = createHttpShell(security.beforeJson)
   app.use('/api/auth', security.authRoutes)
   app.use(['/api/events', '/api/bookings'], security.authenticate)
-  mountCatalog(app, { events, bookings }, requireAdmin)
+  mountCatalog(app, { events, bookings, eventDetail, bookingContext }, requireAdmin)
   return finishHttpShell(app, logError)
 }

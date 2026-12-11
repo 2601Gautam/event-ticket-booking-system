@@ -68,3 +68,4 @@ Use Docker PostgreSQL and disposable databases for the primary Phase 2 compariso
 
 Later, use an isolated Neon project or benchmark branch with synthetic data and credentials that cannot access production. Report repeatable warm queries, connection checkout and fresh connection latency separately for pooled and direct endpoints. Record region, client location, compute configuration and time-to-first-query after verified compute suspension where applicable. Store cloud results separately and label network and cold-start measurements explicitly. No Neon measurements have been collected.
 
+The measured local PostgreSQL campaign is available in the [Phase 2 performance report](PHASE2-PERFORMANCE.md). Cloud measurements remain separate.

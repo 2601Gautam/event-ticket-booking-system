@@ -42,7 +42,7 @@ export class Bookings {
     const event = this.store.findEvent(booking.eventId)
     if (!event) throw new Error('Unknown event')
 
-    if (this.clock() >= event.startsAt) throw new Error('Event has started')
+    requireEventNotStarted(event, this.clock())
     const seats = event.seats + booking.tickets
     if (!Number.isSafeInteger(seats)) throw new Error('Seat count out of range')
 
@@ -74,10 +74,14 @@ export class Bookings {
 
 function purchaseTotal(event: Event, tickets: number, bookedAt: number): number {
   if (!Number.isSafeInteger(tickets) || tickets < 1) throw new Error('Invalid ticket quantity')
-  if (bookedAt >= event.startsAt) throw new Error('Event has started')
+  requireEventNotStarted(event, bookedAt)
   if (tickets > event.seats) throw new Error('Insufficient seats')
 
   const total = event.price * tickets
   if (!Number.isSafeInteger(total)) throw new Error('Booking total out of range')
   return total
+}
+
+function requireEventNotStarted(event: Event, time: number): void {
+  if (time >= event.startsAt) throw new Error('Event has started')
 }

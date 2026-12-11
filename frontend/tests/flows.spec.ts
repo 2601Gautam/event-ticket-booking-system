@@ -1,15 +1,16 @@
 import { expect,test } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 
-async function signIn(page:import('@playwright/test').Page,email:string,password:string) {
+async function signIn(page:import('@playwright/test').Page,email:string,password:string,returnToDetail=false) {
   await page.goto('/login')
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password',{exact:true}).fill(password)
   await page.getByRole('button',{name:'Sign in',exact:true}).click()
-  await expect(page.getByRole('heading',{name:'Upcoming events',exact:true})).toBeVisible()
+  if(returnToDetail) await expect(page.getByRole('heading',{name:'Tickets',exact:true})).toBeVisible()
+  else await expect(page.getByRole('heading',{name:'Upcoming events',exact:true})).toBeVisible()
 }
 
-for(const width of [390,768,1440]) test('real booking and admin flow at '+width,async ({page})=>{
+for(const width of [390,768,1440]) test('real booking and admin flow at '+width,async ({page,request})=>{
   await page.setViewportSize({width,height:900})
   const suffix=randomUUID().slice(0,6)
   const event='Printworks Sessions '+suffix
@@ -51,6 +52,17 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByRole('link',{name:event,exact:true}).click()
   await expect(page.getByText('3 tickets available')).toBeVisible()
   await page.screenshot({path:'test-results/detail-'+width+'.png',fullPage:true})
+  if(width===1440) {
+    const session=await request.post('/api/auth/login',{data:{email:'admin@example.test',password:'Browser fixture only'}})
+    const token=(await session.json()).data.accessToken
+    const id=page.url().split('/').at(-1)
+    const edit=await request.put('/api/events/'+id,{headers:{Authorization:'Bearer '+token},data:{price:2700}})
+    expect(edit.ok()).toBe(true)
+    await page.getByRole('button',{name:'Book tickets'}).click()
+    await expect(page.getByRole('alert')).toContainText('Ticket price changed')
+    await expect(page.getByText('₹27.00',{exact:true}).first()).toBeVisible()
+    await expect(page.getByText('3 tickets available')).toBeVisible()
+  }
   await page.getByLabel('Ticket quantity').fill('2')
   await page.getByRole('button',{name:'Book tickets'}).click()
   await expect(page.getByText('Booking confirmed')).toBeVisible()
@@ -64,4 +76,14 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByRole('button',{name:'Search',exact:true}).click()
   await page.getByRole('link',{name:event,exact:true}).click()
   await expect(page.getByText('3 tickets available')).toBeVisible()
+  if(width===390) {
+    await page.getByRole('button',{name:'Log out'}).click()
+    await signIn(page,'admin@example.test','Browser fixture only',true)
+    await page.getByRole('link',{name:'Manage events'}).click()
+    await page.getByRole('link',{name:'Manage '+event}).click()
+    await page.getByRole('button',{name:'Archive event'}).click()
+    await page.getByRole('dialog').getByRole('button',{name:'Archive event'}).click()
+    await expect(page.getByRole('heading',{name:'Manage events',exact:true})).toBeVisible()
+    await expect(page.getByRole('link',{name:'Manage '+event})).toHaveCount(0)
+  }
 })

@@ -23,7 +23,9 @@ try {
   }
   process.on('SIGINT', onSignal)
   process.on('SIGTERM', onSignal)
-  console.log('Ticket API listening on ' + config.host + ':' + config.port)
+  console.log(config.host === '127.0.0.1'
+    ? 'Local ticket API listening at http://127.0.0.1:' + config.port
+    : 'Ticket API listening on port ' + config.port)
 } catch (error) {
   await pool.end()
   logUnexpected(error)

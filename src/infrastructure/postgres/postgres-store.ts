@@ -1,5 +1,7 @@
 import type { Pool, PoolClient } from 'pg'
 import type { Event } from '../../events/event.ts'
+import type { EventFilter } from '../../events/event-service.ts'
+import type { EventMutation, TransactionalEventRepository } from '../../events/transactional-event-repository.ts'
 import type { EventRepository } from '../../events/event-repository.ts'
 import type { Booking } from '../../bookings/booking.ts'
 import type { BookingRepository } from '../../bookings/booking-repository.ts'
@@ -49,7 +51,7 @@ async function countConfirmed(db: Pool | PoolClient, id: string): Promise<number
   return safeInteger(rows[0].tickets)
 }
 
-export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository>, TransactionalBookingRepository {
+export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository>, TransactionalBookingRepository, TransactionalEventRepository {
   private readonly pool: Pool
 
   constructor(pool: Pool) {
@@ -75,25 +77,42 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     return rows[0] && eventFromRow(rows[0])
   }
 
-  async save(event: Event): Promise<void> {
-    try {
-      const result = await this.pool.query(`INSERT INTO events
-        (id, code, code_key, name, venue, category, starts_at, price, seats)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-        ON CONFLICT (id) DO UPDATE SET code = excluded.code, code_key = excluded.code_key,
-          name = excluded.name, venue = excluded.venue, category = excluded.category,
-          starts_at = excluded.starts_at, price = excluded.price, seats = excluded.seats
-        WHERE events.deleted_at IS NULL`,
-      [event.id, event.code, event.code.trim().toLowerCase(), event.name, event.venue, event.category,
-        new Date(event.startsAt), event.price, event.seats])
-      if (result.rowCount === 0) throw new EngineError('EVENT_NOT_FOUND', 'Event was deleted')
-    } catch (error) {
-      if (typeof error === 'object' && error !== null && 'constraint' in error &&
-          error.constraint === 'events_active_code_key') {
-        throw new EngineError('DUPLICATE_EVENT_CODE', 'Duplicate code')
-      }
-      throw error
-    }
+  save(event: Event): Promise<void> {
+    return writeEvent(this.pool, event, true)
+  }
+
+  createEvent(event: Event): Promise<void> {
+    return writeEvent(this.pool, event, false)
+  }
+
+  withEventMutation<T>(operation: (transaction: EventMutation) => Promise<T>): Promise<T> {
+    return inTransaction(this.pool, client => operation({
+      lockEvent: id => lockEvent(client, id),
+      confirmedTickets: id => countConfirmed(client, id),
+      save: event => writeEvent(client, event, true),
+      archive: async id => {
+        await client.query('UPDATE events SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1', [id])
+      },
+    }))
+  }
+
+  async upcomingEvents(now: number, filter: EventFilter): Promise<Event[]> {
+    const { rows } = await this.pool.query<EventRow>(`SELECT * FROM events
+      WHERE deleted_at IS NULL AND starts_at > $1
+        AND ($2::text IS NULL OR strpos(lower(name), lower($2)) > 0)
+        AND ($3::text IS NULL OR strpos(lower(venue), lower($3)) > 0)
+        AND ($4::text IS NULL OR lower(category) = lower($4))
+        AND ($5::timestamptz IS NULL OR starts_at >= $5)
+        AND ($6::timestamptz IS NULL OR starts_at <= $6)
+        AND ($7::bigint IS NULL OR price >= $7)
+        AND ($8::bigint IS NULL OR price <= $8)
+      ORDER BY starts_at, id`, [
+      new Date(now), filter.name, filter.venue, filter.category,
+      filter.from === undefined ? null : new Date(filter.from),
+      filter.to === undefined ? null : new Date(filter.to),
+      filter.minPrice, filter.maxPrice,
+    ])
+    return rows.map(eventFromRow)
   }
 
   async remove(id: string): Promise<void> {
@@ -178,5 +197,28 @@ async function writeBooking(client: PoolClient, event: Event, booking: Booking):
       WHERE id = $1 AND event_id = $2 AND user_id = $3 AND tickets = $4 AND status = 'confirmed'`,
     [booking.id, booking.eventId, booking.userId, booking.tickets])
     if (!cancelled.rowCount) throw new EngineError('BOOKING_CANCELLED', 'Booking is not cancellable')
+  }
+}
+
+async function writeEvent(db: Pool | PoolClient, event: Event, update: boolean): Promise<void> {
+  try {
+    const result = await db.query(`INSERT INTO events
+      (id, code, code_key, name, venue, category, starts_at, price, seats)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      ${update ? `ON CONFLICT (id) DO UPDATE SET code = excluded.code, code_key = excluded.code_key,
+        name = excluded.name, venue = excluded.venue, category = excluded.category,
+        starts_at = excluded.starts_at, price = excluded.price, seats = excluded.seats
+      WHERE events.deleted_at IS NULL` : ''}`,
+    [event.id, event.code, event.code.trim().toLowerCase(), event.name, event.venue, event.category,
+      new Date(event.startsAt), event.price, event.seats])
+    if (result.rowCount === 0) throw new EngineError('EVENT_NOT_FOUND', 'Event was deleted')
+  } catch (error) {
+    if (typeof error === 'object' && error !== null && 'constraint' in error &&
+        error.constraint === 'events_active_code_key') {
+      throw new EngineError('DUPLICATE_EVENT_CODE', 'Duplicate code')
+    }
+    if (typeof error === 'object' && error !== null && 'constraint' in error &&
+        error.constraint === 'events_pkey') throw new EngineError('DUPLICATE_ID', 'Event ID already exists')
+    throw error
   }
 }

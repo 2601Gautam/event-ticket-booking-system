@@ -1,0 +1,105 @@
+import type { Request } from 'express'
+import type { EventChanges, EventDetails } from '../events/event.ts'
+import type { EventFilter } from '../events/event-service.ts'
+import { HttpError } from './http-error.ts'
+
+const textFields = ['code', 'name', 'venue', 'category'] as const
+const editFields = [...textFields, 'startsAt', 'price'] as const
+const filterFields = ['name', 'venue', 'category', 'from', 'to', 'minPrice', 'maxPrice'] as const
+const timestampPattern = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/
+
+function invalid(field: string): never {
+  throw new HttpError(400, 'INVALID_INPUT', 'Invalid ' + field)
+}
+
+export function isUuid(value: unknown): value is string {
+  return typeof value === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value)
+}
+
+export function pathId(value: unknown): string {
+  return isUuid(value) ? value : invalid('id')
+}
+
+function keys(object: Record<string, unknown>, allowed: readonly string[]): void {
+  for (const key of Object.keys(object)) if (!allowed.includes(key)) invalid(key)
+}
+
+function body(request: Request, allowed: readonly string[]): Record<string, unknown> {
+  if (!request.is('application/json')) {
+    throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Expected application/json')
+  }
+  const value: unknown = request.body
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) invalid('body')
+  const object = value as Record<string, unknown>
+  keys(object, allowed)
+  return object
+}
+
+function text(value: unknown, field: string): string {
+  if (typeof value !== 'string' || !value.trim() || value.length > 200 || value.includes('\0')) invalid(field)
+  return value
+}
+
+function integer(value: unknown, field: string, min = 0): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min) invalid(field)
+  return value
+}
+
+function timestamp(value: unknown, field: string): number {
+  if (typeof value !== 'string') invalid(field)
+  const parts = timestampPattern.exec(value)
+  if (!parts || parts[1] === '0000') invalid(field)
+  const day = new Date(parts[1] + '-' + parts[2] + '-' + parts[3] + 'T00:00:00Z')
+  if (day.getUTCDate() !== Number(parts[3])) invalid(field)
+  const time = Date.parse(value)
+  if (!Number.isFinite(time)) invalid(field)
+  return time
+}
+
+export function eventDetails(request: Request): EventDetails {
+  const input = body(request, [...editFields, 'seats'])
+  return {
+    code: text(input.code, 'code'), name: text(input.name, 'name'),
+    venue: text(input.venue, 'venue'), category: text(input.category, 'category'),
+    startsAt: timestamp(input.startsAt, 'startsAt'), price: integer(input.price, 'price'),
+    seats: integer(input.seats, 'seats'),
+  }
+}
+
+export function eventChanges(request: Request): EventChanges {
+  const input = body(request, editFields)
+  if (!Object.keys(input).length) invalid('body')
+  const changes: EventChanges = {}
+  for (const field of textFields) if (field in input) changes[field] = text(input[field], field)
+  if ('startsAt' in input) changes.startsAt = timestamp(input.startsAt, 'startsAt')
+  if ('price' in input) changes.price = integer(input.price, 'price')
+  return changes
+}
+
+export function quantity(request: Request, field: 'seats' | 'tickets'): number {
+  return integer(body(request, [field])[field], field, 1)
+}
+
+export function searchFilter(query: Record<string, unknown>): EventFilter {
+  keys(query, filterFields)
+  const filter: EventFilter = {}
+  for (const field of ['name', 'venue', 'category'] as const) {
+    if (field in query) filter[field] = text(query[field], field)
+  }
+  for (const field of ['from', 'to'] as const) {
+    if (field in query) filter[field] = timestamp(query[field], field)
+  }
+  for (const field of ['minPrice', 'maxPrice'] as const) {
+    if (!(field in query)) continue
+    const value = query[field]
+    if (typeof value !== 'string' || !/^\d+$/.test(value)) invalid(field)
+    filter[field] = integer(Number(value), field)
+  }
+  if ((filter.from ?? -Infinity) > (filter.to ?? Infinity)) invalid('date range')
+  if ((filter.minPrice ?? 0) > (filter.maxPrice ?? Infinity)) invalid('price range')
+  return filter
+}
+
+export function noQuery(query: Record<string, unknown>): void {
+  keys(query, [])
+}

@@ -68,3 +68,10 @@ Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The su
 Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately. For its results, see the [test report](PHASE3-TEST-REPORT.md) and [staging smoke procedure](STAGING.md).
 
 Booking POST requests are independent purchases and have no idempotency key. If the outcome is unknown after a dropped response, reconcile the actor's booking history before retrying. Duplicate cancellation cannot restore seats twice.
+
+## Phase 5 frontend contracts
+
+- Protected `GET /api/auth/me` returns the current actor's public `id`, `email`, and `role`.
+- Protected `GET /api/events/:id` returns an active event by UUID. Archived or unknown IDs return 404. Started events can be read, but cannot be booked.
+- `GET /api/bookings/me?include=event` adds an owner-scoped event projection with `name`, `startsAt`, and `archived`. The existing response remains the default.
+- Booking requests may supply the displayed integer `expectedUnitPrice`. The server compares it while holding the event lock and returns `409 PRICE_CHANGED` before any write if it differs.

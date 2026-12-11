@@ -36,3 +36,7 @@ I used OpenAI Codex for the Phase 3 security design, test-first authentication c
 The main benefit was the shorter feedback loop between a failing test, a verified fix, and a reviewable commit. Phase 1 event-management work grouped several behaviors into shared red–green cycles. Later work used separate failing-test and fix commits where applicable. Benchmark smoke runs exposed missing instrumentation and were excluded from the baseline after the harness was corrected. I approved the Phase 1 design and requested the follow-up architecture and database work.
 
 The [Phase 1 conversation](prompts/codex-phase-1.txt) and its [continuation through the Phase 2 review preparation](prompts/codex-phase-2.txt) and the [continuation through Phase 3 review preparation](prompts/codex-phase-3.txt) preserve the visible conversation, with permitted local-path and personal-information redactions.
+
+## Phase 5 frontend
+
+House List provides attendee discovery and booking alongside the admin event catalog. See [local development, deployment preparation, and limitations](PHASE5-IMPLEMENTATION.md).

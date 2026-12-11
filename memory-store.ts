@@ -8,6 +8,14 @@ export class MemoryStore implements Store, BookingStore {
     return [...this.bookings.values()].filter(booking => booking.userId === userId)
   }
 
+  confirmedTickets(eventId: string): number {
+    let tickets = 0
+    for (const booking of this.bookings.values()) {
+      if (booking.eventId === eventId && booking.status === 'confirmed') tickets += booking.tickets
+    }
+    return tickets
+  }
+
   findBooking(id: string) {
     return this.bookings.get(id)
   }

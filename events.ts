@@ -13,6 +13,7 @@ export interface Store {
   all(): Event[]
   save(event: Event): void
   remove(id:string): void
+  confirmedTickets(eventId: string): number
 }
 export class Events {
   private store: Store
@@ -41,11 +42,17 @@ export class Events {
     const current = this.find(id)
     return this.save({...current,...changes,id,seats:current.seats})
   }
-  delete(id:string) { this.store.remove(this.find(id).id) }
+  delete(id: string) {
+    const event = this.find(id)
+    if (this.store.confirmedTickets(id) > 0) throw new Error('Event has confirmed bookings')
+    this.store.remove(event.id)
+  }
   addSeats(id:string, count:number) {
     if (!Number.isSafeInteger(count) || count < 1) throw new Error('Invalid seats')
     const current = this.find(id)
-    return this.save({...current,seats:current.seats+count})
+    const seats = current.seats + count
+    if (!Number.isSafeInteger(seats + this.store.confirmedTickets(id))) throw new Error('Invalid seats')
+    return this.save({ ...current, seats })
   }
   upcoming() {
     const now = this.clock()

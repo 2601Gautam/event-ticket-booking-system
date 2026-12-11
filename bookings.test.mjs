@@ -120,9 +120,10 @@ test('rejects cancellation by another user and an unknown booking without changi
 })
 
 test('rejects cancellation when restoring seats would exceed the safe integer range', () => {
-  const { store, events, event, bookings } = setup()
+  const { store, event, bookings } = setup()
   const purchase = bookings.book(event.id, 2)
-  events.addSeats(event.id, Number.MAX_SAFE_INTEGER - 1)
+  // Simulate a pre-existing store record whose capacity is already out of range.
+  store.save({ ...event, seats: Number.MAX_SAFE_INTEGER })
 
   assert.throws(() => bookings.cancel(purchase.id), /Seat count out of range/)
   assert.deepEqual(bookings.mine(), [purchase])

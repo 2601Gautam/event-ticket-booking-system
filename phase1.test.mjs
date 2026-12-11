@@ -91,3 +91,15 @@ test('rejects non-text event details and a fractional timestamp before saving', 
   assert.throws(() => events.update(event.id, { startsAt: 1000.5 }), /Invalid startsAt/)
   assert.deepEqual(events.upcoming(), [event])
 })
+
+test('changing event codes releases the old code and keeps the new code reserved through bookings', () => {
+  const { events, bookings, event } = setup()
+  const updated = events.update(event.id, { code: 'NEW' })
+  const replacement = events.create({ ...event, code: 'show' })
+  assert.throws(() => events.update(updated.id, { code: replacement.code }), /Duplicate code/)
+  const purchase = bookings.book(updated.id, 1)
+  bookings.cancel(purchase.id)
+  assert.throws(() => events.create({ ...event, code: ' new ' }), /Duplicate code/)
+  events.delete(updated.id)
+  assert.equal(events.create({ ...event, code: 'new' }).code, 'new')
+})

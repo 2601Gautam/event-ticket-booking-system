@@ -1,37 +1,34 @@
-# Event Ticket Booking Engine
+# Event Ticket Booking System
 
-Phase 1 is a single-user, in-memory TypeScript engine for event management and ticket booking. It supports event creation, editing, deletion, upcoming listings, search and filters, seat additions, ticket purchases, cancellation, and user booking history. It preserves purchase totals and cancelled records. A purchase or cancellation writes the booking and updated inventory together.
+An event catalog and booking engine with two execution paths. Phase 1 is a single-user TypeScript engine with in-memory storage. Phase 2 adds a loopback-only Express REST API and PostgreSQL persistence. Both use the same pricing, ownership, timing, and inventory rules.
 
-## Setup
+## Run Phase 2 locally
 
-Use Node.js 24 or later. Run `npm ci` from the repository root before testing. For database setup, migrations, and isolated PostgreSQL tests, see [PostgreSQL persistence](POSTGRESQL.md). From the repository root run:
+1. Install Node.js 24 or later and Docker with Compose. Run `npm ci`.
+2. Copy `.env.example` to `.env` and supply separate local passwords and connection URLs.
+3. Start the development database with `docker compose up -d --wait postgres`. Run `npm run db:migrate`.
+4. Provision a development user and set `API_ACTOR_ID` as described in the [API startup guide](API.md). Run `npm start`.
 
-```powershell
-npm test
-node --test --experimental-test-coverage
-node --expose-gc benchmark.mjs benchmark-output.json
-```
+The API listens only on loopback and uses the configured development user. Authentication, admin authorization, and the frontend remain later-phase acceptance items. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
-Import `createEngine` from `src/index.ts` and pass a `userId` to construct the in-memory event and booking services. Pass a clock to exercise time-dependent rules deterministically. Event timestamps use epoch milliseconds and prices use integer minor currency units.
+For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
-## Phase 1 scope
+## Verify
 
-The engine holds data in one process. A restart loses all data. It provides no concurrent booking guarantees across processes. Those Phase 1 measurements exclude persistence, network requests, authentication and frontend overhead. The Phase 2 branch adds PostgreSQL repositories, migrations, and a local REST API. See the [REST API contract and startup guide](API.md). The synchronous engine described above still uses memory.
+- Run `npm run typecheck` and `npm test`.
+- Start the disposable workload database with `docker compose --profile workloads up -d --wait workload-db`. Point `PG_TEST_ADMIN_URL` at its dedicated loopback port and run `npm run test:postgres`. For a single complete run, export that variable before running `node --test --experimental-test-coverage`.
+- See the [Phase 2 test report](PHASE2-TEST-REPORT.md), [coverage report](PHASE2-COVERAGE.md), and [architecture](ARCHITECTURE.md).
 
-See the [architecture review](ARCHITECTURE.md) and [checkpoint test report](CHECKPOINT-TEST-REPORT.md). The [earlier test report](TEST-REPORT.md) records a historical test run.
+## Performance
 
-## Measured performance
+The Phase 1 in-memory benchmark covered 699,300 timed operations per version. The Phase 2 Docker campaign covered 28,800 timed operations across 258 trials with zero unexpected failures and zero inventory discrepancies. At 10,000 events, direct PostgreSQL booking averaged 7.33 ms and cancellation averaged 7.96 ms. Mixed HTTP throughput went from 156 operations per second at one virtual user to 548 at 50. p95 rose from 11.41 ms to 114.32 ms. These local results establish a baseline for the tested workloads.
 
-The AMD Ryzen 7 5800HS Windows host ran Node.js 24.16.0. Both benchmark versions completed 189 runs and 699,300 timed operations using catalogs and sequential workloads of 100, 1,000 and 10,000. Both recorded zero unexpected failures and passed every inventory check. The optional 100,000 tier was skipped because of the cost of the paired workload on the original implementation.
-
-At 10,000 starting events and 10,000 create operations, indexing normalized event codes changed mean creation latency from 0.82124 ms to 0.00198 ms and measured throughput from 1,227 to 470,798 operations per second. These are historical measurements of commits `0dcaed1` and `0284266`, respectively. See the [performance report](PERFORMANCE.md), [baseline raw data](benchmark-baseline.json), and [indexed raw data](benchmark-indexed.json).
+See [cumulative results](PERFORMANCE.md), the [Phase 2 comparison, charts, and reproduction instructions](PHASE2-PERFORMANCE.md), and the [raw Docker runs](phase2-benchmark-docker.json). Cloud performance measurements remain separate and have yet to be collected.
 
 ## My AI Usage
 
-I used OpenAI Codex throughout Phase 1 to interpret the assessment, discuss the architecture, write and run tests, implement and review the engine, build and run the benchmark, refactor the modules, and prepare this checkpoint. Codex made the AI-assisted commits and added its co-author trailer. The benchmark values come from recorded runs.
+I used OpenAI Codex for assessment review, architecture design, test-first implementation, code review, migration and repository development, REST integration, Neon configuration verification, benchmarking, and release preparation. Codex wrote and ran tests and benchmark scripts and used the measured PostgreSQL and Docker output in the reports.
 
-Codex shortened the feedback loop by running failing tests before fixes and comparing the original and indexed workloads. The first event-management implementation grouped several features into shared red–green batches. Later booking, cancellation and regression fixes used separate test and implementation commits where applicable. I reviewed the Phase 1 design and requested a further architecture review after the initial implementation.
+The main benefit was the shorter feedback loop between a failing test, a verified fix, and a reviewable commit. Phase 1 event-management work grouped several behaviors into shared red–green cycles. Later work used separate failing-test and fix commits where applicable. Benchmark smoke runs exposed missing instrumentation and were excluded from the baseline after the harness was corrected. I approved the Phase 1 design and requested the follow-up architecture and database work.
 
-I also used Codex for Phase 2 persistence design, migration and repository tests, transactional booking, REST integration, and verification on a real PostgreSQL instance.
-
-See [the Codex conversation](prompts/codex-phase-1.txt) for the visible conversation through the checkpoint capture.
+The [Phase 1 conversation](prompts/codex-phase-1.txt) and its [continuation through the Phase 2 review preparation](prompts/codex-phase-2.txt) preserve the visible conversation, with permitted local-path and personal-information redactions.

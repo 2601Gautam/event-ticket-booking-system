@@ -66,3 +66,64 @@ Query filter types live at the event repository boundary, where readers and serv
 
 The collection routes execute one SQL query each, with no N+1 behavior. Book and cancel issue a fixed number of commands inside one transaction. Existing indexes support active start-time ordering, owner history and confirmed booking lookups. Deeper query-plan tuning, keyset pagination and contention measurement can be evaluated against representative workloads.
 
+## Phase 2 runtime and storage
+
+```mermaid
+flowchart LR
+    Client[Local HTTP client] --> HTTP[Express routes and validation]
+    HTTP --> UseCases[Event and booking application services]
+    UseCases --> Rules[Shared domain rules]
+    UseCases --> Ports[Repository and transaction contracts]
+    SQL[PostgreSQL adapter] -. implements .-> Ports
+    SQL --> Runtime[Runtime connection pool]
+    Runtime --> DB[(PostgreSQL)]
+    Migrate[Prisma migration deploy] --> Direct[Direct migration connection]
+    Direct --> DB
+    Memory[Phase 1 in-memory engine] --> Rules
+```
+
+```mermaid
+sequenceDiagram
+    participant A as Booking use case
+    participant P as PostgreSQL transaction
+    A->>P: Begin READ COMMITTED
+    opt Cancellation
+        A->>P: Read booking reference
+    end
+    A->>P: Lock event row
+    opt Cancellation
+        A->>P: Lock and recheck booking row
+    end
+    A->>A: Evaluate shared domain rules
+    A->>P: Write seats and booking
+    alt Both writes succeed
+        A->>P: Commit and release
+    else A rule or write fails
+        A->>P: Roll back and release or discard connection
+    end
+```
+
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : owns
+    EVENTS ||--o{ BOOKINGS : records
+    USERS {
+        uuid id PK
+        text email
+    }
+    EVENTS {
+        uuid id PK
+        text code_key
+        bigint price
+        bigint seats
+        timestamptz deleted_at
+    }
+    BOOKINGS {
+        uuid id PK
+        uuid user_id FK
+        uuid event_id FK
+        bigint tickets
+        bigint total_price
+        text status
+    }
+```

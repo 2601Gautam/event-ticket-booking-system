@@ -19,7 +19,7 @@ Send access tokens via `Authorization: Bearer <token>` over HTTPS outside loopba
 
 Every event and booking route requires authentication. Both roles can browse, search, book and access their own booking history. Only ADMIN can create, edit, archive and add seats. Only the original owner can cancel a booking, including when the caller is ADMIN. `401` denotes missing or invalid authentication and `403` denotes insufficient privileges or an ownership failure.
 
-The server sends security headers and allows only configured cross-origin clients. Registration and login share a limit of 10 requests per source IP per 15 minutes and 60 total per process per minute. Excess attempts return `429` with `Retry-After`. Forwarded IP headers are ignored. Behind a shared proxy, clients share the proxy's bucket until a trusted-proxy policy is configured. These local limits reset on restart and are per process.
+The server sends security headers and allows only configured cross-origin clients. Registration and login share a limit of 10 requests per source IP per 15 minutes and 60 total per process per minute. Login also limits failed attempts to five per normalized account per 15 minutes. Excess attempts return `429` with `Retry-After`. Forwarded IP headers are ignored. Behind a shared proxy, clients share the proxy's bucket until a trusted-proxy policy is configured. These local limits reset on restart and are per process.
 
 ## Endpoints
 

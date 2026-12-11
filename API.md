@@ -66,3 +66,5 @@ Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The su
 ## Regression and release checks
 
 Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately. For its results, see the [test report](PHASE3-TEST-REPORT.md) and [staging smoke procedure](STAGING.md).
+
+Booking POST requests are independent purchases and have no idempotency key. If the outcome is unknown after a dropped response, reconcile the actor's booking history before retrying. Duplicate cancellation cannot restore seats twice.

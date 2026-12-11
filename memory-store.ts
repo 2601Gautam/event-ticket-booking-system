@@ -8,6 +8,10 @@ export class MemoryStore implements Store, BookingStore {
     return [...this.bookings.values()].filter(booking => booking.userId === userId)
   }
 
+  findBooking(id: string) {
+    return this.bookings.get(id)
+  }
+
   findEvent(id: string) {
     return this.records.get(id)
   }

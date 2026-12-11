@@ -13,6 +13,7 @@ export type Booking = Readonly<{
 
 export interface BookingStore {
   bookingsFor(userId: string): Booking[]
+  findBooking(id: string): Booking | undefined
   findEvent(id: string): Event | undefined
   // Persist the replacement event and booking together or leave both untouched.
   commitBooking(event: Event, booking: Booking): void
@@ -31,6 +32,17 @@ export class Bookings {
 
   mine(): Booking[] {
     return this.store.bookingsFor(this.userId)
+  }
+
+  cancel(bookingId: string): Booking {
+    const booking = this.store.findBooking(bookingId)
+    if (!booking) throw new Error('Unknown booking')
+    const event = this.store.findEvent(booking.eventId)
+    if (!event) throw new Error('Unknown event')
+
+    const cancelled: Booking = Object.freeze({ ...booking, status: 'cancelled' })
+    this.store.commitBooking({ ...event, seats: event.seats + booking.tickets }, cancelled)
+    return cancelled
   }
 
   book(eventId: string, tickets: number): Booking {

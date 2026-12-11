@@ -16,7 +16,7 @@ Import `createEngine` from `src/index.ts` and pass a `userId` to construct the i
 
 ## Phase 1 scope
 
-The engine holds data in one process. A restart loses all data. It provides no concurrent booking guarantees across processes. Those Phase 1 measurements exclude persistence, network requests, authentication and frontend overhead. The Phase 2 branch adds PostgreSQL repositories and migrations. The synchronous engine described above still uses memory.
+The engine holds data in one process. A restart loses all data. It provides no concurrent booking guarantees across processes. Those Phase 1 measurements exclude persistence, network requests, authentication and frontend overhead. The Phase 2 branch adds PostgreSQL repositories, migrations, and a local REST API. See the [REST API contract and startup guide](API.md). The synchronous engine described above still uses memory.
 
 See the [architecture review](ARCHITECTURE.md) and [checkpoint test report](CHECKPOINT-TEST-REPORT.md). The [earlier test report](TEST-REPORT.md) records a historical test run.
 
@@ -32,6 +32,6 @@ I used OpenAI Codex throughout Phase 1 to interpret the assessment, discuss the 
 
 Codex shortened the feedback loop by running failing tests before fixes and comparing the original and indexed workloads. The first event-management implementation grouped several features into shared red–green batches. Later booking, cancellation and regression fixes used separate test and implementation commits where applicable. I reviewed the Phase 1 design and requested a further architecture review after the initial implementation.
 
-I also used Codex for Phase 2 persistence design, migration and repository tests, and verification on a real PostgreSQL instance.
+I also used Codex for Phase 2 persistence design, migration and repository tests, transactional booking, REST integration, and verification on a real PostgreSQL instance.
 
 See [the Codex conversation](prompts/codex-phase-1.txt) for the visible conversation through the checkpoint capture.

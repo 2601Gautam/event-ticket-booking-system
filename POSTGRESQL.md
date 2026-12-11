@@ -28,7 +28,7 @@ The adapter checks out one connection and begins a PostgreSQL `READ COMMITTED` t
 
 Cancellation reads the immutable event reference, locks the event first and then locks the booking row. It rechecks ownership and cancellation status on the locked booking and checks the event start time. It restores seats and conditionally updates a confirmed booking to cancelled in the same transaction. Errors trigger rollback on the same connection.
 
-This lock ordering serializes competing booking and cancellation writes for one event across connections. The existing guarded event-removal path also takes the event lock. A future database-backed catalog update must change event details without overwriting seats, and future seat additions must lock the event before reading current capacity and confirmed tickets. The low-level snapshot save method is for repository callers that already control update sequencing. Keep transactions short. Lock contention, retry policy, idempotency after an ambiguous commit, and sustained concurrent workload testing remain follow-up work.
+This lock ordering serializes competing booking and cancellation writes for one event across connections. The existing guarded event-removal path also takes the event lock. The database-backed catalog use cases take the same event lock. Updates preserve seats from the locked snapshot, and seat additions read capacity and confirmed tickets while holding that lock. The low-level snapshot save method is for repository callers that already control update sequencing. Keep transactions short. Lock contention, retry policy, idempotency after an ambiguous commit, and sustained concurrent workload testing remain follow-up work.
 
 ## Verification
 

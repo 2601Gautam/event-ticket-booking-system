@@ -216,6 +216,14 @@ async function run(db, path, name, size, vus, count) {
   const cpu = process.cpuUsage(), before = process.memoryUsage()
   let rssPeak = before.rss, heapPeak = before.heapUsed
   let cursor = 0
+  const lockSamples = []
+  let sampling = Promise.resolve()
+  const timer = !memory && vus > 1 ? setInterval(() => {
+    sampling = sampling.then(async () => {
+      const { rows: [row] } = await db.observe.query("SELECT count(*)::int AS waiting FROM pg_stat_activity WHERE datname = $1 AND wait_event_type = 'Lock'", [db.name])
+      lockSamples.push(row.waiting)
+    })
+  }, 100) : undefined
   const started = performance.now()
   await Promise.all(Array.from({ length: vus }, async () => {
     while (cursor < count) {
@@ -232,6 +240,8 @@ async function run(db, path, name, size, vus, count) {
   }))
   const durationMs = performance.now() - started
   const consumed = process.cpuUsage(cpu)
+  clearInterval(timer)
+  await sampling
   db.metrics.stop()
   const inventory = memory ? store.all() : await store.all()
   const bookingRows = memory ? store.bookingsFor(owner) : await store.bookingsFor(owner)
@@ -245,13 +255,13 @@ async function run(db, path, name, size, vus, count) {
     sql: metrics && { queriesPerOp: metrics.queries.length / count, roundTripMs: stats(metrics.queries),
       byVerb: Object.fromEntries(Object.entries(metrics.byVerb).map(([verb, times]) => [verb, stats(times)])),
       transactionMs: stats(metrics.transactions), acquisitionMs: stats(metrics.acquire),
-      poolPeakBusy: metrics.poolPeakBusy, poolPeakWaiting: metrics.poolPeakWaiting, slowQueries: metrics.slowQueries } }
+      lockSamples, poolPeakBusy: metrics.poolPeakBusy, poolPeakWaiting: metrics.poolPeakWaiting, slowQueries: metrics.slowQueries } }
 }
 
 const dbName = 'ticket_bench_' + randomUUID().replaceAll('-', '')
 const admin = new pg.Pool({ connectionString: adminUrl, connectionTimeoutMillis: 5000 })
 const results = [], plans = {}
-let pool, server, created = false
+let pool, observer, server, created = false
 try {
   await admin.query('CREATE DATABASE "' + dbName + '"')
   created = true
@@ -262,11 +272,12 @@ try {
   })
   pool = new pg.Pool({ connectionString: url.href, max: 10, connectionTimeoutMillis: 5000,
     lock_timeout: 2000, statement_timeout: 15000, idle_in_transaction_session_timeout: 10000 })
+  observer = new pg.Pool({ connectionString: adminUrl, max: 1, connectionTimeoutMillis: 5000 })
   const store = new PostgresStore(pool)
   await store.createUser({ id: owner, email: 'benchmark@example.test' })
   server = createLocalApi(store, { actor: owner, clock, logError: () => {} }).listen(0, '127.0.0.1')
   await once(server, 'listening')
-  const db = { pool, store, metrics: instrument(pool), base: 'http://127.0.0.1:' + server.address().port }
+  const db = { pool, store, observe: observer, name: dbName, metrics: instrument(pool), base: 'http://127.0.0.1:' + server.address().port }
   const environment = (await pool.query(`SELECT current_setting('server_version') AS postgres,
     current_setting('shared_buffers') AS shared_buffers,current_setting('max_connections') AS max_connections,
     current_setting('track_io_timing') AS track_io_timing, current_setting('fsync') AS fsync,
@@ -303,6 +314,7 @@ try {
 } finally {
   if (server) await new Promise(resolve => server.close(() => resolve()))
   if (pool) await pool.end()
+  if (observer) await observer.end()
   if (created) await admin.query('DROP DATABASE "' + dbName + '"')
   await admin.end()
 }

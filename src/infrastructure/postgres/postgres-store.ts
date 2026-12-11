@@ -134,13 +134,10 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   async commitBooking(event: Event, booking: Booking): Promise<void> {
     if (event.id !== booking.eventId) throw new EngineError('INVALID_INPUT', 'Booking event does not match')
     await inTransaction(this.pool, async client => {
-      const locked = await client.query<{ seats: string }>(
-        'SELECT seats FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [event.id],
-      )
-      const current = locked.rows[0]
+      const current = await lockEvent(client, event.id)
       if (!current) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
       const delta = booking.status === 'confirmed' ? -booking.tickets : booking.tickets
-      if (safeInteger(current.seats) + delta !== event.seats) {
+      if (current.seats + delta !== event.seats) {
         throw new EngineError('STALE_INVENTORY', 'Event availability has changed')
       }
       await writeBooking(client, event, booking)

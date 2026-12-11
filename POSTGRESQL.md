@@ -18,9 +18,20 @@ The user table stores a UUID and unique email. It supports persisted booking own
 
 Event removal locks the event row and refuses deletion while confirmed bookings exist. When removal succeeds, it sets `deleted_at`, excludes the event from catalog reads, and releases its code for reuse. Cancelled bookings still reference the historical event UUID. This keeps history and referential integrity at the cost of retaining tombstones and requiring an active-row predicate in catalog queries.
 
-`PostgresStore` mirrors the Phase 1 repository operations asynchronously. Booking and seat writes commit together. The adapter rejects stale seat snapshots under an event row lock. Purchase eligibility involving time and price, and validation across event edits or seat additions, still need to run inside the future asynchronous application transaction. The current synchronous engine continues to use in-memory storage.
+`PostgresStore` mirrors the Phase 1 repository operations asynchronously. Booking and seat writes commit together. The adapter rejects stale seat snapshots under an event row lock. The synchronous engine continues to use in-memory storage.
+
+## Booking and cancellation transactions
+
+Construct `TransactionalBookings` with a `PostgresStore` and a persisted actor UUID. The application service reuses the Phase 1 eligibility, ownership, pricing and cancellation rules. An injected clock or booking ID generator can make the application deterministic in tests.
+
+The adapter checks out one connection and begins a PostgreSQL `READ COMMITTED` transaction. A purchase locks the active event row before reading the clock or calculating the price and new seat count. It writes the seats and inserts the confirmed booking, and returns the booking only after commit.
+
+Cancellation reads the immutable event reference, locks the event first and then locks the booking row. It rechecks ownership and cancellation status on the locked booking and checks the event start time. It restores seats and conditionally updates a confirmed booking to cancelled in the same transaction. Errors trigger rollback on the same connection.
+
+This lock ordering serializes competing booking and cancellation writes for one event across connections. The existing guarded event-removal path also takes the event lock. A future database-backed catalog update must change event details without overwriting seats, and future seat additions must lock the event before reading current capacity and confirmed tickets. The low-level snapshot save method is for repository callers that already control update sequencing. Keep transactions short. Lock contention, retry policy, idempotency after an ambiguous commit, and sustained concurrent workload testing remain follow-up work.
 
 ## Verification
 
 The integration suite covers migrations, foreign keys, exact monetary and timestamp round-trips, repository parity, transaction rollback, soft deletion and competing writes of stale inventory. Integration tests ran against a dedicated local PostgreSQL 18.3 cluster. The Docker daemon was unavailable on the verification host.
 
+The booking integration tests use temporary PostgreSQL triggers to fail the insert or status update after the trigger confirms that the seat change is visible inside the transaction. After failure, a separate read verifies that the seat change rolled back and the booking is absent or still confirmed. Foreign-key and primary-key failures also exercise rollback.

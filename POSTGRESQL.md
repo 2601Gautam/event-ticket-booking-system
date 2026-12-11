@@ -25,7 +25,7 @@ For a fresh database, run `npm run db:migrate`. For a database created by the pr
 
 1. Create a Neon PostgreSQL database. Use a migration role with DDL rights and an application role with only the runtime privileges required on the application tables.
 2. Store the direct, TLS-enabled migration URL as `DIRECT_URL` in the release environment. Run `npm ci` and `npm run db:migrate` there. Give only the runtime process the pooled, TLS-enabled application `DATABASE_URL`. Use `PG_CONNECTION_MODE=transaction-pooler` and size `PG_POOL_MAX` for the deployment connection budget.
-3. With a transaction pooler, the driver omits session timeout startup parameters. Set and verify `lock_timeout` and `statement_timeout` defaults for the runtime role on the target database. Direct connections continue to use `PG_LOCK_TIMEOUT_MS` and `PG_STATEMENT_TIMEOUT_MS` from the environment.
+3. With a transaction pooler, the driver omits session timeout startup parameters. Set and verify `lock_timeout` and `statement_timeout` defaults for the runtime role on the target database. Direct application connections use `PG_LOCK_TIMEOUT_MS`, `PG_STATEMENT_TIMEOUT_MS`, and `PG_IDLE_TRANSACTION_TIMEOUT_MS` from the environment. Prisma uses its own direct connection and does not consume those application pool settings.
 4. The Phase 2 HTTP entry point remains loopback-only and rejects production mode. Provisioning the production database does not enable public API deployment.
 
 Use independently provisioned Neon infrastructure with synthetic data for the later cloud benchmark. Keep its credentials separate from production and from the loopback workload runners. [Neon and Prisma setup](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql)
@@ -53,3 +53,18 @@ This lock ordering serializes competing booking and cancellation writes for one 
 The integration suite covers migrations, foreign keys, exact monetary and timestamp round-trips, repository parity, transaction rollback, soft deletion and competing writes of stale inventory. Integration tests ran against a dedicated local PostgreSQL 18.3 cluster. The Docker daemon was unavailable on the verification host.
 
 The booking integration tests use temporary PostgreSQL triggers to fail the insert or status update after the trigger confirms that the seat change is visible inside the transaction. After failure, a separate read verifies that the seat change rolled back and the booking is absent or still confirmed. Foreign-key and primary-key failures also exercise rollback.
+
+## Neon runtime deadlines
+
+The Neon runtime uses a dedicated login with schema usage, user lookup, and event and booking read/write permissions. The database-owner login remains on the direct migration URL. Apply deadlines to the runtime login and database pair so administrative work keeps its own defaults:
+
+```sql
+ALTER ROLE ticket_runtime IN DATABASE your_database SET lock_timeout = '2s';
+ALTER ROLE ticket_runtime IN DATABASE your_database SET statement_timeout = '5s';
+ALTER ROLE ticket_runtime IN DATABASE your_database SET idle_in_transaction_session_timeout = '10s';
+```
+
+Run these statements over the direct connection with an authorized role. Replace `your_database` with the actual database identifier. After changing role defaults, confirm the settings over fresh pooled connections. Existing PostgreSQL backend sessions may retain their previous settings until recycled. Three fresh Neon pooled clients reported 2s, 5s and 10s. The direct migration login reported 0, 0 and 5min and retained schema creation rights.
+
+The lock deadline limits waiting behind competing writes. The statement deadline limits each SQL command. The idle deadline releases locks held by a stalled transaction. The API maps PostgreSQL lock, statement cancellation and idle transaction termination codes to a sanitized `503 DATABASE_BUSY`. Failed transactions roll back when the connection is usable. Lost connections are discarded, and the original failure is preserved if rollback also fails. These are server-side limits and do not define an end-to-end request deadline or make a retry after an ambiguous commit safe. Revisit the values using lock waits, statement latency and timeout rates from the later benchmark on an isolated target.
+

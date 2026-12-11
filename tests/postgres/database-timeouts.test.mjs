@@ -79,8 +79,7 @@ test('idle transaction termination rolls back and discards the dead connection',
     await client.query('INSERT INTO users (id, email) VALUES ($1, $2)', [
       '90000000-0000-4000-8000-000000000001', 'timeout@example.test',
     ])
-    const [error] = await terminated
-    throw error
+    await terminated
   }), { code: '25P03' })
   assert.equal((await bounded.query("SELECT count(*)::int AS count FROM users WHERE email = 'timeout@example.test'")).rows[0].count, 0)
 })

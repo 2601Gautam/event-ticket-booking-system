@@ -12,7 +12,7 @@ pool.on('error', error => logUnexpected(error))
 try {
   const app = createAuthenticatedApi(pool, config)
   const server = createServer({ requestTimeout: 30000, headersTimeout: 10000 }, app)
-  server.listen(config.port, '127.0.0.1')
+  server.listen(config.port, config.host)
   await once(server, 'listening')
   const stop = shutdownServer(server, () => pool.end())
   function onSignal() {
@@ -23,7 +23,7 @@ try {
   }
   process.on('SIGINT', onSignal)
   process.on('SIGTERM', onSignal)
-  console.log('Local ticket API listening at http://127.0.0.1:' + config.port)
+  console.log('Ticket API listening on ' + config.host + ':' + config.port)
 } catch (error) {
   await pool.end()
   logUnexpected(error)

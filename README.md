@@ -4,7 +4,7 @@ Phase 1 is a single-user, in-memory TypeScript engine for event management and t
 
 ## Setup
 
-Use Node.js 24 or later. There are no package dependencies to install. From the repository root run:
+Use Node.js 24 or later. Run `npm ci` from the repository root before testing. For database setup, migrations, and isolated PostgreSQL tests, see [PostgreSQL persistence](POSTGRESQL.md). From the repository root run:
 
 ```powershell
 npm test
@@ -16,7 +16,7 @@ Import `createEngine` from `src/index.ts` and pass a `userId` to construct the i
 
 ## Phase 1 scope
 
-The engine holds data in one process. A restart loses all data. It provides no concurrent booking guarantees across processes. Its measurements exclude persistence, network requests, authentication and frontend overhead. An HTTP API, persistent storage and frontend belong to later phases of the assessment.
+The engine holds data in one process. A restart loses all data. It provides no concurrent booking guarantees across processes. Those Phase 1 measurements exclude persistence, network requests, authentication and frontend overhead. The Phase 2 branch adds PostgreSQL repositories and migrations. The synchronous engine described above still uses memory.
 
 See the [architecture review](ARCHITECTURE.md) and [checkpoint test report](CHECKPOINT-TEST-REPORT.md). The [earlier test report](TEST-REPORT.md) records a historical test run.
 
@@ -31,5 +31,7 @@ At 10,000 starting events and 10,000 create operations, indexing normalized even
 I used OpenAI Codex throughout Phase 1 to interpret the assessment, discuss the architecture, write and run tests, implement and review the engine, build and run the benchmark, refactor the modules, and prepare this checkpoint. Codex made the AI-assisted commits and added its co-author trailer. The benchmark values come from recorded runs.
 
 Codex shortened the feedback loop by running failing tests before fixes and comparing the original and indexed workloads. The first event-management implementation grouped several features into shared red–green batches. Later booking, cancellation and regression fixes used separate test and implementation commits where applicable. I reviewed the Phase 1 design and requested a further architecture review after the initial implementation.
+
+I also used Codex for Phase 2 persistence design, migration and repository tests, and verification on a real PostgreSQL instance.
 
 See [the Codex conversation](prompts/codex-phase-1.txt) for the visible conversation through the checkpoint capture.

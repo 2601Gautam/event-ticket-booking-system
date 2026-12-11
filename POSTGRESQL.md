@@ -1,0 +1,26 @@
+# PostgreSQL persistence
+
+## Local setup
+
+1. Use Node.js 24 or later and install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`. Set a local password and use its URL-encoded value in both connection URLs. The development and test URLs use the Compose port, which defaults to 5433.
+3. Start the local server with `docker compose up -d --wait postgres`.
+4. Run `npm run db:migrate` to migrate the development database.
+5. Run `npm run test:postgres` for integration tests and `npm test` for the regular suite. To include PostgreSQL tests in the regular suite, export `PG_TEST_ADMIN_URL` in the shell first.
+
+The dedicated PostgreSQL test server needs a role that can create databases. Each integration case creates its own randomly named database and drops it during teardown. The test runner uses the URL database only as an administrative connection. Use a dedicated local or CI PostgreSQL instance for this command.
+
+The migration runner applies versioned SQL in order, records successful versions, and serializes concurrent migration runners with a transaction-scoped advisory lock. Apply new schema changes in a new migration file. `DATABASE_URL` configures the pool, and `PG_POOL_MAX` defaults to 10. The caller owns pool shutdown.
+
+## Data and deletion behavior
+
+The user table stores a UUID and unique email. It supports persisted booking ownership and leaves credential handling for the authentication phase. Both event and user foreign keys restrict physical deletion when bookings reference them. Seat counts, ticket quantities and prices use bounded integers. Monetary values are minor currency units, and timestamps use millisecond-precision `timestamptz`. The repository derives the canonical event code using the same case normalization as the in-memory adapter. The database enforces uniqueness of that canonical key among active events.
+
+Event removal locks the event row and refuses deletion while confirmed bookings exist. When removal succeeds, it sets `deleted_at`, excludes the event from catalog reads, and releases its code for reuse. Cancelled bookings still reference the historical event UUID. This keeps history and referential integrity at the cost of retaining tombstones and requiring an active-row predicate in catalog queries.
+
+`PostgresStore` mirrors the Phase 1 repository operations asynchronously. Booking and seat writes commit together. The adapter rejects stale seat snapshots under an event row lock. Purchase eligibility involving time and price, and validation across event edits or seat additions, still need to run inside the future asynchronous application transaction. The current synchronous engine continues to use in-memory storage.
+
+## Verification
+
+The integration suite covers migrations, foreign keys, exact monetary and timestamp round-trips, repository parity, transaction rollback, soft deletion and competing writes of stale inventory. Integration tests ran against a dedicated local PostgreSQL 18.3 cluster. The Docker daemon was unavailable on the verification host.
+

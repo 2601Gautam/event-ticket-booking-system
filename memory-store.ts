@@ -4,6 +4,10 @@ import type { Booking, BookingStore } from './bookings.ts'
 export class MemoryStore implements Store, BookingStore {
   private bookings = new Map<string, Booking>()
 
+  bookingsFor(userId: string) {
+    return [...this.bookings.values()].filter(booking => booking.userId === userId)
+  }
+
   findEvent(id: string) {
     return this.records.get(id)
   }

@@ -12,6 +12,7 @@ export type Booking = Readonly<{
 }>
 
 export interface BookingStore {
+  bookingsFor(userId: string): Booking[]
   findEvent(id: string): Event | undefined
   // Persist the replacement event and booking together or leave both untouched.
   commitBooking(event: Event, booking: Booking): void
@@ -26,6 +27,10 @@ export class Bookings {
     this.store = store
     this.userId = userId
     this.clock = clock
+  }
+
+  mine(): Booking[] {
+    return this.store.bookingsFor(this.userId)
   }
 
   book(eventId: string, tickets: number): Booking {

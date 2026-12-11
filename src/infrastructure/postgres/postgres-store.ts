@@ -3,6 +3,7 @@ import type { Event } from '../../events/event.ts'
 import type { EventRepository } from '../../events/event-repository.ts'
 import type { Booking } from '../../bookings/booking.ts'
 import type { BookingRepository } from '../../bookings/booking-repository.ts'
+import type { BookingTransaction, TransactionalBookingRepository } from '../../bookings/transactional-booking-repository.ts'
 import { EngineError } from '../../shared/engine-error.ts'
 import { inTransaction } from './transaction.ts'
 
@@ -48,7 +49,7 @@ async function countConfirmed(db: Pool | PoolClient, id: string): Promise<number
   return safeInteger(rows[0].tickets)
 }
 
-export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository> {
+export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository>, TransactionalBookingRepository {
   private readonly pool: Pool
 
   constructor(pool: Pool) {
@@ -122,6 +123,13 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     return rows[0] && bookingFromRow(rows[0])
   }
 
+  withBookingTransaction<T>(operation: (transaction: BookingTransaction) => Promise<T>): Promise<T> {
+    return inTransaction(this.pool, client => operation({
+      lockEvent: id => lockEvent(client, id),
+      persist: (event, booking) => writeBooking(client, event, booking),
+    }))
+  }
+
   async commitBooking(event: Event, booking: Booking): Promise<void> {
     if (event.id !== booking.eventId) throw new EngineError('INVALID_INPUT', 'Booking event does not match')
     await inTransaction(this.pool, async client => {
@@ -134,17 +142,28 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
       if (safeInteger(current.seats) + delta !== event.seats) {
         throw new EngineError('STALE_INVENTORY', 'Event availability has changed')
       }
-      await client.query('UPDATE events SET seats = $2 WHERE id = $1', [event.id, event.seats])
-      if (booking.status === 'confirmed') {
-        await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
-          VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
-        [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
-      } else {
-        const cancelled = await client.query(`UPDATE bookings SET status = 'cancelled'
-          WHERE id = $1 AND event_id = $2 AND user_id = $3 AND tickets = $4 AND status = 'confirmed'`,
-        [booking.id, booking.eventId, booking.userId, booking.tickets])
-        if (!cancelled.rowCount) throw new EngineError('BOOKING_CANCELLED', 'Booking is not cancellable')
-      }
+      await writeBooking(client, event, booking)
     })
+  }
+}
+
+async function lockEvent(client: PoolClient, id: string): Promise<Event | undefined> {
+  const { rows } = await client.query<EventRow>(
+    'SELECT * FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [id],
+  )
+  return rows[0] && eventFromRow(rows[0])
+}
+
+async function writeBooking(client: PoolClient, event: Event, booking: Booking): Promise<void> {
+  await client.query('UPDATE events SET seats = $2 WHERE id = $1', [event.id, event.seats])
+  if (booking.status === 'confirmed') {
+    await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
+      VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
+    [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
+  } else {
+    const cancelled = await client.query(`UPDATE bookings SET status = 'cancelled'
+      WHERE id = $1 AND event_id = $2 AND user_id = $3 AND tickets = $4 AND status = 'confirmed'`,
+    [booking.id, booking.eventId, booking.userId, booking.tickets])
+    if (!cancelled.rowCount) throw new EngineError('BOOKING_CANCELLED', 'Booking is not cancellable')
   }
 }

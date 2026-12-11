@@ -4,7 +4,7 @@ export async function inTransaction<T>(pool: Pool, operation: (client: PoolClien
   const client = await pool.connect()
   let broken = false
   try {
-    await client.query('BEGIN')
+    await client.query('BEGIN ISOLATION LEVEL READ COMMITTED')
     const result = await operation(client)
     await client.query('COMMIT')
     return result

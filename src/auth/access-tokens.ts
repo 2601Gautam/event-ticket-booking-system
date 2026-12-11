@@ -1,0 +1,33 @@
+import { SignJWT, jwtVerify } from 'jose'
+import { EngineError } from '../shared/engine-error.ts'
+import type { AccessTokens } from './authentication.ts'
+
+const issuer = 'event-ticket-booking'
+const audience = 'event-ticket-api'
+const ttl = 900
+
+export function accessTokens(key: Uint8Array, clock = Date.now): AccessTokens {
+  if (key.byteLength < 32) throw new Error('JWT signing key must contain at least 32 bytes')
+  return {
+    async issue(id) {
+      const now = Math.floor(clock() / 1000)
+      const accessToken = await new SignJWT({})
+        .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+        .setSubject(id).setIssuer(issuer).setAudience(audience)
+        .setIssuedAt(now).setExpirationTime(now + ttl).sign(key)
+      return { accessToken, tokenType: 'Bearer', expiresIn: ttl }
+    },
+    async verify(token) {
+      try {
+        const { payload } = await jwtVerify(token, key, {
+          algorithms: ['HS256'], typ: 'JWT', issuer, audience,
+          requiredClaims: ['sub', 'iat', 'exp'], maxTokenAge: ttl, currentDate: new Date(clock()),
+        })
+        if (!payload.sub || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(payload.sub)) throw new Error()
+        return payload.sub
+      } catch {
+        throw new EngineError('UNAUTHENTICATED', 'Authentication required')
+      }
+    },
+  }
+}

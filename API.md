@@ -65,4 +65,4 @@ Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The su
 
 ## Phase 2 review checks
 
-Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). The local API remains the development entry point until authentication and authorization are in place.
+Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately.

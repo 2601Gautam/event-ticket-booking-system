@@ -26,13 +26,13 @@ For a fresh database, run `npm run db:migrate`. For a database created by the pr
 1. Create a Neon PostgreSQL database. Use a migration role with DDL rights and an application role with only the runtime privileges required on the application tables.
 2. Store the direct, TLS-enabled migration URL as `DIRECT_URL` in the release environment. Run `npm ci` and `npm run db:migrate` there. Give only the runtime process the pooled, TLS-enabled application `DATABASE_URL`. Use `PG_CONNECTION_MODE=transaction-pooler` and size `PG_POOL_MAX` for the deployment connection budget.
 3. With a transaction pooler, the driver omits session timeout startup parameters. Set and verify `lock_timeout` and `statement_timeout` defaults for the runtime role on the target database. Direct application connections use `PG_LOCK_TIMEOUT_MS`, `PG_STATEMENT_TIMEOUT_MS`, and `PG_IDLE_TRANSACTION_TIMEOUT_MS` from the environment. Prisma uses its own direct connection and does not consume those application pool settings.
-4. The Phase 2 HTTP entry point remains loopback-only and rejects production mode. Provisioning the production database does not enable public API deployment.
+4. Phase 3 binds to loopback. Deploy it behind an HTTPS reverse proxy on the same host. Supply a deployment-specific `JWT_SIGNING_KEY` and the exact browser `CORS_ORIGINS`. Keep the direct URL and administrator provisioning secrets outside the application process.
 
 Use independently provisioned Neon infrastructure with synthetic data for the later cloud benchmark. Keep its credentials separate from production and from the loopback workload runners. [Neon and Prisma setup](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql)
 
 ## Data and deletion behavior
 
-The user table stores a UUID and unique email. It supports persisted booking ownership and leaves credential handling for the authentication phase. Both event and user foreign keys restrict physical deletion when bookings reference them. Seat counts, ticket quantities and prices use bounded integers. Monetary values are minor currency units, and timestamps use millisecond-precision `timestamptz`. The repository derives the canonical event code using the same case normalization as the in-memory adapter. The database enforces uniqueness of that canonical key among active events.
+The user table stores a UUID, unique email, constrained role, and nullable Argon2id password hash. Legacy booking owners retain their records and cannot sign in without a password hash. Both event and user foreign keys restrict physical deletion when bookings reference them. Seat counts, ticket quantities and prices use bounded integers. Monetary values are minor currency units, and timestamps use millisecond-precision `timestamptz`. The repository derives the canonical event code using the same case normalization as the in-memory adapter. The database enforces uniqueness of that canonical key among active events.
 
 Event removal locks the event row and refuses deletion while confirmed bookings exist. When removal succeeds, it sets `deleted_at`, excludes the event from catalog reads, and releases its code for reuse. Cancelled bookings still reference the historical event UUID. This keeps history and referential integrity at the cost of retaining tombstones and requiring an active-row predicate in catalog queries.
 
@@ -67,3 +67,16 @@ ALTER ROLE ticket_runtime IN DATABASE your_database SET idle_in_transaction_sess
 Run these statements over the direct connection with an authorized role. Replace `your_database` with the actual database identifier. After changing role defaults, confirm the settings over fresh pooled connections. Existing PostgreSQL backend sessions may retain their previous settings until recycled. Three fresh Neon pooled clients reported 2s, 5s and 10s. The direct migration login reported 0, 0 and 5min and retained schema creation rights.
 
 The lock deadline limits waiting behind competing writes. The statement deadline limits each SQL command. The idle deadline releases locks held by a stalled transaction. The API maps PostgreSQL lock, statement cancellation and idle transaction termination codes to a sanitized `503 DATABASE_BUSY`. Failed transactions roll back when the connection is usable. Lost connections are discarded, and the original failure is preserved if rollback also fails. These are server-side limits and do not define an end-to-end request deadline or make a retry after an ambiguous commit safe. Revisit the values using lock waits, statement latency and timeout rates from the later benchmark on an isolated target.
+
+## Phase 3 Neon staging and runtime grants
+
+Use a dedicated Neon staging branch with synthetic records and separate credentials to verify migrations, registration, login and protected routes in the cloud. Point the migration process at the staging direct URL and the app at the staging pooled URL. Confirm both belong to the staging branch before deploying or inserting test data. Automated integration and benchmark runners continue to require disposable loopback databases. Cloud staging verification requires staging credentials and is separate from the local test suite.
+
+After applying the Phase 3 migration, the role used by the pool needs the existing user lookup grant and column-level permission to register regular users. Apply the following to the dedicated runtime role using the direct operator connection:
+
+```sql
+GRANT SELECT ON public.users TO ticket_runtime;
+GRANT INSERT (id, email, password_hash) ON public.users TO ticket_runtime;
+```
+
+Keep table-level INSERT and UPDATE on users, role mutation, and schema creation with the operator role. Public registration omits the role column and uses the database default. Provision administrators separately with the operator command in [the API guide](API.md). Verify effective privileges for the runtime role before starting an authenticated deployment.

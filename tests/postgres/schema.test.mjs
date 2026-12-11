@@ -11,8 +11,8 @@ test('migrations are repeatable and enforce PostgreSQL integrity', { skip: !admi
   const pool = await isolatedDatabase(t)
   await migrate(pool)
   await migrate(pool)
-  const { rows } = await pool.query('SELECT migration_name AS version FROM _prisma_migrations WHERE finished_at IS NOT NULL')
-  assert.deepEqual(rows, [{ version: '20261211000100_initial' }])
+  const { rows } = await pool.query('SELECT migration_name AS version FROM _prisma_migrations WHERE finished_at IS NOT NULL ORDER BY migration_name')
+  assert.deepEqual(rows, [{ version: '20261211000100_initial' }, { version: '20261211000200_auth' }])
   await pool.query('INSERT INTO users (id, email) VALUES ($1, $2)', [userId, 'buyer@example.test'])
   await pool.query(`INSERT INTO events
     (id, code, code_key, name, venue, category, starts_at, price, seats)

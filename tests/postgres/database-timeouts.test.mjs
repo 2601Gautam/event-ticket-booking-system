@@ -8,7 +8,7 @@ import { apiFixture, eventBody } from './api-fixture.mjs'
 import { owner } from '../contracts/repository.mjs'
 import { createPool } from '../../src/infrastructure/postgres/pool.ts'
 import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.ts'
-import { createLocalApi } from '../../src/http/local-api.ts'
+import { createLocalApi } from '../../benchmarks/phase2-api.ts'
 
 test('a blocked purchase times out, rolls back and releases its pooled connection', { skip: !adminUrl }, async t => {
   let constrainedPool

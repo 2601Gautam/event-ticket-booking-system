@@ -5,9 +5,11 @@ import { once } from 'node:events'
 import { createServer } from 'node:net'
 import request from 'supertest'
 import pg from 'pg'
-import { createLocalApi } from '../../src/http/local-api.ts'
+import { createLocalApi } from '../../benchmarks/phase2-api.ts'
 import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.ts'
 import { migrate } from './database.mjs'
+import { passwords } from '../../src/auth/passwords.ts'
+import { password, signingKey } from './authenticated-fixture.mjs'
 import { owner } from '../contracts/repository.mjs'
 import { isolatedDatabase, adminUrl } from './database.mjs'
 import { apiFixture, eventBody } from './api-fixture.mjs'
@@ -24,7 +26,7 @@ async function unusedPort() {
 async function startApi(url, stops) {
   const port = await unusedPort()
   const child = spawn(process.execPath, ['src/http/server.ts'], {
-    env: { ...process.env, NODE_ENV: 'test', DATABASE_URL: url, API_PORT: String(port), API_ACTOR_ID: owner },
+    env: { ...process.env, NODE_ENV: 'test', DATABASE_URL: url, API_PORT: String(port), JWT_SIGNING_KEY: signingKey.toString('base64url') },
     stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
   })
   const exited = once(child, 'exit')
@@ -49,7 +51,13 @@ async function startApi(url, stops) {
       reject(new Error('Local API exited before startup: ' + output))
     }, reject)
   })
-  return { api: request('http://127.0.0.1:' + port), stop }
+  const client = request('http://127.0.0.1:' + port)
+  const login = await client.post('/api/auth/login').send({ email: 'owner@example.test', password }).expect(200)
+  const token = login.body.data.accessToken
+  const api = Object.fromEntries(['get', 'post'].map(method => [
+    method, path => client[method](path).auth(token, { type: 'bearer' }),
+  ]))
+  return { api, stop }
 }
 
 test('inventory and booking history persist through two fresh API processes', { skip: !adminUrl }, async t => {
@@ -61,6 +69,7 @@ test('inventory and booking history persist through two fresh API processes', { 
   await migrate(pool)
   const store = new PostgresStore(pool)
   await store.createUser({ id: owner, email: 'owner@example.test' })
+  await pool.query("UPDATE users SET role='ADMIN', password_hash=$2 WHERE id=$1", [owner, await passwords.hash(password)])
   const first = await startApi(pool.options.connectionString, stops)
   const event = (await first.api.post('/api/events').send({
     ...eventBody, startsAt: '2099-01-01T00:00:00Z',

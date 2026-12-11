@@ -5,6 +5,8 @@ datasource db {
 model User {
   id        String    @id @db.Uuid
   email     String
+  role      String    @default("USER")
+  passwordHash String? @map("password_hash")
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   bookings  Booking[]
 

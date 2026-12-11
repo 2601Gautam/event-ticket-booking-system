@@ -1,0 +1,68 @@
+import { randomUUID } from 'node:crypto'
+import { EngineError } from '../shared/engine-error.ts'
+
+export type Role = 'USER' | 'ADMIN'
+export type Account = Readonly<{ id: string; email: string; role: Role }>
+export type Credentials = Readonly<{ email: string; password: string }>
+export type Login = Readonly<{ accessToken: string; tokenType: 'Bearer'; expiresIn: number }>
+
+export interface Accounts {
+  register(id: string, email: string, hash: string): Promise<Account>
+  credentials(email: string): Promise<(Account & { passwordHash: string | null }) | undefined>
+  actor(id: string): Promise<Account | undefined>
+}
+
+export interface Passwords {
+  hash(value: string): Promise<string>
+  verify(hash: string, value: string): Promise<boolean>
+  verifyMissing(value: string): Promise<void>
+}
+
+export interface AccessTokens {
+  issue(id: string): Promise<Login>
+  verify(value: string): Promise<string>
+}
+
+export function credentials(email: unknown, password: unknown): Credentials {
+  const normalized = typeof email === 'string' ? email.trim().toLowerCase() : ''
+  if (normalized.length > 254 || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(normalized) ||
+      typeof password !== 'string' || password.length < 12 || Buffer.byteLength(password) > 256 || password.includes('\0')) {
+    throw new EngineError('INVALID_INPUT', 'Invalid email or password')
+  }
+  return { email: normalized, password }
+}
+
+export class Authentication {
+  private readonly accounts: Accounts
+  private readonly passwords: Passwords
+  private readonly tokens: AccessTokens
+
+  constructor(accounts: Accounts, passwords: Passwords, tokens: AccessTokens) {
+    this.accounts = accounts
+    this.passwords = passwords
+    this.tokens = tokens
+  }
+
+  async register(input: Credentials): Promise<Account> {
+    return this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
+  }
+
+  async login(input: Credentials): Promise<Login> {
+    const account = await this.accounts.credentials(input.email)
+    if (!account?.passwordHash) {
+      await this.passwords.verifyMissing(input.password)
+      throw new EngineError('INVALID_CREDENTIALS', 'Invalid email or password')
+    }
+    if (!await this.passwords.verify(account.passwordHash, input.password)) {
+      throw new EngineError('INVALID_CREDENTIALS', 'Invalid email or password')
+    }
+    return this.tokens.issue(account.id)
+  }
+
+  async authenticate(token: string): Promise<Account> {
+    const id = await this.tokens.verify(token)
+    const actor = await this.accounts.actor(id)
+    if (!actor) throw new EngineError('UNAUTHENTICATED', 'Authentication required')
+    return actor
+  }
+}

@@ -1,3 +1,8 @@
+import { randomBytes } from 'node:crypto'
+import { createAuthenticatedApi } from '../src/http/authenticated-api.ts'
+import { passwords } from '../src/auth/passwords.ts'
+import { accessTokens } from '../src/auth/access-tokens.ts'
+import { measureAuthentication } from './phase3-auth.mjs'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { randomUUID } from 'node:crypto'
@@ -11,14 +16,15 @@ import { MemoryStore } from '../memory-store.ts'
 import { TransactionalEvents } from '../src/events/transactional-events.ts'
 import { TransactionalBookings } from '../src/bookings/transactional-bookings.ts'
 import { PostgresStore } from '../src/infrastructure/postgres/postgres-store.ts'
-import { createLocalApi } from '../src/http/local-api.ts'
+import { createLocalApi } from './phase2-api.ts'
 import { localWorkloadUrl } from '../src/infrastructure/postgres/database-target.ts'
 
 const adminUrl = localWorkloadUrl(process.env, 'PG_BENCH_ADMIN_URL')
 const output = process.argv[2]
 if (!output) throw new Error('Provide an output JSON path')
 const sizes = [100, 1000, 10000]
-const concurrency = [1, 5, 10, 25, 50]
+const phase3 = process.argv.includes('--phase3')
+const concurrency = phase3 ? [1, 10, 25, 50, 100] : [1, 5, 10, 25, 50]
 const operations = ['create', 'list', 'retrieve', 'search', 'book', 'cancel', 'add', 'history', 'mixed']
 const seed = 20261211
 const owner = '20000000-0000-4000-8000-000000000001'
@@ -102,7 +108,8 @@ async function run(db, path, name, size, vus, count) {
   global.gc?.()
   let events, bookings, store
   const memory = path === 'memory'
-  const http = path === 'http'
+  const authenticated = path === 'authenticated'
+  const http = path === 'http' || authenticated
   const indexes = seededIndexes(size, count)
   let nextEvent = size
   const initialHistory = Math.min(size, 10000)
@@ -135,8 +142,10 @@ async function run(db, path, name, size, vus, count) {
   const history = '/api/bookings/me'
   const filterQuery = new URLSearchParams({ ...filter, from: utc(filter.from), to: utc(filter.to) })
   async function callHttp(method, route, body) {
-    const response = await fetch(db.base + route, {
-      method, ...(body ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}),
+    const headers = authenticated ? { authorization: 'Bearer ' + db.token } : {}
+    if (body) headers['content-type'] = 'application/json'
+    const response = await fetch((authenticated ? db.secureBase : db.base) + route, {
+      method, headers, ...(body ? { body: JSON.stringify(body) } : {}),
     })
     const payload = await response.json()
     if (!response.ok) throw Object.assign(new Error('HTTP operation rejected'), { code: payload.error?.code ?? String(response.status) })
@@ -262,7 +271,7 @@ async function run(db, path, name, size, vus, count) {
 const dbName = 'ticket_bench_' + randomUUID().replaceAll('-', '')
 const admin = new pg.Pool({ connectionString: adminUrl, connectionTimeoutMillis: 5000 })
 const results = [], plans = {}
-let pool, observer, server, created = false
+let pool, observer, server, secureServer, created = false
 try {
   await admin.query('CREATE DATABASE "' + dbName + '"')
   created = true
@@ -279,7 +288,19 @@ try {
   await store.createUser({ id: owner, email: 'benchmark@example.test' })
   server = createLocalApi(store, { actor: owner, clock, logError: () => {} }).listen(0, '127.0.0.1')
   await once(server, 'listening')
-  const db = { pool, store, observe: observer, name: dbName, metrics, base: 'http://127.0.0.1:' + server.address().port }
+  let authentication
+  let token, secureBase
+  if (phase3) {
+    const key = randomBytes(32)
+    const hash = await passwords.hash('Disposable benchmark passphrase')
+    await pool.query("UPDATE users SET role='ADMIN', password_hash=$2 WHERE id=$1", [owner, hash])
+    token = (await accessTokens(key, clock).issue(owner)).accessToken
+    secureServer = createAuthenticatedApi(pool, { signingKey: key, clock }).listen(0, '127.0.0.1')
+    await once(secureServer, 'listening')
+    secureBase = 'http://127.0.0.1:' + secureServer.address().port
+    authentication = await measureAuthentication(pool, { key, clock, hash, owner, stats })
+  }
+  const db = { pool, store, token, secureBase, observe: observer, name: dbName, metrics, base: 'http://127.0.0.1:' + server.address().port }
   const environment = (await pool.query(`SELECT current_setting('server_version') AS postgres,
     current_setting('shared_buffers') AS shared_buffers,current_setting('max_connections') AS max_connections,
     current_setting('track_io_timing') AS track_io_timing, current_setting('fsync') AS fsync,
@@ -290,8 +311,11 @@ try {
     cpu: os.cpus()[0].model.trim(), logicalCpus: os.cpus().length, ramBytes: os.totalmem(), environment,
     backend: process.env.PG_BENCH_BACKEND ?? 'unspecified' }
   for (const size of sizes) {
-    const cases = ['memory', 'postgres', 'http'].flatMap(path => operations.map(name => [path, name, 1, 100]))
-    if (size === 10000) for (const vus of concurrency) cases.push(['http', 'mixed', vus, 300])
+    const cases = (phase3 ? ['http', 'authenticated'] : ['memory', 'postgres', 'http']).flatMap(path => operations.map(name => [path, name, 1, 100]))
+    if (size === 10000) for (const vus of concurrency) {
+      cases.push(['http', 'mixed', vus, 300])
+      if (phase3) cases.push(['authenticated', 'mixed', vus, 300])
+    }
     for (const [path, name, vus, count] of cases) {
       await run(db, path, name, size, vus, 20)
       for (let trial = 1; trial <= 3; trial++) results.push({ trial, ...await run(db, path, name, size, vus, count) })
@@ -309,12 +333,13 @@ try {
     )).rows[0]['QUERY PLAN'][0]
     const databaseStats = (await pool.query(`SELECT xact_commit,xact_rollback,blks_read,blks_hit,
       temp_files,temp_bytes,deadlocks,blk_read_time,blk_write_time FROM pg_stat_database WHERE datname=current_database()`)).rows[0]
-    writeFileSync(output, JSON.stringify({ metadata, results, plans, databaseStats }, null, 2) + '\n')
+    writeFileSync(output, JSON.stringify({ metadata, results, plans, databaseStats, authentication }, null, 2) + '\n')
     console.log('Completed', size, 'events')
   }
   if (results.some(r => r.unexpected || r.stateDiscrepancies ||
       (r.path !== 'memory' && !r.sql?.queriesPerOp))) process.exitCode = 1
 } finally {
+  if (secureServer) await new Promise(resolve => secureServer.close(() => resolve()))
   if (server) await new Promise(resolve => server.close(() => resolve()))
   if (pool) await pool.end()
   if (observer) await observer.end()

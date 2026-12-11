@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { migrate } from './database.mjs'
 import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.ts'
-import { createLocalApi } from '../../src/http/local-api.ts'
+import { createLocalApi } from '../../benchmarks/phase2-api.ts'
 import { isolatedDatabase } from './database.mjs'
 import { owner, other } from '../contracts/repository.mjs'
 

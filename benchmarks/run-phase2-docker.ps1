@@ -1,4 +1,4 @@
-param([string]$Output = 'phase2-benchmark-docker.json')
+param([string]$Output = 'phase2-benchmark-docker.json', [switch]$Phase3)
 
 $ErrorActionPreference = 'Stop'
 $container = 'ticket-phase2-bench-' + [guid]::NewGuid().ToString('N').Substring(0, 12)
@@ -28,7 +28,9 @@ try {
             Start-Sleep -Seconds 1
         }
     }
-    node --expose-gc benchmarks/phase2.mjs $Output
+    $benchmarkArgs = @($Output)
+    if ($Phase3) { $benchmarkArgs += '--phase3' }
+    node --expose-gc benchmarks/phase2.mjs @benchmarkArgs
     if ($LASTEXITCODE) { throw 'Benchmark reported a failure or inventory discrepancy' }
 } finally {
     if ($job) {

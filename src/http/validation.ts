@@ -25,7 +25,7 @@ function keys(object: Record<string, unknown>, allowed: readonly string[]): void
   for (const key of Object.keys(object)) if (!allowed.includes(key)) invalid(key)
 }
 
-function body(request: Request, allowed: readonly string[]): Record<string, unknown> {
+export function body(request: Request, allowed: readonly string[]): Record<string, unknown> {
   if (!request.is('application/json')) {
     throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Expected application/json')
   }

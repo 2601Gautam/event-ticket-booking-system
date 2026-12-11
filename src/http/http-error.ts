@@ -14,7 +14,7 @@ export class HttpError extends Error {
 }
 
 const domainStatuses: Record<EngineErrorCode, number> = {
-  INVALID_INPUT: 400,
+  INVALID_INPUT: 400, INVALID_CREDENTIALS: 401, UNAUTHENTICATED: 401, DUPLICATE_EMAIL: 409,
   BOOKING_FORBIDDEN: 403,
   EVENT_NOT_FOUND: 404, BOOKING_NOT_FOUND: 404,
   BOOKING_CANCELLED: 409, EVENT_STARTED: 409, INSUFFICIENT_SEATS: 409,
@@ -31,6 +31,11 @@ function databaseUnavailable(error: unknown): boolean {
 function databaseBusy(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error &&
     (error.code === '55P03' || error.code === '57014' || error.code === '25P03')
+}
+
+export function logUnexpected(error: unknown): void {
+  const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined
+  console.error('API operation failed', typeof code === 'string' && /^[A-Z0-9_]{1,32}$/.test(code) ? code : 'UNKNOWN')
 }
 
 export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler {
@@ -56,6 +61,7 @@ export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler
           : new HttpError(500, 'INTERNAL_ERROR', 'An unexpected error occurred')
       }
     }
+    if (failure.code === 'UNAUTHENTICATED') response.set('WWW-Authenticate', 'Bearer')
     response.status(failure.status).json({ error: { code: failure.code, message: failure.message } })
   }
 }

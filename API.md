@@ -44,7 +44,7 @@ Success bodies wrap the record or array in `data`. Errors return:
 - `404` for missing resources or routes.
 - `409` for duplicate codes, insufficient seats, started events, repeat cancellation, or deletion blocked by confirmed bookings.
 - `413` for bodies above the JSON limit and `415` for unsupported request media or encoding.
-- `500` for unexpected errors. Server logs retain the diagnostic detail.
+- `503` when the database connection is unavailable or PostgreSQL reports that it cannot accept connections.
+- `500` for other unexpected errors. Server logs retain the diagnostic detail.
 
 Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The suite uses Supertest for HTTP calls and disposes of each case's isolated database.
-

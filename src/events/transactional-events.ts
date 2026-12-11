@@ -35,7 +35,7 @@ export class TransactionalEvents {
     })
   }
 
-  addSeats(id: string, count: number): Promise<Event> {
+  async addSeats(id: string, count: number): Promise<Event> {
     validateSeatAddition(count)
     return this.repository.withEventMutation(async transaction => {
       const event = await requireEvent(transaction, id)

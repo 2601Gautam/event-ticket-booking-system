@@ -42,4 +42,31 @@ export class Events {
     return record
   }
   create(details:Details) { return this.save({...details,id:randomUUID()}) }
+  private find(id:string) {
+    const event = this.store.all().find(event => event.id === id)
+    if (!event) throw new Error('Unknown event')
+    return event
+  }
+  update(id:string, changes:Partial<Omit<Details,'seats'>>) {
+    const current = this.find(id)
+    return this.save({...current,...changes,id,seats:current.seats})
+  }
+  delete(id:string) { this.store.remove(this.find(id).id) }
+  addSeats(id:string, count:number) {
+    if (!Number.isSafeInteger(count) || count < 1) throw new Error('Invalid seats')
+    const current = this.find(id)
+    return this.save({...current,seats:current.seats+count})
+  }
+  upcoming() {
+    const now = this.clock()
+    return this.store.all().filter(event => event.startsAt > now)
+  }
+  search(filter: {name?:string, venue?:string, category?:string, from?:number, to?:number, minPrice?:number, maxPrice?:number} = {}) {
+    return this.upcoming().filter(event =>
+      event.name.toLowerCase().includes(filter.name?.toLowerCase() ?? '') &&
+      event.venue.toLowerCase().includes(filter.venue?.toLowerCase() ?? '') &&
+      (filter.category === undefined || event.category.toLowerCase() === filter.category.toLowerCase()) &&
+      event.startsAt >= (filter.from ?? -Infinity) && event.startsAt <= (filter.to ?? Infinity) &&
+      event.price >= (filter.minPrice ?? 0) && event.price <= (filter.maxPrice ?? Infinity))
+  }
 }

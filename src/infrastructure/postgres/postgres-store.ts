@@ -1,9 +1,8 @@
 import type { ReadWindow } from '../../shared/read-window.ts'
 import type { Pool, PoolClient } from 'pg'
 import type { Event } from '../../events/event.ts'
-import type { EventFilter } from '../../events/event-service.ts'
 import type { EventMutation, TransactionalEventRepository } from '../../events/transactional-event-repository.ts'
-import type { EventRepository } from '../../events/event-repository.ts'
+import type { EventFilter, EventRepository } from '../../events/event-repository.ts'
 import type { Booking } from '../../bookings/booking.ts'
 import type { BookingRepository } from '../../bookings/booking-repository.ts'
 import type { BookingTransaction, TransactionalBookingRepository } from '../../bookings/transactional-booking-repository.ts'
@@ -24,6 +23,9 @@ type BookingRow = {
   id: string; event_id: string; user_id: string; tickets: string
   total_price: string; booked_at: Date; status: Booking['status']
 }
+
+const eventColumns = 'id, code, name, venue, category, starts_at, price, seats'
+const bookingColumns = 'id, event_id, user_id, tickets, total_price, booked_at, status'
 
 function safeInteger(value: string): number {
   const parsed = Number(value)
@@ -52,6 +54,17 @@ async function countConfirmed(db: Pool | PoolClient, id: string): Promise<number
   return safeInteger(rows[0].tickets)
 }
 
+async function hasConfirmedBookings(client: PoolClient, id: string): Promise<boolean> {
+  const { rows } = await client.query<{ present: boolean }>(`SELECT EXISTS (
+    SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed'
+  ) AS present`, [id])
+  return rows[0].present
+}
+
+async function archiveEvent(client: PoolClient, id: string): Promise<void> {
+  await client.query('UPDATE events SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1', [id])
+}
+
 export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository>, TransactionalBookingRepository, TransactionalEventRepository {
   private readonly pool: Pool
 
@@ -69,12 +82,12 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   }
 
   async all(): Promise<Event[]> {
-    const { rows } = await this.pool.query<EventRow>('SELECT * FROM events WHERE deleted_at IS NULL ORDER BY starts_at, id')
+    const { rows } = await this.pool.query<EventRow>(`SELECT ${eventColumns} FROM events WHERE deleted_at IS NULL ORDER BY starts_at, id`)
     return rows.map(eventFromRow)
   }
 
   async findEvent(id: string): Promise<Event | undefined> {
-    const { rows } = await this.pool.query<EventRow>('SELECT * FROM events WHERE id = $1 AND deleted_at IS NULL', [id])
+    const { rows } = await this.pool.query<EventRow>(`SELECT ${eventColumns} FROM events WHERE id = $1 AND deleted_at IS NULL`, [id])
     return rows[0] && eventFromRow(rows[0])
   }
 
@@ -89,16 +102,15 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   withEventMutation<T>(operation: (transaction: EventMutation) => Promise<T>): Promise<T> {
     return inTransaction(this.pool, client => operation({
       lockEvent: id => lockEvent(client, id),
+      hasConfirmedBookings: id => hasConfirmedBookings(client, id),
       confirmedTickets: id => countConfirmed(client, id),
       save: event => writeEvent(client, event, true),
-      archive: async id => {
-        await client.query('UPDATE events SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1', [id])
-      },
+      archive: id => archiveEvent(client, id),
     }))
   }
 
   async upcomingEvents(now: number, filter: EventFilter, window?: ReadWindow): Promise<Event[]> {
-    const { rows } = await this.pool.query<EventRow>(`SELECT * FROM events
+    const { rows } = await this.pool.query<EventRow>(`SELECT ${eventColumns} FROM events
       WHERE deleted_at IS NULL AND starts_at > $1
         AND ($2::text IS NULL OR strpos(lower(name), lower($2)) > 0)
         AND ($3::text IS NULL OR strpos(lower(venue), lower($3)) > 0)
@@ -120,10 +132,10 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     await inTransaction(this.pool, async client => {
       const locked = await client.query('SELECT id FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [id])
       if (!locked.rowCount) return
-      if (await countConfirmed(client, id) > 0) {
+      if (await hasConfirmedBookings(client, id)) {
         throw new EngineError('EVENT_HAS_BOOKINGS', 'Event has confirmed bookings')
       }
-      await client.query('UPDATE events SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1', [id])
+      await archiveEvent(client, id)
     })
   }
 
@@ -133,7 +145,7 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
 
   async bookingsFor(id: string, window?: ReadWindow): Promise<Booking[]> {
     const { rows } = await this.pool.query<BookingRow>(
-      'SELECT * FROM bookings WHERE user_id = $1 ORDER BY booked_at, id LIMIT $2 OFFSET $3', [id, window?.limit, window?.offset],
+      `SELECT ${bookingColumns} FROM bookings WHERE user_id = $1 ORDER BY booked_at, id LIMIT $2 OFFSET $3`, [id, window?.limit, window?.offset],
     )
     return rows.map(bookingFromRow)
   }
@@ -167,14 +179,14 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
 
 async function readBooking(db: Pool | PoolClient, id: string, lock = false): Promise<Booking | undefined> {
   const { rows } = await db.query<BookingRow>(
-    'SELECT * FROM bookings WHERE id = $1' + (lock ? ' FOR UPDATE' : ''), [id],
+    `SELECT ${bookingColumns} FROM bookings WHERE id = $1` + (lock ? ' FOR UPDATE' : ''), [id],
   )
   return rows[0] && bookingFromRow(rows[0])
 }
 
 async function lockEvent(client: PoolClient, id: string): Promise<Event | undefined> {
   const { rows } = await client.query<EventRow>(
-    'SELECT * FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [id],
+    `SELECT ${eventColumns} FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE`, [id],
   )
   return rows[0] && eventFromRow(rows[0])
 }

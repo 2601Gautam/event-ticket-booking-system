@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 import { reserveAddedSeats, validateEvent, validateSeatAddition } from './event.ts'
 import type { Event, EventChanges, EventDetails } from './event.ts'
-import type { EventFilter } from './event-service.ts'
+import type { EventFilter } from './event-repository.ts'
 import type { EventMutation, TransactionalEventRepository } from './transactional-event-repository.ts'
 
 export class TransactionalEvents {
@@ -49,7 +49,7 @@ export class TransactionalEvents {
   delete(id: string): Promise<void> {
     return this.repository.withEventMutation(async transaction => {
       await requireEvent(transaction, id)
-      if (await transaction.confirmedTickets(id) > 0) {
+      if (await transaction.hasConfirmedBookings(id)) {
         throw new EngineError('EVENT_HAS_BOOKINGS', 'Event has confirmed bookings')
       }
       await transaction.archive(id)

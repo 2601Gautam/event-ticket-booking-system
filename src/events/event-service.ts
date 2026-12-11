@@ -2,17 +2,8 @@ import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 import { isUpcoming, reserveAddedSeats, validateEvent, validateSeatAddition } from './event.ts'
 import type { Event, EventChanges, EventDetails } from './event.ts'
-import type { EventRepository } from './event-repository.ts'
-
-export interface EventFilter {
-  name?: string
-  venue?: string
-  category?: string
-  from?: number
-  to?: number
-  minPrice?: number
-  maxPrice?: number
-}
+import type { EventFilter, EventRepository } from './event-repository.ts'
+export type { EventFilter } from './event-repository.ts'
 
 export class Events {
   private readonly store: EventRepository

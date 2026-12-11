@@ -1,7 +1,7 @@
 import type { ReadWindow } from '../shared/read-window.ts'
 import type { Request } from 'express'
 import type { EventChanges, EventDetails } from '../events/event.ts'
-import type { EventFilter } from '../events/event-service.ts'
+import type { EventFilter } from '../events/event-repository.ts'
 import { HttpError } from './http-error.ts'
 
 const textFields = ['code', 'name', 'venue', 'category'] as const

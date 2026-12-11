@@ -50,8 +50,7 @@ function instrument(pool) {
     client.query = (sql, ...args) => {
       const current = metrics
       if (!current) return query(sql, ...args)
-      const startedAt = new Date().toISOString()
-  const started = performance.now()
+      const started = performance.now()
       const verb = sql.trim().split(/\s+/, 1)[0]
       const done = () => {
         const elapsed = performance.now() - started
@@ -225,6 +224,7 @@ async function run(db, path, name, size, vus, count) {
       lockSamples.push(row.waiting)
     })
   }, 100) : undefined
+  const startedAt = new Date().toISOString()
   const started = performance.now()
   await Promise.all(Array.from({ length: vus }, async () => {
     while (cursor < count) {

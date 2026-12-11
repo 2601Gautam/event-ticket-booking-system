@@ -71,3 +71,14 @@ test('lists only the acting user’s purchases and preserves the booked total', 
   assert.equal(second.totalPrice, 900)
   assert.deepEqual(new Bookings(store, 'new-buyer', clock).mine(), [])
 })
+
+test('cancels a booking, restores inventory, and keeps the original purchase in history', () => {
+  const { events, event, bookings } = setup()
+  const purchase = bookings.book(event.id, 2)
+  events.addSeats(event.id, 4)
+  const cancelled = { ...purchase, status: 'cancelled' }
+
+  assert.deepEqual(bookings.cancel(purchase.id), cancelled)
+  assert.deepEqual(bookings.mine(), [cancelled])
+  assert.equal(events.upcoming()[0].seats, 7)
+})

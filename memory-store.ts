@@ -31,12 +31,27 @@ export class MemoryStore implements EventStore, BookingStore {
     this.bookings.set(booking.id, bookingRecord)
   }
 
-  private records = new Map<string,Event>()
+  private records = new Map<string, Event>()
+  private eventIdsByCode = new Map<string, string>()
   all() { return [...this.records.values()] }
-  save(event:Event) {
-    if (this.all().some(other => other.id !== event.id && other.code.toLowerCase() === event.code.toLowerCase()))
-      throw new Error('Duplicate code')
-    this.records.set(event.id,Object.freeze({...event}))
+  save(event: Event) {
+    const code = event.code.toLowerCase()
+    const owner = this.eventIdsByCode.get(code)
+    if (owner !== undefined && owner !== event.id) throw new Error('Duplicate code')
+
+    const previous = this.records.get(event.id)
+    const replacement = Object.freeze({ ...event })
+    if (previous && previous.code.toLowerCase() !== code) {
+      this.eventIdsByCode.delete(previous.code.toLowerCase())
+    }
+    this.records.set(event.id, replacement)
+    this.eventIdsByCode.set(code, event.id)
   }
-  remove(id:string) { this.records.delete(id) }
+
+  remove(id: string) {
+    const event = this.records.get(id)
+    if (!event) return
+    this.records.delete(id)
+    this.eventIdsByCode.delete(event.code.toLowerCase())
+  }
 }

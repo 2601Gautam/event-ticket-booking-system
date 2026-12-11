@@ -1,7 +1,10 @@
-import type { Event, EventStore } from '../events/event-service.ts'
-import type { Booking, BookingStore } from '../bookings/booking-service.ts'
+import type { Event } from '../events/event.ts'
+import type { EventRepository } from '../events/event-repository.ts'
+import type { Booking } from '../bookings/booking.ts'
+import type { BookingRepository } from '../bookings/booking-repository.ts'
+import { EngineError } from '../shared/engine-error.ts'
 
-export class MemoryStore implements EventStore, BookingStore {
+export class MemoryStore implements EventRepository, BookingRepository {
   private bookings = new Map<string, Booking>()
 
   bookingsFor(userId: string) {
@@ -33,11 +36,14 @@ export class MemoryStore implements EventStore, BookingStore {
 
   private records = new Map<string, Event>()
   private eventIdsByCode = new Map<string, string>()
-  all() { return [...this.records.values()] }
+  all(): Event[] {
+    return [...this.records.values()]
+  }
+
   save(event: Event) {
     const code = event.code.toLowerCase()
     const owner = this.eventIdsByCode.get(code)
-    if (owner !== undefined && owner !== event.id) throw new Error('Duplicate code')
+    if (owner !== undefined && owner !== event.id) throw new EngineError('DUPLICATE_EVENT_CODE', 'Duplicate code')
 
     const previous = this.records.get(event.id)
     const replacement = Object.freeze({ ...event })

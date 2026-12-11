@@ -1,21 +1,9 @@
 import { randomUUID } from 'node:crypto'
-export interface Details {
-  code: string
-  name: string
-  venue: string
-  category: string
-  startsAt: number
-  price: number
-  seats: number
-}
-export type Event = Readonly<Details & {id:string}>
-export interface EventStore {
-  all(): Event[]
-  findEvent(id: string): Event | undefined
-  save(event: Event): void
-  remove(id:string): void
-  confirmedTickets(eventId: string): number
-}
+import { EngineError } from '../shared/engine-error.ts'
+import { isUpcoming, reserveAddedSeats, validateEvent, validateSeatAddition } from './event.ts'
+import type { Event, EventChanges, EventDetails } from './event.ts'
+import type { EventRepository } from './event-repository.ts'
+
 export interface EventFilter {
   name?: string
   venue?: string
@@ -27,47 +15,47 @@ export interface EventFilter {
 }
 
 export class Events {
-  private readonly store: EventStore
+  private readonly store: EventRepository
   private readonly clock: () => number
-  constructor(store: EventStore, clock = Date.now) {
+  private readonly nextId: () => string
+
+  constructor(store: EventRepository, clock = Date.now, nextId = randomUUID) {
     this.store = store
     this.clock = clock
+    this.nextId = nextId
   }
-  private save(event:Event) {
-    for (const field of ['code','name','venue','category'] as const)
-      if (typeof event[field] !== 'string' || !event[field].trim()) throw new Error('Invalid '+field)
-    if (!Number.isFinite(new Date(event.startsAt).getTime()) || !Number.isSafeInteger(event.startsAt)) throw new Error('Invalid startsAt')
-    for (const field of ['price','seats'] as const)
-      if (!Number.isSafeInteger(event[field]) || event[field]<0) throw new Error('Invalid '+field)
-    const record = Object.freeze({...event,code:event.code.trim()})
+  private save(event: Event): Event {
+    const record = validateEvent(event)
     this.store.save(record)
     return record
   }
-  create(details:Details) { return this.save({...details,id:randomUUID()}) }
-  private find(id:string) {
+
+  create(details: EventDetails): Event {
+    return this.save({ ...details, id: this.nextId() })
+  }
+  private find(id: string): Event {
     const event = this.store.findEvent(id)
-    if (!event) throw new Error('Unknown event')
+    if (!event) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
     return event
   }
-  update(id:string, changes:Partial<Omit<Details,'seats'>>) {
+  update(id: string, changes: EventChanges): Event {
     const current = this.find(id)
-    return this.save({...current,...changes,id,seats:current.seats})
+    return this.save({ ...current, ...changes, id, seats: current.seats })
   }
   delete(id: string) {
     const event = this.find(id)
-    if (this.store.confirmedTickets(id) > 0) throw new Error('Event has confirmed bookings')
+    if (this.store.confirmedTickets(id) > 0) throw new EngineError('EVENT_HAS_BOOKINGS', 'Event has confirmed bookings')
     this.store.remove(event.id)
   }
-  addSeats(id:string, count:number) {
-    if (!Number.isSafeInteger(count) || count < 1) throw new Error('Invalid seats')
+  addSeats(id: string, count: number): Event {
+    validateSeatAddition(count)
     const current = this.find(id)
-    const seats = current.seats + count
-    if (!Number.isSafeInteger(seats + this.store.confirmedTickets(id))) throw new Error('Invalid seats')
-    return this.save({ ...current, seats })
+    return this.save(reserveAddedSeats(current, count, this.store.confirmedTickets(id)))
   }
+
   upcoming() {
     const now = this.clock()
-    return this.store.all().filter(event => event.startsAt > now)
+    return this.store.all().filter(event => isUpcoming(event, now))
   }
   search(filter: EventFilter = {}) {
     return this.upcoming().filter(event =>

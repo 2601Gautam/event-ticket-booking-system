@@ -1,7 +1,7 @@
 import { TransactionalBookings } from '../src/bookings/transactional-bookings.ts'
 import { TransactionalEvents } from '../src/events/transactional-events.ts'
 import type { PostgresStore } from '../src/infrastructure/postgres/postgres-store.ts'
-import { createApi } from '../src/http/app.ts'
+import { createHttpShell, finishHttpShell, mountCatalog } from '../src/http/app.ts'
 
 interface LocalApiOptions {
   actor: string
@@ -10,10 +10,10 @@ interface LocalApiOptions {
 }
 
 export function createLocalApi(store: PostgresStore, options: LocalApiOptions) {
-  return createApi({
-    security: null,
+  const app = createHttpShell()
+  mountCatalog(app, {
     events: new TransactionalEvents(store, options.clock),
     bookings: () => new TransactionalBookings(store, options.actor, options.clock),
-    logError: options.logError,
-  })
+  }, (_request, _response, next) => next())
+  return finishHttpShell(app, options.logError)
 }

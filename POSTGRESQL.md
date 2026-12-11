@@ -10,7 +10,7 @@
 
 The dedicated PostgreSQL test server needs a role that can create databases. Each integration case creates its own randomly named database and drops it during teardown. The test runner uses the URL database only as an administrative connection. Use a dedicated local or CI PostgreSQL instance for this command.
 
-The migration runner applies versioned SQL in order, records successful versions, and serializes concurrent migration runners with a transaction-scoped advisory lock. Apply new schema changes in a new migration file. `DATABASE_URL` configures the pool, and `PG_POOL_MAX` defaults to 10. The caller owns pool shutdown.
+The migration runner applies versioned SQL in order, records successful versions, and serializes concurrent migration runners with a transaction-scoped advisory lock. Apply new schema changes in a new migration file. `DATABASE_URL` configures the pool, and `PG_POOL_MAX` defaults to 10. The caller owns pool shutdown. `PG_LOCK_TIMEOUT_MS` defaults to 2000 and `PG_STATEMENT_TIMEOUT_MS` defaults to 15000. These PostgreSQL session settings apply per statement, including commands in transactions. For deliberately longer local migration statements, override the statement timeout when running the migration command.
 
 ## Data and deletion behavior
 

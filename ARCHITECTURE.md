@@ -39,3 +39,30 @@ A future delivery adapter can derive the actor from authentication, enforce admi
 
 Run `npm test` for unit and integration suites. Run `node --expose-gc benchmark.mjs benchmark-output.json` for a performance run. The checked-in performance results describe their original commits.
 
+# Phase 2 architecture review
+
+## Layers and dependency direction
+
+Express routes validate path, query and JSON input, then delegate to the asynchronous event and booking services. The services own use-case sequencing and depend on feature-specific repository ports, injected clocks and ID generators. Rules in the event and booking modules operate on records and values. They import neither Express nor PostgreSQL. The local composition root supplies a PostgreSQL adapter and a fixed development actor. The HTTP application can also accept substituted use cases for tests without opening a database connection.
+
+## SOLID assessment
+
+| Principle | Assessment |
+|---|---|
+| Single responsibility | Rules, request validation, application orchestration and SQL live at separate boundaries. `PostgresStore` remains a shared adapter for event and booking mutations because those operations coordinate on the same event rows. |
+| Open/closed | New delivery adapters can reuse the application ports and rules. Pagination and timeout policy changed at the read and infrastructure boundaries without changing pricing, ownership or seat arithmetic. |
+| Liskov substitution | The repository contract tests verify shared memory and PostgreSQL behavior for supported operations. The synchronous memory engine is a compatibility entry point. Asynchronous transaction ports require an adapter that honors locking, rollback and snapshot semantics. |
+| Interface segregation | Event mutations and booking mutations have separate transaction-scoped capabilities, even though the PostgreSQL class supplies both. Neither application service receives a connection pool or a general SQL executor. |
+| Dependency inversion | Runtime wiring owns the concrete adapter. Controllers depend on the relevant operations, services own their ports, and the adapter maps database rows and errors to application types. |
+
+Query filter types live at the event repository boundary, where readers and services can share them without importing the synchronous service. Request validation rejects malformed input before invoking a use case. Domain validation still protects business rules for non-HTTP callers. Central error mapping preserves stable client codes, keeps unexpected database details out of responses, and distinguishes temporary database timeouts from unexpected failures.
+
+## Architectural decisions and trade-offs
+
+- **Bound collection reads in SQL.** Upcoming events, filtered search, and booking history use `limit` and `offset` with stable timestamp and UUID ordering. The API defaults to 100 records and fetches at most one extra row to determine whether another page exists. Small responses retain their `data` arrays. Larger responses now require pagination. No count query or per-row related query is executed. Large offsets still incur PostgreSQL work, and concurrent inserts or deletes can shift rows between pages. [PostgreSQL LIMIT and OFFSET](https://www.postgresql.org/docs/18/queries-limit.html)
+- **Preserve inventory transaction correctness.** Event mutation locks the event before reading or changing inventory. Cancellation retains the initial booking lookup to resolve the event and reject obvious ownership or status failures, then revalidates the booking under an event-first lock order. The extra read supports that ordering. Deletion needs an existence check for confirmed bookings. Seat additions still need the confirmed ticket sum to enforce the capacity bound.
+- **Bound database work and release resources.** Pools have a checkout deadline and per-connection PostgreSQL statement and lock deadlines. Transactions roll back on rejection and discard the connection if rollback fails. Shutdown drains HTTP before closing the pool. The deadlines bound server-side SQL and lock waits per statement. A network partition or an ambiguous commit still needs a separate recovery and retry policy. [PostgreSQL client connection defaults](https://www.postgresql.org/docs/18/runtime-config-client.html)
+- **Keep constraints and history explicit.** UUID keys and restrictive foreign keys preserve references. Prices and inventory use bounded integer columns, and timestamps preserve the instant. Soft deletion retains booked event history and permits code reuse. The canonical code key is maintained by the application adapter, so external writers must apply the same normalization. Search substring matching still evaluates candidate text and PostgreSQL collation affects non-ASCII case matching.
+
+The collection routes execute one SQL query each, with no N+1 behavior. Book and cancel issue a fixed number of commands inside one transaction. Existing indexes support active start-time ordering, owner history and confirmed booking lookups. Deeper query-plan tuning, keyset pagination and contention measurement can be evaluated against representative workloads.
+

@@ -1,0 +1,263 @@
+{
+  "configuration": {
+    "maxClientPool": 5,
+    "readOnly": true,
+    "runs": 3,
+    "concurrency": [
+      1,
+      5
+    ]
+  },
+  "results": [
+    {
+      "mode": "pooled",
+      "limits": {
+        "server_max": 901,
+        "superuser_reserved": 4,
+        "reserved": 0,
+        "visible_database_sessions": 1
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "trial": 1,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.1679999999996653,
+              "wallMs": 291.5069999999996
+            }
+          ]
+        },
+        {
+          "concurrency": 1,
+          "trial": 2,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.09040000000004511,
+              "wallMs": 354.40369999999984
+            }
+          ]
+        },
+        {
+          "concurrency": 1,
+          "trial": 3,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.17039999999997235,
+              "wallMs": 729.0622000000003
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 1,
+          "distinctBackends": 4,
+          "samples": [
+            {
+              "acquisitionMs": 2.2176000000004024,
+              "wallMs": 594.3454000000002
+            },
+            {
+              "acquisitionMs": 1180.0836999999997,
+              "wallMs": 1634.9316000000003
+            },
+            {
+              "acquisitionMs": 1197.5461999999998,
+              "wallMs": 1660.8339999999998
+            },
+            {
+              "acquisitionMs": 1178.5919000000004,
+              "wallMs": 1634.5596000000005
+            },
+            {
+              "acquisitionMs": 1179.4204999999997,
+              "wallMs": 1634.6726999999996
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 2,
+          "distinctBackends": 5,
+          "samples": [
+            {
+              "acquisitionMs": 0.2460000000000946,
+              "wallMs": 455.5509000000002
+            },
+            {
+              "acquisitionMs": 0.40539999999964493,
+              "wallMs": 455.5622999999996
+            },
+            {
+              "acquisitionMs": 0.5240999999996347,
+              "wallMs": 455.1261999999997
+            },
+            {
+              "acquisitionMs": 0.6377000000002226,
+              "wallMs": 455.3888999999999
+            },
+            {
+              "acquisitionMs": 0.7114000000001397,
+              "wallMs": 455.58700000000044
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 3,
+          "distinctBackends": 5,
+          "samples": [
+            {
+              "acquisitionMs": 0.16600000000016735,
+              "wallMs": 748.0574999999999
+            },
+            {
+              "acquisitionMs": 0.31199999999989814,
+              "wallMs": 747.9789000000001
+            },
+            {
+              "acquisitionMs": 0.4044999999996435,
+              "wallMs": 751.9947000000002
+            },
+            {
+              "acquisitionMs": 0.5519999999996799,
+              "wallMs": 747.8019000000004
+            },
+            {
+              "acquisitionMs": 0.6277999999992971,
+              "wallMs": 747.9015999999992
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "direct",
+      "limits": {
+        "server_max": 901,
+        "superuser_reserved": 4,
+        "reserved": 0,
+        "visible_database_sessions": 6
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "trial": 1,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.11459999999897263,
+              "wallMs": 556.3449999999993
+            }
+          ]
+        },
+        {
+          "concurrency": 1,
+          "trial": 2,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.10710000000108266,
+              "wallMs": 383.40040000000045
+            }
+          ]
+        },
+        {
+          "concurrency": 1,
+          "trial": 3,
+          "distinctBackends": 1,
+          "samples": [
+            {
+              "acquisitionMs": 0.09979999999995925,
+              "wallMs": 493.9911000000011
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 1,
+          "distinctBackends": 5,
+          "samples": [
+            {
+              "acquisitionMs": 2.345099999998638,
+              "wallMs": 528.0833000000002
+            },
+            {
+              "acquisitionMs": 832.9534999999996,
+              "wallMs": 1131.4790000000012
+            },
+            {
+              "acquisitionMs": 773.9500000000007,
+              "wallMs": 1096.8526000000002
+            },
+            {
+              "acquisitionMs": 835.5437999999995,
+              "wallMs": 1131.5815000000002
+            },
+            {
+              "acquisitionMs": 833.5782999999992,
+              "wallMs": 1108.1192999999985
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 2,
+          "distinctBackends": 5,
+          "samples": [
+            {
+              "acquisitionMs": 0.10239999999976135,
+              "wallMs": 270.5240999999987
+            },
+            {
+              "acquisitionMs": 0.2290999999986525,
+              "wallMs": 286.2489999999998
+            },
+            {
+              "acquisitionMs": 0.33259999999972933,
+              "wallMs": 283.1658000000007
+            },
+            {
+              "acquisitionMs": 0.3992999999991298,
+              "wallMs": 286.1168999999991
+            },
+            {
+              "acquisitionMs": 0.477999999999156,
+              "wallMs": 286.28650000000016
+            }
+          ]
+        },
+        {
+          "concurrency": 5,
+          "trial": 3,
+          "distinctBackends": 5,
+          "samples": [
+            {
+              "acquisitionMs": 0.10429999999905704,
+              "wallMs": 299.8711000000003
+            },
+            {
+              "acquisitionMs": 0.3065999999998894,
+              "wallMs": 299.96949999999924
+            },
+            {
+              "acquisitionMs": 0.45900000000074215,
+              "wallMs": 293.4730000000018
+            },
+            {
+              "acquisitionMs": 0.5558000000000902,
+              "wallMs": 274.1819000000014
+            },
+            {
+              "acquisitionMs": 0.6349999999983993,
+              "wallMs": 287.9543999999987
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

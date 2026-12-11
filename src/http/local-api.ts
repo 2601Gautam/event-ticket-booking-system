@@ -12,7 +12,7 @@ interface LocalApiOptions {
 export function createLocalApi(store: PostgresStore, options: LocalApiOptions) {
   return createApi({
     events: new TransactionalEvents(store, options.clock),
-    bookings: new TransactionalBookings(store, options.actor, options.clock),
+    bookings: () => new TransactionalBookings(store, options.actor, options.clock),
     logError: options.logError,
   })
 }

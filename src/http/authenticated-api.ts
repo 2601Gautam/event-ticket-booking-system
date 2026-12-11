@@ -1,11 +1,14 @@
-import express from 'express'
 import type { Pool } from 'pg'
 import { Authentication } from '../auth/authentication.ts'
 import { accessTokens } from '../auth/access-tokens.ts'
 import { passwords } from '../auth/passwords.ts'
 import { postgresAccounts } from '../infrastructure/postgres/accounts.ts'
 import { authRoutes } from './auth-routes.ts'
-import { errorHandler } from './http-error.ts'
+import { createApi } from './app.ts'
+import { currentActor, requireAuthentication } from './authorize.ts'
+import { PostgresStore } from '../infrastructure/postgres/postgres-store.ts'
+import { TransactionalEvents } from '../events/transactional-events.ts'
+import { TransactionalBookings } from '../bookings/transactional-bookings.ts'
 
 interface AuthenticatedOptions {
   signingKey: Uint8Array
@@ -14,9 +17,10 @@ interface AuthenticatedOptions {
 
 export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions) {
   const authentication = new Authentication(postgresAccounts(pool), passwords, accessTokens(options.signingKey, options.clock))
-  const app = express()
-  app.use(express.json({ limit: '16kb', inflate: false }))
-  app.use('/api/auth', authRoutes(authentication))
-  app.use(errorHandler(() => {}))
-  return app
+  const store = new PostgresStore(pool)
+  return createApi({
+    events: new TransactionalEvents(store, options.clock),
+    bookings: response => new TransactionalBookings(store, currentActor(response).id, options.clock),
+    security: { authRoutes: authRoutes(authentication), authenticate: requireAuthentication(authentication) },
+  })
 }

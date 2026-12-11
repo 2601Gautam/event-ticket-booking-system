@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isolatedDatabase, adminUrl } from './database.mjs'
-import { migrate } from '../../src/infrastructure/postgres/migrate.ts'
+import { migrate } from './database.mjs'
 
 const eventId = '10000000-0000-4000-8000-000000000001'
 const userId = '20000000-0000-4000-8000-000000000001'
@@ -11,8 +11,8 @@ test('migrations are repeatable and enforce PostgreSQL integrity', { skip: !admi
   const pool = await isolatedDatabase(t)
   await migrate(pool)
   await migrate(pool)
-  const { rows } = await pool.query('SELECT version FROM schema_migrations')
-  assert.deepEqual(rows, [{ version: '001-initial.sql' }])
+  const { rows } = await pool.query('SELECT migration_name AS version FROM _prisma_migrations WHERE finished_at IS NOT NULL')
+  assert.deepEqual(rows, [{ version: '20261211000100_initial' }])
   await pool.query('INSERT INTO users (id, email) VALUES ($1, $2)', [userId, 'buyer@example.test'])
   await pool.query(`INSERT INTO events
     (id, code, code_key, name, venue, category, starts_at, price, seats)

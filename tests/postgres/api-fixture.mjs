@@ -1,5 +1,5 @@
 import request from 'supertest'
-import { migrate } from '../../src/infrastructure/postgres/migrate.ts'
+import { migrate } from './database.mjs'
 import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.ts'
 import { createLocalApi } from '../../src/http/local-api.ts'
 import { isolatedDatabase } from './database.mjs'

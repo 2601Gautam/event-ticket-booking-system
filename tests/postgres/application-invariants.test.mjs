@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isolatedDatabase, adminUrl } from './database.mjs'
-import { migrate } from '../../src/infrastructure/postgres/migrate.ts'
+import { migrate } from './database.mjs'
 import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.ts'
 import { TransactionalEvents } from '../../src/events/transactional-events.ts'
 import { TransactionalBookings } from '../../src/bookings/transactional-bookings.ts'

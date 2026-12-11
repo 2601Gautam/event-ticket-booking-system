@@ -9,16 +9,27 @@ export interface Details {
   seats: number
 }
 export type Event = Readonly<Details & {id:string}>
-export interface Store {
+export interface EventStore {
   all(): Event[]
+  findEvent(id: string): Event | undefined
   save(event: Event): void
   remove(id:string): void
   confirmedTickets(eventId: string): number
 }
+export interface EventFilter {
+  name?: string
+  venue?: string
+  category?: string
+  from?: number
+  to?: number
+  minPrice?: number
+  maxPrice?: number
+}
+
 export class Events {
-  private store: Store
-  private clock: () => number
-  constructor(store:Store, clock = Date.now) {
+  private readonly store: Store
+  private readonly clock: () => number
+  constructor(store: EventStore, clock = Date.now) {
     this.store = store
     this.clock = clock
   }
@@ -34,7 +45,7 @@ export class Events {
   }
   create(details:Details) { return this.save({...details,id:randomUUID()}) }
   private find(id:string) {
-    const event = this.store.all().find(event => event.id === id)
+    const event = this.store.findEvent(id)
     if (!event) throw new Error('Unknown event')
     return event
   }
@@ -58,7 +69,7 @@ export class Events {
     const now = this.clock()
     return this.store.all().filter(event => event.startsAt > now)
   }
-  search(filter: {name?:string, venue?:string, category?:string, from?:number, to?:number, minPrice?:number, maxPrice?:number} = {}) {
+  search(filter: EventFilter = {}) {
     return this.upcoming().filter(event =>
       event.name.toLowerCase().includes(filter.name?.toLowerCase() ?? '') &&
       event.venue.toLowerCase().includes(filter.venue?.toLowerCase() ?? '') &&

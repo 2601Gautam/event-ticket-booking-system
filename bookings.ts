@@ -30,6 +30,12 @@ export class Bookings {
     this.clock = clock
   }
 
+  private requireEvent(id: string): Event {
+    const event = this.store.findEvent(id)
+    if (!event) throw new Error('Unknown event')
+    return event
+  }
+
   mine(): Booking[] {
     return this.store.bookingsFor(this.userId)
   }
@@ -39,8 +45,7 @@ export class Bookings {
     if (!booking) throw new Error('Unknown booking')
     if (booking.userId !== this.userId) throw new Error('Booking belongs to another user')
     if (booking.status === 'cancelled') throw new Error('Booking already cancelled')
-    const event = this.store.findEvent(booking.eventId)
-    if (!event) throw new Error('Unknown event')
+    const event = this.requireEvent(booking.eventId)
 
     requireEventNotStarted(event, this.clock())
     const seats = event.seats + booking.tickets
@@ -52,8 +57,7 @@ export class Bookings {
   }
 
   book(eventId: string, tickets: number): Booking {
-    const event = this.store.findEvent(eventId)
-    if (!event) throw new Error('Unknown event')
+    const event = this.requireEvent(eventId)
 
     const bookedAt = this.clock()
     const totalPrice = purchaseTotal(event, tickets, bookedAt)

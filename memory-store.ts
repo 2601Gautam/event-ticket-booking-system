@@ -1,7 +1,7 @@
-import type { Event, Store } from './events.ts'
+import type { Event, EventStore } from './events.ts'
 import type { Booking, BookingStore } from './bookings.ts'
 
-export class MemoryStore implements Store, BookingStore {
+export class MemoryStore implements EventStore, BookingStore {
   private bookings = new Map<string, Booking>()
 
   bookingsFor(userId: string) {

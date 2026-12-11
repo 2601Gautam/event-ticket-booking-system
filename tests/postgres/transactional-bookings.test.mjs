@@ -76,3 +76,49 @@ test('a database exception after deduction rolls back both booking writes', { sk
   assert.deepEqual(await store.findEvent(event.id), event)
   assert.deepEqual(await store.bookingsFor(owner), [])
 })
+
+test('only the owner can cancel once before the event starts', { skip: !adminUrl }, async t => {
+  const { store, bookings, now } = await fixture(t)
+  const bought = await bookings.book(event.id, 2)
+  const outsider = new TransactionalBookings(store, other, () => now)
+  const atStart = new TransactionalBookings(store, owner, () => event.startsAt)
+  await assert.rejects(outsider.cancel(bought.id), { code: 'BOOKING_FORBIDDEN' })
+  await assert.rejects(atStart.cancel(bought.id), { code: 'EVENT_STARTED' })
+  await assert.rejects(bookings.cancel(randomUUID()), { code: 'BOOKING_NOT_FOUND' })
+  assert.equal((await store.findEvent(event.id)).seats, 2)
+  assert.deepEqual(await store.findBooking(bought.id), bought)
+
+  const cancelled = { ...bought, status: 'cancelled' }
+  assert.deepEqual(await bookings.cancel(bought.id), cancelled)
+  await assert.rejects(bookings.cancel(bought.id), { code: 'BOOKING_CANCELLED' })
+  assert.deepEqual(await store.findBooking(bought.id), cancelled)
+  assert.equal((await store.findEvent(event.id)).seats, 4)
+})
+
+test('a database exception after restoration rolls back both cancellation writes', { skip: !adminUrl }, async t => {
+  const { pool, store, bookings } = await fixture(t)
+  const bought = await bookings.book(event.id, 2)
+  await pool.query(`CREATE FUNCTION fail_booking_update() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+      IF (SELECT seats FROM events WHERE id = NEW.event_id) <> 4 THEN
+        RAISE EXCEPTION 'restoration was not visible in the cancellation transaction';
+      END IF;
+      RAISE EXCEPTION 'injected booking update failure';
+    END;
+    $$;
+    CREATE TRIGGER fail_booking_update BEFORE UPDATE ON bookings
+    FOR EACH ROW EXECUTE FUNCTION fail_booking_update()`)
+  await assert.rejects(bookings.cancel(bought.id), /injected booking update failure/)
+  assert.equal((await store.findEvent(event.id)).seats, 2)
+  assert.deepEqual(await store.findBooking(bought.id), bought)
+})
+
+test('a colliding booking primary key rolls back the second deduction', { skip: !adminUrl }, async t => {
+  const { store, now } = await fixture(t)
+  const id = randomUUID()
+  const bookings = new TransactionalBookings(store, owner, () => now, () => id)
+  const bought = await bookings.book(event.id, 1)
+  await assert.rejects(bookings.book(event.id, 1), { code: 'DUPLICATE_ID' })
+  assert.deepEqual(await store.bookingsFor(owner), [bought])
+  assert.equal((await store.findEvent(event.id)).seats, 3)
+})

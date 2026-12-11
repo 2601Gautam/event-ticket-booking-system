@@ -1,14 +1,24 @@
 import type { Server } from 'node:http'
-import { isUuid } from './validation.ts'
 
-export function readLocalConfig(env: NodeJS.ProcessEnv = process.env) {
-  if (env.NODE_ENV === 'production') throw new Error('This API is for local development only')
-  const actor = env.API_ACTOR_ID
-  if (!isUuid(actor)) throw new Error('API_ACTOR_ID must be the UUID of an existing development user')
+export function readApiConfig(env: NodeJS.ProcessEnv = process.env) {
+  const raw = env.JWT_SIGNING_KEY ?? ''
+  const signingKey = Buffer.from(raw, 'base64url')
+  if (signingKey.length < 32 || signingKey.toString('base64url') !== raw) {
+    throw new Error('JWT_SIGNING_KEY must be a base64url-encoded secret of at least 32 bytes')
+  }
   const rawPort = env.API_PORT ?? '3000'
   const port = Number(rawPort)
   if (!/^\d+$/.test(rawPort) || port < 1 || port > 65535) throw new Error('Invalid API_PORT')
-  return { actor, port }
+  const origins = (env.CORS_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean)
+  for (const origin of origins) {
+    if (!URL.canParse(origin)) throw new Error('Invalid CORS_ORIGINS')
+    const parsed = new URL(origin)
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname)
+    if (parsed.origin !== origin || (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && local))) {
+      throw new Error('Invalid CORS_ORIGINS')
+    }
+  }
+  return { signingKey, port, origins }
 }
 
 export function shutdownServer(server: Server, closeDatabase: () => Promise<void>): () => Promise<void> {

@@ -1,0 +1,41 @@
+import helmet from 'helmet'
+import { rateLimit } from 'express-rate-limit'
+import type { RequestHandler } from 'express'
+import { HttpError } from './http-error.ts'
+
+const methods = ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+
+function allowOrigins(origins: readonly string[]): RequestHandler {
+  return (request, response, next) => {
+    response.vary('Origin')
+    const origin = request.get('Origin')
+    if (!origin) return next()
+    if (!origins.includes(origin)) throw new HttpError(403, 'ORIGIN_FORBIDDEN', 'Origin is not allowed')
+    response.set('Access-Control-Allow-Origin', origin)
+    if (request.method !== 'OPTIONS' || !request.get('Access-Control-Request-Method')) return next()
+    response.set('Access-Control-Allow-Methods', methods.join(', '))
+    response.set('Access-Control-Allow-Headers', 'Authorization, Content-Type')
+    response.status(204).end()
+  }
+}
+
+export function securityMiddleware(origins: readonly string[], authAttemptLimit = 10): RequestHandler[] {
+  const handler: RequestHandler = (_request, response) => {
+    response.status(429).json({ error: { code: 'AUTH_RATE_LIMITED', message: 'Too many authentication requests' } })
+  }
+  const perIp = rateLimit({
+    windowMs: 15 * 60 * 1000, limit: authAttemptLimit, standardHeaders: 'draft-7', legacyHeaders: false,
+    validate: { xForwardedForHeader: false }, handler,
+  })
+  const global = rateLimit({
+    windowMs: 60 * 1000, limit: 60, keyGenerator: () => 'authentication',
+    standardHeaders: false, legacyHeaders: false, handler,
+  })
+  const isAuth = (path: string) => path === '/api/auth/register' || path === '/api/auth/login'
+  const rateGuard: RequestHandler = (request, response, next) => {
+    if (request.method !== 'POST' || !isAuth(request.path)) return next()
+    response.set('Cache-Control', 'no-store')
+    return perIp(request, response, error => error ? next(error) : global(request, response, next))
+  }
+  return [helmet(), allowOrigins(origins), rateGuard]
+}

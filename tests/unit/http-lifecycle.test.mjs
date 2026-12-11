@@ -2,17 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
-import { readLocalConfig, shutdownServer } from '../../src/http/lifecycle.ts'
+import { readApiConfig, shutdownServer } from '../../src/http/lifecycle.ts'
 
-const actor = '20000000-0000-4000-8000-000000000001'
+const JWT_SIGNING_KEY = Buffer.alloc(32, 55).toString('base64url')
 
-test('local config requires a fixed actor and rejects production or invalid ports', () => {
-  assert.deepEqual(readLocalConfig({ API_ACTOR_ID: actor }), { actor, port: 3000 })
-  assert.deepEqual(readLocalConfig({ API_ACTOR_ID: actor, API_PORT: '4321' }), { actor, port: 4321 })
-  assert.throws(() => readLocalConfig({}), /API_ACTOR_ID/)
-  assert.throws(() => readLocalConfig({ API_ACTOR_ID: actor, NODE_ENV: 'production' }), /local development/)
+test('API config requires a canonical JWT key and validates ports and origins', () => {
+  assert.equal(readApiConfig({ JWT_SIGNING_KEY }).port, 3000)
+  assert.deepEqual(readApiConfig({ JWT_SIGNING_KEY, CORS_ORIGINS: 'https://example.test' }).origins, ['https://example.test'])
+  assert.throws(() => readApiConfig({}), /JWT_SIGNING_KEY/)
+  assert.throws(() => readApiConfig({ JWT_SIGNING_KEY: 'short' }), /JWT_SIGNING_KEY/)
+  assert.throws(() => readApiConfig({ JWT_SIGNING_KEY, CORS_ORIGINS: '*' }), /CORS_ORIGINS/)
   for (const value of ['0', '65536', '1.2', '-1']) {
-    assert.throws(() => readLocalConfig({ API_ACTOR_ID: actor, API_PORT: value }), /API_PORT/)
+    assert.throws(() => readApiConfig({ JWT_SIGNING_KEY, API_PORT: value }), /API_PORT/)
   }
 })
 

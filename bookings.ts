@@ -37,11 +37,17 @@ export class Bookings {
   cancel(bookingId: string): Booking {
     const booking = this.store.findBooking(bookingId)
     if (!booking) throw new Error('Unknown booking')
+    if (booking.userId !== this.userId) throw new Error('Booking belongs to another user')
+    if (booking.status === 'cancelled') throw new Error('Booking already cancelled')
     const event = this.store.findEvent(booking.eventId)
     if (!event) throw new Error('Unknown event')
 
+    if (this.clock() >= event.startsAt) throw new Error('Event has started')
+    const seats = event.seats + booking.tickets
+    if (!Number.isSafeInteger(seats)) throw new Error('Seat count out of range')
+
     const cancelled: Booking = Object.freeze({ ...booking, status: 'cancelled' })
-    this.store.commitBooking({ ...event, seats: event.seats + booking.tickets }, cancelled)
+    this.store.commitBooking({ ...event, seats }, cancelled)
     return cancelled
   }
 

@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { rateLimit } from 'express-rate-limit'
+import type { Credentials } from '../auth/authentication.ts'
 import { Router } from 'express'
 import type { Authentication } from '../auth/authentication.ts'
 import { credentials } from '../auth/authentication.ts'
@@ -14,9 +17,25 @@ export function authRoutes(authentication: Authentication) {
     const input = body(request, ['email', 'password'])
     response.status(201).json({ data: await authentication.register(credentials(input.email, input.password)) })
   })
-  router.post('/login', async (request, response) => {
+  const accountAttempts = rateLimit({
+    windowMs: 15 * 60 * 1000, limit: 5, skipSuccessfulRequests: true,
+    standardHeaders: 'draft-7', legacyHeaders: false,
+    keyGenerator: (_request, response) => {
+      const input: Credentials = response.locals.login
+      return createHash('sha256').update(input.email).digest('hex')
+    },
+    handler: (_request, response) => {
+      response.status(429).json({ error: { code: 'AUTH_RATE_LIMITED', message: 'Too many authentication requests' } })
+    },
+  })
+  router.post('/login', (request, response, next) => {
     const input = body(request, ['email', 'password'])
-    response.json({ data: await authentication.login(credentials(input.email, input.password)) })
+    response.locals.login = credentials(input.email, input.password)
+    next()
+  }, accountAttempts, async (_request, response) => {
+    const input: Credentials = response.locals.login
+    delete response.locals.login
+    response.json({ data: await authentication.login(input) })
   })
   return router
 }

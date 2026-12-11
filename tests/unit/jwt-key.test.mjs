@@ -1,4 +1,3 @@
-import { accessTokens } from '../../src/auth/access-tokens.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { accessTokens } from '../../src/auth/access-tokens.ts'

@@ -17,6 +17,7 @@ export function createPool(env: NodeJS.ProcessEnv = process.env): pg.Pool {
   const sessionTimeouts = mode === 'direct' ? {
     lock_timeout: timeout(env, 'PG_LOCK_TIMEOUT_MS', 2000),
     statement_timeout: timeout(env, 'PG_STATEMENT_TIMEOUT_MS', 15000),
+    idle_in_transaction_session_timeout: timeout(env, 'PG_IDLE_TRANSACTION_TIMEOUT_MS', 10000),
   } : {}
   return new pg.Pool({
     connectionString, max, connectionTimeoutMillis: 5000, idleTimeoutMillis: 30000,

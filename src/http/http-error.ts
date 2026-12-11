@@ -30,7 +30,7 @@ function databaseUnavailable(error: unknown): boolean {
 
 function databaseBusy(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error &&
-    (error.code === '55P03' || error.code === '57014')
+    (error.code === '55P03' || error.code === '57014' || error.code === '25P03')
 }
 
 export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler {

@@ -1,5 +1,20 @@
 import type { Event, Store } from './events.ts'
-export class MemoryStore implements Store {
+import type { Booking, BookingStore } from './bookings.ts'
+
+export class MemoryStore implements Store, BookingStore {
+  private bookings = new Map<string, Booking>()
+
+  findEvent(id: string) {
+    return this.records.get(id)
+  }
+
+  commitBooking(event: Event, booking: Booking) {
+    const eventRecord = Object.freeze({ ...event })
+    const bookingRecord = Object.freeze({ ...booking })
+    this.records.set(event.id, eventRecord)
+    this.bookings.set(booking.id, bookingRecord)
+  }
+
   private records = new Map<string,Event>()
   all() { return [...this.records.values()] }
   save(event:Event) {
@@ -9,4 +24,3 @@ export class MemoryStore implements Store {
   }
   remove(id:string) { this.records.delete(id) }
 }
-

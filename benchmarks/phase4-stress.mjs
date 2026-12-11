@@ -207,6 +207,7 @@ async function series(group, name, pool, workload, users, durations, quotas, tok
 try {
   if (cloud) {
     seed=admin
+    stage='staging runtime role'
     const password=randomBytes(24).toString('hex')
     await admin.query("CREATE ROLE "+role+" LOGIN PASSWORD '"+password+"'")
     createdRole=true
@@ -239,6 +240,7 @@ try {
     current_setting('shared_buffers') AS shared_buffers`)
   info=row
   if(cloud) {
+    stage='staging pooled role verification'
     const verify=new pg.Pool({connectionString:url,max:1,connectionTimeoutMillis:8000})
     try {
       const {rows:[settings]}=await verify.query(`SELECT current_setting('lock_timeout') AS lock,
@@ -291,7 +293,11 @@ try {
     try {
       await clean()
       await seed.query('DELETE FROM users WHERE id=ANY($1::uuid[]) AND email LIKE $2',[actors,'%@stress.example.test'])
-      await admin.query('DROP OWNED BY '+role)
+      await admin.query('REVOKE UPDATE (status) ON bookings FROM '+role)
+      await admin.query('REVOKE UPDATE (seats) ON events FROM '+role)
+      await admin.query('REVOKE INSERT ON bookings FROM '+role)
+      await admin.query('REVOKE SELECT ON users, events, bookings FROM '+role)
+      await admin.query('REVOKE USAGE ON SCHEMA public FROM '+role)
       await admin.query('DROP ROLE '+role)
       const {rows:[remaining]}=await admin.query(`SELECT
         (SELECT count(*)::int FROM users WHERE id=ANY($1::uuid[])) AS users,

@@ -1,0 +1,11 @@
+{
+  "name": "event-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test events.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

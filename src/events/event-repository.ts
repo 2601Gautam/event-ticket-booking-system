@@ -7,3 +7,13 @@ export interface EventRepository {
   remove(id: string): void
   confirmedTickets(eventId: string): number
 }
+
+export interface EventFilter {
+  name?: string
+  venue?: string
+  category?: string
+  from?: number
+  to?: number
+  minPrice?: number
+  maxPrice?: number
+}

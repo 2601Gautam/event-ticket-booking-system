@@ -3,9 +3,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "db:migrate": "prisma migrate deploy",
+    "test:postgres": "node --env-file-if-exists=.env -e \"if (!process.env.PG_TEST_ADMIN_URL) { console.error('Set PG_TEST_ADMIN_URL to a dedicated PostgreSQL test server'); process.exit(1) }\" && node --env-file-if-exists=.env --test \"tests/postgres/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env src/http/server.ts"
   },
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1",
+    "supertest": "7.3.2",
+    "typescript": "7.0.2"
   }
 }

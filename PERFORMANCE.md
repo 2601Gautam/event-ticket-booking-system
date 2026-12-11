@@ -62,3 +62,14 @@ Upcoming listing and search remain O(E) in time and temporary references. Search
 
 Data lives in one Node process and disappears when it exits. The sequential engine provides no concurrent booking guarantees across workers or processes. Timings exclude network, serialization, authentication, and database costs. They also exclude restart and durability behavior. The baseline measures local service calls with one user and synthetic data, so it does not predict distributed production throughput.
 
+## Database benchmark environments
+
+Use Docker PostgreSQL and disposable databases for the primary Phase 2 comparisons. Record the image, host, resource limits, storage, pool settings, and workload. Keep results separate from the historical in-memory baseline and from any cloud measurement.
+
+Later, use an isolated Neon project or benchmark branch with synthetic data and credentials that cannot access production. Report repeatable warm queries, connection checkout and fresh connection latency separately for pooled and direct endpoints. Record region, client location, compute configuration and time-to-first-query after verified compute suspension where applicable. Store cloud results separately and label network and cold-start measurements explicitly. No Neon measurements have been collected.
+
+The measured local PostgreSQL campaign is available in the [Phase 2 performance report](PHASE2-PERFORMANCE.md). Cloud measurements remain separate.
+
+## Phase 2 review rerun
+
+The Docker wrapper reproduced all 258 trials and 28,800 operations on the same PostgreSQL image and settings with the same seed. Both campaigns recorded 357 expected input rejections, zero unexpected errors, and zero inventory discrepancies. Mixed HTTP throughput at 10,000 events was 156.0 and 147.4 ops/s at 1 VU, and 547.7 and 533.3 ops/s at 50 VUs, in the original and review runs respectively. The original raw data remains the Phase 2 baseline. The variation reflects separate local runs and does not represent a code change.

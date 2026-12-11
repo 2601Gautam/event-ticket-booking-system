@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:18.3
+    environment:
+      POSTGRES_DB: ticket_dev
+      POSTGRES_USER: ticket_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - ticket_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticket_dev -d ticket_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  workload-db:
+    image: postgres:18.3
+    profiles: [workloads]
+    environment:
+      POSTGRES_USER: ticket_workload
+      POSTGRES_PASSWORD: ${POSTGRES_WORKLOAD_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${POSTGRES_WORKLOAD_PORT:-5434}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticket_workload -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  ticket_postgres_data:

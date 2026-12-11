@@ -1,0 +1,1002 @@
+{
+  "dockerCpus": "16",
+  "samples": [
+    {
+      "timestamp": "2026-12-11T09:44:46.5742575Z",
+      "docker": {
+        "BlockIO": "0B / 45.4MB",
+        "CPUPerc": "7.16%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.73%",
+        "MemUsage": "55.84MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "1.75kB / 1kB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:48.7016419Z",
+      "docker": {
+        "BlockIO": "0B / 48.1MB",
+        "CPUPerc": "12.48%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.29MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "174kB / 156kB",
+        "PIDs": "11"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:50.7856856Z",
+      "docker": {
+        "BlockIO": "0B / 50.9MB",
+        "CPUPerc": "28.33%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.41MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "1.29MB / 5.37MB",
+        "PIDs": "11"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:52.9016437Z",
+      "docker": {
+        "BlockIO": "0B / 53.5MB",
+        "CPUPerc": "19.51%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.59MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "1.63MB / 5.72MB",
+        "PIDs": "11"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:55.0260624Z",
+      "docker": {
+        "BlockIO": "0B / 56MB",
+        "CPUPerc": "19.76%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.76MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "2.04MB / 6.21MB",
+        "PIDs": "11"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:57.1429370Z",
+      "docker": {
+        "BlockIO": "0B / 58.7MB",
+        "CPUPerc": "20.20%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.76%",
+        "MemUsage": "57.84MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "2.47MB / 6.64MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:44:59.2948749Z",
+      "docker": {
+        "BlockIO": "0B / 60.9MB",
+        "CPUPerc": "21.42%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.76%",
+        "MemUsage": "58.21MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "2.94MB / 11MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:01.4110328Z",
+      "docker": {
+        "BlockIO": "0B / 79.9MB",
+        "CPUPerc": "17.34%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.77%",
+        "MemUsage": "59.03MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "3.43MB / 14.9MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:03.5168052Z",
+      "docker": {
+        "BlockIO": "0B / 83.2MB",
+        "CPUPerc": "14.03%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.77%",
+        "MemUsage": "58.95MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "3.75MB / 16.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:05.6101276Z",
+      "docker": {
+        "BlockIO": "0B / 84.4MB",
+        "CPUPerc": "18.65%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.35MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "4.53MB / 20MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:07.7083528Z",
+      "docker": {
+        "BlockIO": "0B / 87MB",
+        "CPUPerc": "15.67%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.54MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "4.95MB / 20.5MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:09.7986472Z",
+      "docker": {
+        "BlockIO": "0B / 89.1MB",
+        "CPUPerc": "17.57%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.7MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "5.28MB / 20.9MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:11.8890494Z",
+      "docker": {
+        "BlockIO": "0B / 91.3MB",
+        "CPUPerc": "17.02%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.78MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "5.64MB / 21.3MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:13.9712615Z",
+      "docker": {
+        "BlockIO": "0B / 93.9MB",
+        "CPUPerc": "16.06%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.57MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "6.06MB / 21.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:16.0698092Z",
+      "docker": {
+        "BlockIO": "0B / 95.1MB",
+        "CPUPerc": "14.64%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.78%",
+        "MemUsage": "59.91MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "6.4MB / 27.7MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:18.1871591Z",
+      "docker": {
+        "BlockIO": "0B / 97.4MB",
+        "CPUPerc": "20.19%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.81%",
+        "MemUsage": "62.16MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "6.77MB / 29.7MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:20.2820074Z",
+      "docker": {
+        "BlockIO": "0B / 108MB",
+        "CPUPerc": "28.23%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.83%",
+        "MemUsage": "63.59MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "8.45MB / 34.9MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:22.3970030Z",
+      "docker": {
+        "BlockIO": "0B / 135MB",
+        "CPUPerc": "35.81%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.84%",
+        "MemUsage": "64.46MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "10.8MB / 41.1MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:24.5239788Z",
+      "docker": {
+        "BlockIO": "0B / 139MB",
+        "CPUPerc": "22.72%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.84%",
+        "MemUsage": "64.54MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "11.6MB / 42.3MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:26.6162364Z",
+      "docker": {
+        "BlockIO": "0B / 144MB",
+        "CPUPerc": "21.71%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.84%",
+        "MemUsage": "64.34MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "12.3MB / 43.3MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:28.7120969Z",
+      "docker": {
+        "BlockIO": "0B / 153MB",
+        "CPUPerc": "20.37%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.85%",
+        "MemUsage": "64.7MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "13.4MB / 44.9MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:30.8269008Z",
+      "docker": {
+        "BlockIO": "0B / 177MB",
+        "CPUPerc": "28.26%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.85%",
+        "MemUsage": "65.17MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "15MB / 53.4MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:32.9201942Z",
+      "docker": {
+        "BlockIO": "0B / 183MB",
+        "CPUPerc": "19.99%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.85%",
+        "MemUsage": "65.22MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "16MB / 56.4MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:35.0165111Z",
+      "docker": {
+        "BlockIO": "0B / 190MB",
+        "CPUPerc": "21.22%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.86%",
+        "MemUsage": "65.38MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "17MB / 60.3MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:37.0986427Z",
+      "docker": {
+        "BlockIO": "0B / 213MB",
+        "CPUPerc": "27.87%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.86%",
+        "MemUsage": "65.82MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "18.5MB / 64.8MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:39.1883511Z",
+      "docker": {
+        "BlockIO": "0B / 218MB",
+        "CPUPerc": "22.19%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.86%",
+        "MemUsage": "66MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "19.6MB / 67.5MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:41.2760143Z",
+      "docker": {
+        "BlockIO": "0B / 222MB",
+        "CPUPerc": "16.78%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.87%",
+        "MemUsage": "66.31MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "20.2MB / 68.3MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:43.3851613Z",
+      "docker": {
+        "BlockIO": "0B / 227MB",
+        "CPUPerc": "19.15%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.86%",
+        "MemUsage": "66.05MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "21.1MB / 69.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:45.5137481Z",
+      "docker": {
+        "BlockIO": "0B / 231MB",
+        "CPUPerc": "20.91%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.88%",
+        "MemUsage": "66.87MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "21.8MB / 70.8MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:47.6203082Z",
+      "docker": {
+        "BlockIO": "0B / 235MB",
+        "CPUPerc": "18.08%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.88%",
+        "MemUsage": "66.86MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "22.5MB / 71.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:49.7228137Z",
+      "docker": {
+        "BlockIO": "0B / 258MB",
+        "CPUPerc": "20.54%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.89%",
+        "MemUsage": "67.71MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "23.7MB / 79.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:51.8355007Z",
+      "docker": {
+        "BlockIO": "0B / 262MB",
+        "CPUPerc": "20.39%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.90%",
+        "MemUsage": "68.39MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "24.4MB / 82.5MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:53.9166797Z",
+      "docker": {
+        "BlockIO": "0B / 292MB",
+        "CPUPerc": "40.20%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "0.99%",
+        "MemUsage": "75.89MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "27.7MB / 85.6MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:56.0140577Z",
+      "docker": {
+        "BlockIO": "0B / 362MB",
+        "CPUPerc": "56.76%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.09%",
+        "MemUsage": "83.59MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "34.6MB / 98.4MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:45:58.1252995Z",
+      "docker": {
+        "BlockIO": "0B / 427MB",
+        "CPUPerc": "53.30%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.01%",
+        "MemUsage": "77.42MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "39.9MB / 112MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:00.4175052Z",
+      "docker": {
+        "BlockIO": "0B / 468MB",
+        "CPUPerc": "61.62%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.02%",
+        "MemUsage": "77.77MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "43.3MB / 118MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:02.5366733Z",
+      "docker": {
+        "BlockIO": "0B / 507MB",
+        "CPUPerc": "69.17%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.03%",
+        "MemUsage": "78.32MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "48.5MB / 128MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:04.6901804Z",
+      "docker": {
+        "BlockIO": "0B / 565MB",
+        "CPUPerc": "71.64%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.04%",
+        "MemUsage": "79.18MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "52.1MB / 137MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:06.8194548Z",
+      "docker": {
+        "BlockIO": "0B / 601MB",
+        "CPUPerc": "39.14%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.05%",
+        "MemUsage": "79.93MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "55.6MB / 144MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:08.9130733Z",
+      "docker": {
+        "BlockIO": "0B / 638MB",
+        "CPUPerc": "38.00%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.05%",
+        "MemUsage": "80.52MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "59.1MB / 151MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:11.0188941Z",
+      "docker": {
+        "BlockIO": "0B / 675MB",
+        "CPUPerc": "31.84%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.06%",
+        "MemUsage": "80.91MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "62.7MB / 157MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:13.1107392Z",
+      "docker": {
+        "BlockIO": "0B / 712MB",
+        "CPUPerc": "37.84%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.06%",
+        "MemUsage": "81.2MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "66.3MB / 164MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:15.2019075Z",
+      "docker": {
+        "BlockIO": "0B / 775MB",
+        "CPUPerc": "38.13%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.08%",
+        "MemUsage": "82.41MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "71.6MB / 173MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:17.2954526Z",
+      "docker": {
+        "BlockIO": "0B / 812MB",
+        "CPUPerc": "38.34%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.09%",
+        "MemUsage": "83.52MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "75.2MB / 180MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:19.3784863Z",
+      "docker": {
+        "BlockIO": "0B / 878MB",
+        "CPUPerc": "48.67%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.09%",
+        "MemUsage": "83.62MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "82MB / 198MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:21.4741322Z",
+      "docker": {
+        "BlockIO": "0B / 919MB",
+        "CPUPerc": "43.28%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.11%",
+        "MemUsage": "84.77MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "85.6MB / 207MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:23.5649503Z",
+      "docker": {
+        "BlockIO": "0B / 982MB",
+        "CPUPerc": "44.44%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.12%",
+        "MemUsage": "85.23MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "90.8MB / 216MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:25.6945053Z",
+      "docker": {
+        "BlockIO": "0B / 1.02GB",
+        "CPUPerc": "51.99%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.12%",
+        "MemUsage": "85.74MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "95.9MB / 226MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:27.8036649Z",
+      "docker": {
+        "BlockIO": "0B / 1.09GB",
+        "CPUPerc": "54.79%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.14%",
+        "MemUsage": "87.11MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "101MB / 238MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:29.8871322Z",
+      "docker": {
+        "BlockIO": "0B / 1.15GB",
+        "CPUPerc": "53.93%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.15%",
+        "MemUsage": "87.54MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "106MB / 249MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:31.9966245Z",
+      "docker": {
+        "BlockIO": "0B / 1.21GB",
+        "CPUPerc": "64.57%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.17%",
+        "MemUsage": "89.34MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "112MB / 258MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:34.0998915Z",
+      "docker": {
+        "BlockIO": "0B / 1.22GB",
+        "CPUPerc": "51.72%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.26%",
+        "MemUsage": "96.05MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "115MB / 267MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:36.1862998Z",
+      "docker": {
+        "BlockIO": "0B / 1.29GB",
+        "CPUPerc": "43.12%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.17%",
+        "MemUsage": "89.41MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "119MB / 275MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:38.2670155Z",
+      "docker": {
+        "BlockIO": "0B / 1.32GB",
+        "CPUPerc": "33.39%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.18%",
+        "MemUsage": "90.04MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "122MB / 281MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:40.3588196Z",
+      "docker": {
+        "BlockIO": "0B / 1.37GB",
+        "CPUPerc": "34.98%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.19%",
+        "MemUsage": "90.89MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "127MB / 291MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:42.4641671Z",
+      "docker": {
+        "BlockIO": "0B / 1.4GB",
+        "CPUPerc": "32.30%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.19%",
+        "MemUsage": "91.2MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "129MB / 295MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:44.5828995Z",
+      "docker": {
+        "BlockIO": "0B / 1.46GB",
+        "CPUPerc": "38.89%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.21%",
+        "MemUsage": "92.12MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "135MB / 304MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:46.6883628Z",
+      "docker": {
+        "BlockIO": "0B / 1.49GB",
+        "CPUPerc": "38.01%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.21%",
+        "MemUsage": "92.79MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "137MB / 307MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:48.7956291Z",
+      "docker": {
+        "BlockIO": "0B / 1.54GB",
+        "CPUPerc": "32.72%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.22%",
+        "MemUsage": "93.3MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "142MB / 320MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:50.8957642Z",
+      "docker": {
+        "BlockIO": "0B / 1.6GB",
+        "CPUPerc": "41.68%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.23%",
+        "MemUsage": "94.08MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "147MB / 332MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:53.0150714Z",
+      "docker": {
+        "BlockIO": "0B / 1.64GB",
+        "CPUPerc": "39.49%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.24%",
+        "MemUsage": "94.99MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "150MB / 340MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:55.1203119Z",
+      "docker": {
+        "BlockIO": "0B / 1.67GB",
+        "CPUPerc": "39.31%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.25%",
+        "MemUsage": "95.8MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "154MB / 348MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:57.2666443Z",
+      "docker": {
+        "BlockIO": "0B / 1.7GB",
+        "CPUPerc": "41.16%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.25%",
+        "MemUsage": "95.49MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "156MB / 353MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:46:59.3516400Z",
+      "docker": {
+        "BlockIO": "0B / 1.7GB",
+        "CPUPerc": "37.42%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.26%",
+        "MemUsage": "96.38MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "158MB / 358MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:01.4419465Z",
+      "docker": {
+        "BlockIO": "0B / 1.72GB",
+        "CPUPerc": "30.62%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.26%",
+        "MemUsage": "96.46MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "160MB / 364MB",
+        "PIDs": "10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:03.5365372Z",
+      "docker": {
+        "BlockIO": "0B / 1.78GB",
+        "CPUPerc": "65.50%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.49%",
+        "MemUsage": "113.8MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "164MB / 376MB",
+        "PIDs": "15"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:05.6344155Z",
+      "docker": {
+        "BlockIO": "0B / 1.84GB",
+        "CPUPerc": "76.99%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.86%",
+        "MemUsage": "141.8MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "169MB / 389MB",
+        "PIDs": "20"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:07.7285570Z",
+      "docker": {
+        "BlockIO": "0B / 1.88GB",
+        "CPUPerc": "67.09%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.85%",
+        "MemUsage": "141.6MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "173MB / 402MB",
+        "PIDs": "20"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:09.8180926Z",
+      "docker": {
+        "BlockIO": "0B / 1.93GB",
+        "CPUPerc": "67.23%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "1.92%",
+        "MemUsage": "146.8MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "179MB / 414MB",
+        "PIDs": "20"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:11.9093967Z",
+      "docker": {
+        "BlockIO": "0B / 1.99GB",
+        "CPUPerc": "66.54%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "2.01%",
+        "MemUsage": "153.7MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "185MB / 427MB",
+        "PIDs": "20"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T09:47:14.0081417Z",
+      "docker": {
+        "BlockIO": "0B / 2.03GB",
+        "CPUPerc": "77.50%",
+        "Container": "ticket-phase2-bench-b4f288aea4c2",
+        "ID": "9088d85acd89",
+        "MemPerc": "2.00%",
+        "MemUsage": "152.9MiB / 7.461GiB",
+        "Name": "ticket-phase2-bench-b4f288aea4c2",
+        "NetIO": "189MB / 439MB",
+        "PIDs": "20"
+      }
+    }
+  ],
+  "dockerMemoryBytes": "8010989568",
+  "image": "sha256:7e32e9833a6fb1c92c32552794cb6ed569d51b445a54907d35fc112ef39684db",
+  "dockerServer": "29.8.1"
+}

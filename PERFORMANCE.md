@@ -62,3 +62,9 @@ Upcoming listing and search remain O(E) in time and temporary references. Search
 
 Data lives in one Node process and disappears when it exits. The sequential engine provides no concurrent booking guarantees across workers or processes. Timings exclude network, serialization, authentication, and database costs. They also exclude restart and durability behavior. The baseline measures local service calls with one user and synthetic data, so it does not predict distributed production throughput.
 
+## Database benchmark environments
+
+Use Docker PostgreSQL and disposable databases for the primary Phase 2 comparisons. Record the image, host, resource limits, storage, pool settings, and workload. Keep results separate from the historical in-memory baseline and from any cloud measurement.
+
+Later, use an isolated Neon project or benchmark branch with synthetic data and credentials that cannot access production. Report repeatable warm queries, connection checkout and fresh connection latency separately for pooled and direct endpoints. Record region, client location, compute configuration and time-to-first-query after verified compute suspension where applicable. Store cloud results separately and label network and cold-start measurements explicitly. No Neon measurements have been collected.
+

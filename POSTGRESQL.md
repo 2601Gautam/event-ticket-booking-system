@@ -1,16 +1,34 @@
-# PostgreSQL persistence
+# PostgreSQL environments
+
+| Environment | Application | Migrations | Tests and benchmarks |
+|---|---|---|---|
+| Docker development | `DATABASE_URL` on port 5433 | `DIRECT_URL` targets the same database | Separate disposable PostgreSQL on port 5434 |
+| Neon production database | Pooled `DATABASE_URL` | Unpooled `DIRECT_URL` in the release job | No test or benchmark credentials |
 
 ## Local setup
 
-1. Use Node.js 24 or later and install dependencies with `npm ci`.
-2. Copy `.env.example` to `.env`. Set a local password and use its URL-encoded value in both connection URLs. The development and test URLs use the Compose port, which defaults to 5433.
-3. Start the local server with `docker compose up -d --wait postgres`.
-4. Run `npm run db:migrate` to migrate the development database.
-5. Run `npm run test:postgres` for integration tests and `npm test` for the regular suite. To include PostgreSQL tests in the regular suite, export `PG_TEST_ADMIN_URL` in the shell first.
+1. Run `npm ci` and copy `.env.example` to `.env`. Set separate development and workload passwords and URL-encode them in the connection URLs.
+2. Run `docker compose up -d --wait postgres`, then `npm run db:migrate`.
+3. Run `docker compose --profile workloads up -d --wait workload-db`, then `npm run test:postgres`. Each integration case creates a randomly named database and applies the shared Prisma migrations there. Keep the workload port dedicated to disposable PostgreSQL. Do not forward it to a hosted database.
 
-The dedicated PostgreSQL test server needs a role that can create databases. Each integration case creates its own randomly named database and drops it during teardown. The test runner uses the URL database only as an administrative connection. Use a dedicated local or CI PostgreSQL instance for this command.
+Tests validate `PG_TEST_ADMIN_URL` before connecting. The local workload guard requires an explicit loopback port, the administrative `postgres` database, no connection query overrides, and a non-production process. It never falls back to `DATABASE_URL` or `DIRECT_URL`. Database benchmark entry points must use the same guard with `PG_BENCH_ADMIN_URL` and create their own disposable databases. The existing Phase 1 benchmark is in memory and opens no connection.
 
-The migration runner applies versioned SQL in order, records successful versions, and serializes concurrent migration runners with a transaction-scoped advisory lock. Apply new schema changes in a new migration file. `DATABASE_URL` configures the pool, and `PG_POOL_MAX` defaults to 10. The caller owns pool shutdown. `PG_LOCK_TIMEOUT_MS` defaults to 2000 and `PG_STATEMENT_TIMEOUT_MS` defaults to 15000. These PostgreSQL session settings apply per statement, including commands in transactions. For deliberately longer local migration statements, override the statement timeout when running the migration command.
+The workload database uses temporary storage for isolation. For recorded PostgreSQL performance comparisons, use the same Docker image, storage configuration and resource limits between runs. Record these settings with each result because temporary storage affects I/O.
+
+## Shared schema and migrations
+
+`prisma/schema.prisma` describes the models. `prisma/migrations/` is the migration history for every environment. SQL migrations retain PostgreSQL checks, partial and expression indexes, and soft-delete semantics. Review generated migrations for these SQL-managed features. The runtime uses the standard `pg` driver. Prisma manages schema validation and migrations.
+
+For a fresh database, run `npm run db:migrate`. For a database created by the previous Phase 2 SQL runner, first back it up and verify its schema and constraints match the initial migration. Then baseline it with `npx prisma migrate resolve --applied 20261211000100_initial` before running deploy. Never baseline an empty or mismatched database.
+
+## Neon deployment
+
+1. Create a Neon PostgreSQL database. Use a migration role with DDL rights and an application role with only the runtime privileges required on the application tables.
+2. Store the direct, TLS-enabled migration URL as `DIRECT_URL` in the release environment. Run `npm ci` and `npm run db:migrate` there. Give only the runtime process the pooled, TLS-enabled application `DATABASE_URL`. Use `PG_CONNECTION_MODE=transaction-pooler` and size `PG_POOL_MAX` for the deployment connection budget.
+3. With a transaction pooler, the driver omits session timeout startup parameters. Set and verify `lock_timeout` and `statement_timeout` defaults for the runtime role on the target database. Direct connections continue to use `PG_LOCK_TIMEOUT_MS` and `PG_STATEMENT_TIMEOUT_MS` from the environment.
+4. The Phase 2 HTTP entry point remains loopback-only and rejects production mode. Provisioning the production database does not enable public API deployment.
+
+Use independently provisioned Neon infrastructure with synthetic data for the later cloud benchmark. Keep its credentials separate from production and from the loopback workload runners. [Neon and Prisma setup](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql)
 
 ## Data and deletion behavior
 

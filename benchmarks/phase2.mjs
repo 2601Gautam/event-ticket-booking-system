@@ -50,7 +50,8 @@ function instrument(pool) {
     client.query = (sql, ...args) => {
       const current = metrics
       if (!current) return query(sql, ...args)
-      const started = performance.now()
+      const startedAt = new Date().toISOString()
+  const started = performance.now()
       const verb = sql.trim().split(/\s+/, 1)[0]
       const done = () => {
         const elapsed = performance.now() - started
@@ -248,7 +249,7 @@ async function run(db, path, name, size, vus, count) {
   const stateDiscrepancies = inventory.filter(e => e.seats !== (expectedSeats[Number(e.id.slice(-12)) - 1] ?? 20000)).length +
     Math.abs(inventory.length - size - created) + Math.abs(bookingRows.length - initialHistory - booked) +
     bookingRows.filter(b => (b.status === 'cancelled') !== expectedCancelled.has(b.id)).length
-  return { path, name, size, vus, count, durationMs, latency: stats(latency), opsPerSecond: count * 1000 / durationMs,
+  return { path, name, size, vus, count, startedAt, durationMs, latency: stats(latency), opsPerSecond: count * 1000 / durationMs,
     unexpected, rejected, unexpectedRate: unexpected / count, rejectionRate: rejected / count,
     failures, stateDiscrepancies, cpu: consumed, cpuOneCorePercent: (consumed.user + consumed.system) / (durationMs * 10),
     memory: { before, after: process.memoryUsage(), rssPeak, heapPeak },
@@ -273,11 +274,12 @@ try {
   pool = new pg.Pool({ connectionString: url.href, max: 10, connectionTimeoutMillis: 5000,
     lock_timeout: 2000, statement_timeout: 15000, idle_in_transaction_session_timeout: 10000 })
   observer = new pg.Pool({ connectionString: adminUrl, max: 1, connectionTimeoutMillis: 5000 })
+  const metrics = instrument(pool)
   const store = new PostgresStore(pool)
   await store.createUser({ id: owner, email: 'benchmark@example.test' })
   server = createLocalApi(store, { actor: owner, clock, logError: () => {} }).listen(0, '127.0.0.1')
   await once(server, 'listening')
-  const db = { pool, store, observe: observer, name: dbName, metrics: instrument(pool), base: 'http://127.0.0.1:' + server.address().port }
+  const db = { pool, store, observe: observer, name: dbName, metrics, base: 'http://127.0.0.1:' + server.address().port }
   const environment = (await pool.query(`SELECT current_setting('server_version') AS postgres,
     current_setting('shared_buffers') AS shared_buffers,current_setting('max_connections') AS max_connections,
     current_setting('track_io_timing') AS track_io_timing, current_setting('fsync') AS fsync,
@@ -310,7 +312,8 @@ try {
     writeFileSync(output, JSON.stringify({ metadata, results, plans, databaseStats }, null, 2) + '\n')
     console.log('Completed', size, 'events')
   }
-  if (results.some(r => r.unexpected || r.stateDiscrepancies)) process.exitCode = 1
+  if (results.some(r => r.unexpected || r.stateDiscrepancies ||
+      (r.path !== 'memory' && !r.sql?.queriesPerOp))) process.exitCode = 1
 } finally {
   if (server) await new Promise(resolve => server.close(() => resolve()))
   if (pool) await pool.end()

@@ -28,3 +28,7 @@ The Argon2id settings follow the documented 19 MiB, two-iteration, one-lane OWAS
 JWT verification pins the algorithm and validates issuer, audience, expiry and subject. The app reads the current actor from PostgreSQL so role changes take effect without waiting out a token. This phase has no individual token revocation mechanism. Parameterized SQL keeps literal values out of query structure. [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) · [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 
 The JWT key regression initially failed to load because of a duplicate import. I corrected the test, reran it against the baseline to reproduce token verification failure after key-buffer mutation, and then verified the imported-key implementation passed. The commits retain that sequence.
+
+## Review checkpoint
+
+The fail-closed factory regression verifies that the runtime app rejects missing security dependencies. The separate historical benchmark fixture does not participate in runtime composition. The [test](PHASE3-TEST-REPORT.md), [coverage](PHASE3-COVERAGE.md), and [staging](STAGING.md) reports record release verification.

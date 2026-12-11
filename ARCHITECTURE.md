@@ -133,3 +133,14 @@ erDiagram
 The HTTP composition root supplies a PostgreSQL account repository, Argon2id password adapter, and JWT signer and verifier to the authentication service. Public registration creates USER accounts. Admin provisioning is an operator command using the direct role. Verified subjects resolve to persisted accounts before controllers call the existing actor-scoped booking use cases. JWTs carry identity and timing claims. The database remains the authority for roles, so a role change applies without waiting for token expiry.
 
 A separate compatibility fixture in the benchmark directory preserves historical Phase 2 workloads and regression coverage. The server entry point composes only the authenticated API. No booking transaction SQL or lock ordering changed.
+
+The runtime HTTP factory requires authentication wiring at construction and always mounts the authentication middleware before its event and booking routes. The historical Phase 2 fixture assembles the shared routes separately in the benchmark directory. This preserves a comparable control while preventing the runtime factory from accepting an unauthenticated mode.
+
+```mermaid
+flowchart LR
+    Client[Bearer token] --> Guard[JWT verification]
+    Guard --> Accounts[Current PostgreSQL actor and role]
+    Accounts --> RBAC[Route permissions]
+    RBAC --> Services[Event and booking use cases]
+    Services --> Rules[Domain ownership and inventory rules]
+```

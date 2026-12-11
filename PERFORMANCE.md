@@ -73,3 +73,11 @@ The measured local PostgreSQL campaign is available in the [Phase 2 performance 
 ## Phase 2 review rerun
 
 The Docker wrapper reproduced all 258 trials and 28,800 operations on the same PostgreSQL image and settings with the same seed. Both campaigns recorded 357 expected input rejections, zero unexpected errors, and zero inventory discrepancies. Mixed HTTP throughput at 10,000 events was 156.0 and 147.4 ops/s at 1 VU, and 547.7 and 533.3 ops/s at 50 VUs, in the original and review runs respectively. The original raw data remains the Phase 2 baseline. The variation reflects separate local runs and does not represent a code change.
+
+## Phase 3 authentication and HTTP
+
+The Phase 3 Docker baseline measured 192 protected and control trials totaling 25,200 requests with zero unexpected failures or inventory discrepancies. At 50 VUs, the same-campaign control measured 371.2 ops/s and 171.5 ms p95. Authenticated traffic measured 297.5 ops/s and 203.6 ms p95. The successful authenticated path adds a current-role database read. The later JWT-only optimization reduced single-user mean verification from 0.141 ms to 0.105 ms. Read-only staging pooled timing is reported separately from both Docker campaigns. [Phase 3 results and reproduction](PHASE3-PERFORMANCE.md)
+
+## Release benchmark reproduction
+
+The Docker rerun reproduced 192 protected and control trials and 25,200 requests, with 318 expected input rejections, zero unexpected failures, and zero inventory discrepancies. The 120 authentication trials reproduced 870 expected rate-limit responses. Dataset seed, workload matrix, resource sampling and PostgreSQL image matched the baseline. The rerun included the reused JWT key and preceded the runtime factory wiring refactor, which was covered by the final regression suite. At 50 VUs, the rerun measured 392.5 control ops/s and 327.3 authenticated ops/s. Separate campaigns vary, so the original baseline remains the reference.

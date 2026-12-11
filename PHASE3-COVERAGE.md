@@ -1,6 +1,6 @@
 # Phase 3 V8 coverage
 
-Full regression suite with PostgreSQL integration enabled. SQL and restart child-process coverage are outside this measurement.
+Final Docker regression run with PostgreSQL suites enabled. SQL and separate restart subprocesses are outside this measurement.
 
 ```text
 ℹ start of coverage report
@@ -56,7 +56,7 @@ Full regression suite with PostgreSQL integration enabled. SQL and restart child
 ℹ   authenticated-fixture.mjs  | 100.00 |   100.00 |  100.00 |
 ℹ   database.mjs               |  95.35 |    80.00 |  100.00 | 38-39
 ℹ -----------------------------------------------------------------------------
-ℹ all files                    |  99.50 |    93.44 |  100.00 |
+ℹ all files                    |  99.51 |    93.48 |  100.00 |
 ℹ -----------------------------------------------------------------------------
 ℹ end of coverage report
 ```

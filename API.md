@@ -63,6 +63,6 @@ Success bodies wrap the record or array in `data`. Errors return:
 
 Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The suite uses Supertest for HTTP calls and disposes of each case's isolated database.
 
-## Phase 2 review checks
+## Regression and release checks
 
-Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately.
+Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately. For its results, see the [test report](PHASE3-TEST-REPORT.md) and [staging smoke procedure](STAGING.md).

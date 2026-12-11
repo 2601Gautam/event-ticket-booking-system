@@ -18,3 +18,9 @@ The guard requires matched pooled and direct endpoints, distinct production and 
 - The synthetic records and temporary role were removed. The migration history and schema changes remain on staging.
 
 The configured staging pooled login remains suitable for connectivity checks. Before running a persistent staging application, configure a separate least-privilege runtime login as described in [PostgreSQL deployment](POSTGRESQL.md). This smoke sent HTTP requests to a local app using Neon staging for database operations. It did not measure deployment latency or benchmark throughput.
+
+## Phase 3 review checkpoint
+
+The release smoke reruns the same staging guard and uses a temporary least-privilege login. The deployed application still needs its separate persistent runtime role and production release configuration. The smoke does not change production.
+
+The review rerun passed both staging connections, migration history and constraints, runtime privilege checks, authenticated operations, and cleanup. The script established endpoint separation before connecting. Production remained untouched.

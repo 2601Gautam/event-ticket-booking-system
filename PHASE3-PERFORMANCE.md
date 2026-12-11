@@ -184,3 +184,7 @@ The crypto-only probe preserves the raw-key baseline and repeats the same calls 
 - Argon2id hashing and verification are intentionally expensive and queue under bursts. The request and account limits cap this work rather than reducing hash cost.
 - Protected reads add one authoritative role lookup on the successful path. Actor lookup pressure and the 10-connection pool affect tail latency at high concurrency. The role is deliberately read on each request so demotion takes effect immediately.
 - These are short loopback campaigns with synthetic data and one actor. They do not establish production capacity. Cloud timings are network probes and exclude HTTP and password hashing.
+
+## Release benchmark reproduction
+
+The Docker rerun reproduced 192 protected and control trials and 25,200 requests, with 318 expected input rejections, zero unexpected failures, and zero inventory discrepancies. The 120 authentication trials reproduced 870 expected rate-limit responses. Dataset seed, workload matrix, resource sampling and PostgreSQL image matched the baseline. The rerun included the reused JWT key and preceded the runtime factory wiring refactor, which was covered by the final regression suite. At 50 VUs, the rerun measured 392.5 control ops/s and 327.3 authenticated ops/s. Separate campaigns vary, so the original baseline remains the reference.

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { MemoryStore } from './memory-store.ts'
-import { Events } from './events.ts'
+import { MemoryStore } from '../../memory-store.ts'
+import { Events } from '../../events.ts'
 const now = Date.UTC(2030,0,1)
 const draft = {code:'LIVE', name:'Live Music', venue:'Main Hall', category:'Music', startsAt:now+1000, price:250, seats:0}
 const setup = () => new Events(new MemoryStore(), () => now)
@@ -46,4 +46,3 @@ test('combine text, category, inclusive date and price filters',()=>{
   for(const [key,value] of Object.entries({name:'film',venue:'park',category:'sport',from:a.startsAt+1,to:now,minPrice:251,maxPrice:249}))
     assert.deepEqual(e.search({...filter,[key]:value}),[])
 })
-

@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Events } from './events.ts'
-import { Bookings } from './bookings.ts'
-import { MemoryStore } from './memory-store.ts'
+import { Events } from '../../events.ts'
+import { Bookings } from '../../bookings.ts'
+import { MemoryStore } from '../../memory-store.ts'
 
 function setup() {
   const store = new MemoryStore()

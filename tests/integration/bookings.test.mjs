@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Bookings } from './bookings.ts'
-import { Events } from './events.ts'
-import { MemoryStore } from './memory-store.ts'
+import { Bookings } from '../../bookings.ts'
+import { Events } from '../../events.ts'
+import { MemoryStore } from '../../memory-store.ts'
 
 const now = Date.UTC(2030, 0, 1)
 const clock = () => now

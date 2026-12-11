@@ -155,3 +155,24 @@ test('PostgreSQL chooses one deadlock victim and rolls back the victim write', o
   const inventory=await Promise.all([left,right].map(e=>stores[0].findEvent(e.id)))
   assert.deepEqual(inventory.map(e=>e.seats).sort(),[2,3])
 })
+
+test('a deadlock victim returns a sanitized 503 and releases the rolled-back booking', options, async t => {
+  const { pool, apis, create, state } = await fixture(t, 1)
+  const event = await create(2)
+  const { accessToken } = await accessTokens(key, clock).issue(uid(0))
+  await pool.query(`CREATE FUNCTION abort_booking() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN RAISE SQLSTATE '40P01' USING MESSAGE = 'private deadlock diagnostic'; END;
+    $$;
+    CREATE TRIGGER abort_booking BEFORE INSERT ON bookings
+      FOR EACH ROW EXECUTE FUNCTION abort_booking()`)
+  const book = () => apis[0].post('/api/events/' + event.id + '/book')
+    .auth(accessToken, { type: 'bearer' }).send({ tickets: 1 })
+  const failed = await book()
+  assert.deepEqual(await state(event, 2), { available: 2, confirmed: 0 })
+  assert.equal((await pool.query('SELECT count(*)::int AS total FROM bookings')).rows[0].total, 0)
+  assert.equal(failed.status, 503)
+  assert.deepEqual(failed.body, { error: { code: 'DATABASE_BUSY', message: 'Database temporarily busy' } })
+  await pool.query('DROP TRIGGER abort_booking ON bookings')
+  await book().expect(201)
+  assert.deepEqual(await state(event, 2), { available: 1, confirmed: 1 })
+})

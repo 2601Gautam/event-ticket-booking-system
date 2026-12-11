@@ -12,7 +12,7 @@ export class Bookings {
 
   private readonly nextId: () => string
 
-  constructor(store: BookingRepository, userId: string, clock = Date.now, nextId = randomUUID) {
+  constructor(store: BookingRepository, userId: string, clock = Date.now, nextId: () => string = randomUUID) {
     this.store = store
     this.userId = userId
     this.clock = clock
@@ -45,8 +45,10 @@ export class Bookings {
     const bookedAt = this.clock()
     const totalPrice = purchaseTotal(event, tickets, bookedAt)
 
+    const id = this.nextId()
+    if (this.store.findBooking(id)) throw new EngineError('DUPLICATE_ID', 'Booking ID already exists')
     const booking: Booking = Object.freeze({
-      id: this.nextId(),
+      id,
       eventId,
       userId: this.userId,
       tickets,

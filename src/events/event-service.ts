@@ -19,7 +19,7 @@ export class Events {
   private readonly clock: () => number
   private readonly nextId: () => string
 
-  constructor(store: EventRepository, clock = Date.now, nextId = randomUUID) {
+  constructor(store: EventRepository, clock = Date.now, nextId: () => string = randomUUID) {
     this.store = store
     this.clock = clock
     this.nextId = nextId
@@ -31,7 +31,9 @@ export class Events {
   }
 
   create(details: EventDetails): Event {
-    return this.save({ ...details, id: this.nextId() })
+    const id = this.nextId()
+    if (this.store.findEvent(id)) throw new EngineError('DUPLICATE_ID', 'Event ID already exists')
+    return this.save({ ...details, id })
   }
   private find(id: string): Event {
     const event = this.store.findEvent(id)

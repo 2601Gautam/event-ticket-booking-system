@@ -9,6 +9,7 @@ export type EngineErrorCode =
   | 'CAPACITY_OUT_OF_RANGE'
   | 'EVENT_HAS_BOOKINGS'
   | 'DUPLICATE_EVENT_CODE'
+  | 'DUPLICATE_ID'
 
 export class EngineError extends Error {
   readonly code: EngineErrorCode

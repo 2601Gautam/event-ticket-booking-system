@@ -1,0 +1,358 @@
+[
+  {
+    "device": "desktop",
+    "run": 1,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 11.099999997764826
+      },
+      {
+        "path": "/login",
+        "ms": 1.800000000745058
+      },
+      {
+        "path": "/login",
+        "ms": 0.6999999992549419
+      },
+      {
+        "path": "/login",
+        "ms": 1.4000000022351742
+      },
+      {
+        "path": "/events",
+        "ms": 4.100000001490116
+      },
+      {
+        "path": "/events",
+        "ms": 18.19999999552965
+      },
+      {
+        "path": "/events",
+        "ms": 0.10000000149011612
+      },
+      {
+        "path": "/events",
+        "ms": 1.8999999947845936
+      },
+      {
+        "path": "/events",
+        "ms": 0.8999999985098839
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.4999999962747097
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.300000000745058
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 0.7000000029802322
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 0.6000000014901161
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 11.299999997019768
+      },
+      {
+        "path": "/login",
+        "ms": 1.9000000022351742
+      },
+      {
+        "path": "/login",
+        "ms": 0.7999999970197678
+      },
+      {
+        "path": "/login",
+        "ms": 1.4000000022351742
+      },
+      {
+        "path": "/events",
+        "ms": 4.100000001490116
+      },
+      {
+        "path": "/events",
+        "ms": 18.100000001490116
+      },
+      {
+        "path": "/events",
+        "ms": 0.19999999925494194
+      },
+      {
+        "path": "/events",
+        "ms": 1.4999999962747097
+      },
+      {
+        "path": "/events",
+        "ms": 0.7999999970197678
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.8999999985098839
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 2.100000001490116
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.199999999254942
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.300000000745058
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.2000000029802322
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 11
+      },
+      {
+        "path": "/login",
+        "ms": 2.100000001490116
+      },
+      {
+        "path": "/login",
+        "ms": 0.6999999992549419
+      },
+      {
+        "path": "/login",
+        "ms": 1.5
+      },
+      {
+        "path": "/events",
+        "ms": 3.800000000745058
+      },
+      {
+        "path": "/events",
+        "ms": 22.49999999627471
+      },
+      {
+        "path": "/events",
+        "ms": 0.29999999701976776
+      },
+      {
+        "path": "/events",
+        "ms": 3.600000001490116
+      },
+      {
+        "path": "/events",
+        "ms": 0.8999999985098839
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.199999999254942
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 1.6000000014901161
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 0.6999999992549419
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 0.8999999985098839
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "run": 1,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 91.6000000052154
+      },
+      {
+        "path": "/login",
+        "ms": 5.199999999254942
+      },
+      {
+        "path": "/login",
+        "ms": 7
+      },
+      {
+        "path": "/login",
+        "ms": 12.200000002980232
+      },
+      {
+        "path": "/events",
+        "ms": 35.899999998509884
+      },
+      {
+        "path": "/events",
+        "ms": 152.29999999701977
+      },
+      {
+        "path": "/events",
+        "ms": 0.8999999985098839
+      },
+      {
+        "path": "/events",
+        "ms": 21.200000002980232
+      },
+      {
+        "path": "/events",
+        "ms": 4.99999999627471
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 11.899999998509884
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 9.900000002235174
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 6.600000001490116
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 7.899999998509884
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 101.79999999701977
+      },
+      {
+        "path": "/login",
+        "ms": 5.699999999254942
+      },
+      {
+        "path": "/login",
+        "ms": 8.200000002980232
+      },
+      {
+        "path": "/login",
+        "ms": 14.00000000372529
+      },
+      {
+        "path": "/events",
+        "ms": 31.19999999552965
+      },
+      {
+        "path": "/events",
+        "ms": 138.5
+      },
+      {
+        "path": "/events",
+        "ms": 0.5
+      },
+      {
+        "path": "/events",
+        "ms": 16.900000002235174
+      },
+      {
+        "path": "/events",
+        "ms": 4.300000000745058
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 6.699999995529652
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 7.99999999627471
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 7.800000000745058
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 7.5
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "commits": [
+      {
+        "path": "/login",
+        "ms": 108.10000000149012
+      },
+      {
+        "path": "/login",
+        "ms": 6.700000002980232
+      },
+      {
+        "path": "/login",
+        "ms": 8.699999999254942
+      },
+      {
+        "path": "/login",
+        "ms": 12.700000002980232
+      },
+      {
+        "path": "/events",
+        "ms": 42.99999999254942
+      },
+      {
+        "path": "/events",
+        "ms": 144.59999999776483
+      },
+      {
+        "path": "/events",
+        "ms": 1.4999999962747097
+      },
+      {
+        "path": "/events",
+        "ms": 22.50000000372529
+      },
+      {
+        "path": "/events",
+        "ms": 8.600000001490116
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 13.199999995529652
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 14.300000004470348
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 6.5
+      },
+      {
+        "path": "/events/0c89cac7-ebf3-4741-aefb-c2a0f7789b85",
+        "ms": 5.5
+      }
+    ]
+  }
+]

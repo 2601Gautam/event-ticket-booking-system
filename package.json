@@ -6,7 +6,8 @@
     "test": "node --test",
     "db:migrate": "node --env-file-if-exists=.env src/infrastructure/postgres/migrate-cli.ts",
     "test:postgres": "node --env-file-if-exists=.env -e \"if (!process.env.PG_TEST_ADMIN_URL) { console.error('Set PG_TEST_ADMIN_URL to a dedicated PostgreSQL test server'); process.exit(1) }\" && node --env-file-if-exists=.env --test \"tests/postgres/*.test.mjs\"",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env src/http/server.ts"
   },
   "engines": {
     "node": ">=24"

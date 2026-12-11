@@ -125,18 +125,24 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   async commitBooking(event: Event, booking: Booking): Promise<void> {
     if (event.id !== booking.eventId) throw new EngineError('INVALID_INPUT', 'Booking event does not match')
     await inTransaction(this.pool, async client => {
-      const seats = await client.query(
-        'UPDATE events SET seats = $2 WHERE id = $1 AND deleted_at IS NULL', [event.id, event.seats],
+      const locked = await client.query<{ seats: string }>(
+        'SELECT seats FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [event.id],
       )
-      if (!seats.rowCount) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
+      const current = locked.rows[0]
+      if (!current) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
+      const delta = booking.status === 'confirmed' ? -booking.tickets : booking.tickets
+      if (safeInteger(current.seats) + delta !== event.seats) {
+        throw new EngineError('STALE_INVENTORY', 'Event availability has changed')
+      }
+      await client.query('UPDATE events SET seats = $2 WHERE id = $1', [event.id, event.seats])
       if (booking.status === 'confirmed') {
         await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
           VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
         [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
       } else {
         const cancelled = await client.query(`UPDATE bookings SET status = 'cancelled'
-          WHERE id = $1 AND event_id = $2 AND user_id = $3 AND status = 'confirmed'`,
-        [booking.id, booking.eventId, booking.userId])
+          WHERE id = $1 AND event_id = $2 AND user_id = $3 AND tickets = $4 AND status = 'confirmed'`,
+        [booking.id, booking.eventId, booking.userId, booking.tickets])
         if (!cancelled.rowCount) throw new EngineError('BOOKING_CANCELLED', 'Booking is not cancellable')
       }
     })

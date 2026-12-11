@@ -31,3 +31,27 @@ test('books one or multiple tickets and records the purchase', () => {
   assert.equal(second.totalPrice, 500)
   assert.equal(events.upcoming()[0].seats, 0)
 })
+
+test('rejects invalid quantities and insufficient seats without changing inventory', () => {
+  const { events, event, bookings } = setup()
+  for (const quantity of [0, -1, 1.5, NaN, Infinity, '1']) {
+    assert.throws(() => bookings.book(event.id, quantity), /Invalid ticket quantity/)
+    assert.equal(events.upcoming()[0].seats, 3)
+  }
+  assert.throws(() => bookings.book(event.id, 4), /Insufficient seats/)
+  assert.equal(events.upcoming()[0].seats, 3)
+})
+
+test('rejects bookings for past events and at the start instant', () => {
+  for (const startsAt of [now - 1, now]) {
+    const { store, event, bookings } = setup(startsAt)
+    assert.throws(() => bookings.book(event.id, 1), /Event has started/)
+    assert.equal(store.findEvent(event.id).seats, 3)
+  }
+})
+
+test('rejects totals outside the safe integer range without deducting seats', () => {
+  const { events, event, bookings } = setup(now + 1, Number.MAX_SAFE_INTEGER)
+  assert.throws(() => bookings.book(event.id, 2), /Booking total out of range/)
+  assert.equal(events.upcoming()[0].seats, 3)
+})

@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../shared/read-window.ts'
 import type { Request } from 'express'
 import type { EventChanges, EventDetails } from '../events/event.ts'
 import type { EventFilter } from '../events/event-service.ts'
@@ -81,7 +82,6 @@ export function quantity(request: Request, field: 'seats' | 'tickets'): number {
 }
 
 export function searchFilter(query: Record<string, unknown>): EventFilter {
-  keys(query, filterFields)
   const filter: EventFilter = {}
   for (const field of ['name', 'venue', 'category'] as const) {
     if (field in query) filter[field] = text(query[field], field)
@@ -107,4 +107,18 @@ export function noQuery(query: Record<string, unknown>): void {
 export function optionalEmptyBody(request: Request): void {
   if (request.body !== undefined || request.headers['transfer-encoding'] ||
       Number(request.headers['content-length'] ?? 0) > 0) body(request, [])
+}
+
+export function readPage(query: Record<string, unknown>, search = false): ReadWindow {
+  keys(query, search ? [...filterFields, 'limit', 'offset'] : ['limit', 'offset'])
+  const limit = queryInteger(query.limit, 'limit', 100, 1, 100)
+  const offset = queryInteger(query.offset, 'offset', 0, 0, Number.MAX_SAFE_INTEGER - 100)
+  return { limit, offset }
+}
+
+function queryInteger(value: unknown, field: string, fallback: number, min: number, max: number): number {
+  if (value === undefined) return fallback
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) invalid(field)
+  const parsed = integer(Number(value), field, min)
+  return parsed <= max ? parsed : invalid(field)
 }

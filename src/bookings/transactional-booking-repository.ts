@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../shared/read-window.ts'
 import type { Event } from '../events/event.ts'
 import type { Booking } from './booking.ts'
 
@@ -10,6 +11,6 @@ export interface BookingTransaction {
 }
 
 export interface TransactionalBookingRepository {
-  bookingsFor(userId: string): Promise<Booking[]>
+  bookingsFor(userId: string, window?: ReadWindow): Promise<Booking[]>
   withBookingTransaction<T>(operation: (transaction: BookingTransaction) => Promise<T>): Promise<T>
 }

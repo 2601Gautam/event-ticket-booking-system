@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../../shared/read-window.ts'
 import type { Pool, PoolClient } from 'pg'
 import type { Event } from '../../events/event.ts'
 import type { EventFilter } from '../../events/event-service.ts'
@@ -96,7 +97,7 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     }))
   }
 
-  async upcomingEvents(now: number, filter: EventFilter): Promise<Event[]> {
+  async upcomingEvents(now: number, filter: EventFilter, window?: ReadWindow): Promise<Event[]> {
     const { rows } = await this.pool.query<EventRow>(`SELECT * FROM events
       WHERE deleted_at IS NULL AND starts_at > $1
         AND ($2::text IS NULL OR strpos(lower(name), lower($2)) > 0)
@@ -106,11 +107,11 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
         AND ($6::timestamptz IS NULL OR starts_at <= $6)
         AND ($7::bigint IS NULL OR price >= $7)
         AND ($8::bigint IS NULL OR price <= $8)
-      ORDER BY starts_at, id`, [
+      ORDER BY starts_at, id LIMIT $9 OFFSET $10`, [
       new Date(now), filter.name, filter.venue, filter.category,
       filter.from === undefined ? null : new Date(filter.from),
       filter.to === undefined ? null : new Date(filter.to),
-      filter.minPrice, filter.maxPrice,
+      filter.minPrice, filter.maxPrice, window?.limit, window?.offset,
     ])
     return rows.map(eventFromRow)
   }
@@ -130,9 +131,9 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
     return countConfirmed(this.pool, id)
   }
 
-  async bookingsFor(id: string): Promise<Booking[]> {
+  async bookingsFor(id: string, window?: ReadWindow): Promise<Booking[]> {
     const { rows } = await this.pool.query<BookingRow>(
-      'SELECT * FROM bookings WHERE user_id = $1 ORDER BY booked_at, id', [id],
+      'SELECT * FROM bookings WHERE user_id = $1 ORDER BY booked_at, id LIMIT $2 OFFSET $3', [id, window?.limit, window?.offset],
     )
     return rows.map(bookingFromRow)
   }

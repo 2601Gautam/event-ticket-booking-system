@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../shared/read-window.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 import { reserveAddedSeats, validateEvent, validateSeatAddition } from './event.ts'
@@ -22,8 +23,8 @@ export class TransactionalEvents {
     return event
   }
 
-  upcoming(filter: EventFilter = {}): Promise<Event[]> {
-    return this.repository.upcomingEvents(this.clock(), filter)
+  upcoming(filter: EventFilter = {}, window?: ReadWindow): Promise<Event[]> {
+    return this.repository.upcomingEvents(this.clock(), filter, window)
   }
 
   update(id: string, changes: EventChanges): Promise<Event> {

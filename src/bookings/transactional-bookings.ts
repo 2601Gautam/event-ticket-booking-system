@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../shared/read-window.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 import { cancelPurchase, purchaseTotal, requireCancellationOwner } from './booking.ts'
@@ -20,8 +21,8 @@ export class TransactionalBookings {
     this.nextId = nextId
   }
 
-  mine(): Promise<Booking[]> {
-    return this.repository.bookingsFor(this.userId)
+  mine(window?: ReadWindow): Promise<Booking[]> {
+    return this.repository.bookingsFor(this.userId, window)
   }
 
   async cancel(bookingId: string): Promise<Booking> {

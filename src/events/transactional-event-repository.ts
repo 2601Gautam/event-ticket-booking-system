@@ -1,3 +1,4 @@
+import type { ReadWindow } from '../shared/read-window.ts'
 import type { Event } from './event.ts'
 import type { EventFilter } from './event-service.ts'
 
@@ -10,6 +11,6 @@ export interface EventMutation {
 
 export interface TransactionalEventRepository {
   createEvent(event: Event): Promise<void>
-  upcomingEvents(now: number, filter: EventFilter): Promise<Event[]>
+  upcomingEvents(now: number, filter: EventFilter, window?: ReadWindow): Promise<Event[]>
   withEventMutation<T>(operation: (transaction: EventMutation) => Promise<T>): Promise<T>
 }

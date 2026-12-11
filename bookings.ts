@@ -37,12 +37,8 @@ export class Bookings {
     const event = this.store.findEvent(eventId)
     if (!event) throw new Error('Unknown event')
 
-    if (!Number.isSafeInteger(tickets) || tickets < 1) throw new Error('Invalid ticket quantity')
     const bookedAt = this.clock()
-    if (bookedAt >= event.startsAt) throw new Error('Event has started')
-    if (tickets > event.seats) throw new Error('Insufficient seats')
-    const totalPrice = event.price * tickets
-    if (!Number.isSafeInteger(totalPrice)) throw new Error('Booking total out of range')
+    const totalPrice = purchaseTotal(event, tickets, bookedAt)
 
     const booking: Booking = Object.freeze({
       id: randomUUID(),
@@ -56,4 +52,14 @@ export class Bookings {
     this.store.commitBooking({ ...event, seats: event.seats - tickets }, booking)
     return booking
   }
+}
+
+function purchaseTotal(event: Event, tickets: number, bookedAt: number): number {
+  if (!Number.isSafeInteger(tickets) || tickets < 1) throw new Error('Invalid ticket quantity')
+  if (bookedAt >= event.startsAt) throw new Error('Event has started')
+  if (tickets > event.seats) throw new Error('Insufficient seats')
+
+  const total = event.price * tickets
+  if (!Number.isSafeInteger(total)) throw new Error('Booking total out of range')
+  return total
 }

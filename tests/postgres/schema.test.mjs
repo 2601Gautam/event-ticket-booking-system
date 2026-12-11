@@ -34,6 +34,6 @@ test('migrations are repeatable and enforce PostgreSQL integrity', { skip: !admi
   await assert.rejects(pool.query(insert, [bookingId, eventId, userId, '1.5', 'confirmed']), { code: '22P02' })
   await assert.rejects(pool.query(insert, [bookingId, eventId, userId, 1, 'pending']), { code: '23514' })
   await pool.query(insert, [bookingId, eventId, userId, 1, 'confirmed'])
-  await assert.rejects(pool.query('DELETE FROM events'), { code: '23503' })
-  await assert.rejects(pool.query('DELETE FROM users'), { code: '23503' })
+  await assert.rejects(pool.query('DELETE FROM events'), { constraint: 'bookings_event_id_fkey' })
+  await assert.rejects(pool.query('DELETE FROM users'), { constraint: 'bookings_user_id_fkey' })
 })

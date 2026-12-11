@@ -15,9 +15,16 @@ export const purchase = Object.freeze({
 export async function repositoryContract(store) {
   assert.deepEqual(await store.all(), [])
   assert.equal(await store.findEvent(event.id), undefined)
+  assert.equal(await store.findBooking(purchase.id), undefined)
   await store.save(event)
   await assert.rejects(async () => store.save({ ...event, id: owner, code: 'LIVE' }), { code: 'DUPLICATE_EVENT_CODE' })
   assert.deepEqual(await store.all(), [event])
+  const otherEvent = { ...event, id: other, code: 'Other' }
+  await store.save(otherEvent)
+  await assert.rejects(async () => store.save({ ...otherEvent, code: 'live', seats: 0 }),
+    { code: 'DUPLICATE_EVENT_CODE' })
+  assert.deepEqual(await store.findEvent(other), otherEvent)
+  await store.remove(other)
 
   await store.commitBooking({ ...event, seats: 2 }, purchase)
   assert.deepEqual(await store.findBooking(purchase.id), purchase)
@@ -36,6 +43,6 @@ export async function repositoryContract(store) {
   assert.equal(await store.findEvent(event.id), undefined)
   assert.deepEqual(await store.all(), [])
   assert.deepEqual(await store.bookingsFor(owner), [cancelled])
-  await store.save({ ...event, id: other, code: 'LIVE' })
-  assert.equal((await store.findEvent(other)).code, 'LIVE')
+  await store.save({ ...event, id: owner, code: 'LIVE' })
+  assert.equal((await store.findEvent(owner)).code, 'LIVE')
 }

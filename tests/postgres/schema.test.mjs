@@ -21,6 +21,8 @@ test('migrations are repeatable and enforce PostgreSQL integrity', { skip: !admi
   assert.equal(event.starts_at.toISOString(), '2030-01-01T20:00:00.000Z')
   assert.equal(event.price, '9007199254740991')
   await assert.rejects(pool.query('UPDATE events SET seats = -1'), { code: '23514' })
+  await assert.rejects(pool.query("UPDATE events SET seats = '1.5'"), { code: '22P02' })
+  await assert.rejects(pool.query("UPDATE events SET starts_at = 'infinity'"), { code: '23514' })
   await assert.rejects(pool.query('UPDATE events SET venue = NULL'), { code: '23502' })
   await assert.rejects(pool.query('UPDATE events SET price = 9007199254740992'), { code: '23514' })
   await assert.rejects(pool.query(`INSERT INTO events
@@ -30,6 +32,9 @@ test('migrations are repeatable and enforce PostgreSQL integrity', { skip: !admi
   const insert = `INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
     VALUES ($1, $2, $3, $4, 1200, '2030-01-01T12:00:00Z', $5)`
   await assert.rejects(pool.query(insert, [bookingId, eventId, eventId, 1, 'confirmed']), { code: '23503' })
+  await assert.rejects(pool.query(insert, [bookingId, userId, userId, 1, 'confirmed']),
+    { constraint: 'bookings_event_id_fkey' })
+  await assert.rejects(pool.query(insert, [bookingId, eventId, userId, 1, null]), { code: '23502' })
   await assert.rejects(pool.query(insert, [bookingId, eventId, userId, 0, 'confirmed']), { code: '23514' })
   await assert.rejects(pool.query(insert, [bookingId, eventId, userId, '1.5', 'confirmed']), { code: '22P02' })
   await assert.rejects(pool.query(insert, [bookingId, eventId, userId, 1, 'pending']), { code: '23514' })

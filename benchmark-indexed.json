@@ -1,0 +1,6918 @@
+{
+  "metadata": {
+    "commit": "0284266e761b33d2373b9f89386c9d38d4ffeace",
+    "gitStatus": "",
+    "capturedAt": "2026-12-11T08:23:51.783Z",
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics",
+    "logicalCpus": 16,
+    "totalRamBytes": 16539348992,
+    "seed": 20261211,
+    "sizes": [
+      100,
+      1000,
+      10000
+    ],
+    "counts": [
+      100,
+      1000,
+      10000
+    ],
+    "runs": 3,
+    "warmupOperations": 100,
+    "execArgv": [
+      "--expose-gc"
+    ]
+  },
+  "results": [
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.5246000000000208,
+      "meanMs": 0.004850999999998749,
+      "p50Ms": 0.002800000000036107,
+      "p95Ms": 0.007499999999993179,
+      "p99Ms": 0.047100000000000364,
+      "opsPerSecond": 190621.4258482578,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 57950208,
+        "heapTotal": 14413824,
+        "heapUsed": 9481848,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 58183680,
+        "heapTotal": 14413824,
+        "heapUsed": 10036112,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 58175488,
+      "sampledHeapPeak": 9680744,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.5795999999999708,
+      "meanMs": 0.005304999999998472,
+      "p50Ms": 0.002900000000011005,
+      "p95Ms": 0.008600000000001273,
+      "p99Ms": 0.06569999999999254,
+      "opsPerSecond": 172532.7812284421,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 58097664,
+        "heapTotal": 14413824,
+        "heapUsed": 9502944,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 58425344,
+        "heapTotal": 14675968,
+        "heapUsed": 10309808,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 58421248,
+      "sampledHeapPeak": 10309248,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.28239999999999554,
+      "meanMs": 0.0023680000000064184,
+      "p50Ms": 0.001599999999996271,
+      "p95Ms": 0.002999999999985903,
+      "p99Ms": 0.013499999999964984,
+      "opsPerSecond": 354107.6487252181,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 58408960,
+        "heapTotal": 14938112,
+        "heapUsed": 9531632,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 58408960,
+        "heapTotal": 14938112,
+        "heapUsed": 9727368,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 58408960,
+      "sampledHeapPeak": 9726600,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.5523999999999774,
+      "meanMs": 0.002312900000000241,
+      "p50Ms": 0.001599999999996271,
+      "p95Ms": 0.00380000000001246,
+      "p99Ms": 0.014499999999998181,
+      "opsPerSecond": 391788.12098417524,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 58621952,
+        "heapTotal": 15200256,
+        "heapUsed": 9682784,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 59707392,
+        "heapTotal": 15200256,
+        "heapUsed": 11715176,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 59707392,
+      "sampledHeapPeak": 11714568,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.1093999999999937,
+      "meanMs": 0.001902499999999577,
+      "p50Ms": 0.001599999999996271,
+      "p95Ms": 0.0023000000000479304,
+      "p99Ms": 0.006899999999973261,
+      "opsPerSecond": 474068.45548497344,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 60203008,
+        "heapTotal": 15200256,
+        "heapUsed": 9695200,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 60268544,
+        "heapTotal": 15200256,
+        "heapUsed": 11715744,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 60268544,
+      "sampledHeapPeak": 11715032,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.1014000000000124,
+      "meanMs": 0.0018967999999987342,
+      "p50Ms": 0.001599999999996271,
+      "p95Ms": 0.002900000000011005,
+      "p99Ms": 0.006499999999959982,
+      "opsPerSecond": 475873.22737222526,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 60358656,
+        "heapTotal": 19394560,
+        "heapUsed": 9695784,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 60358656,
+        "heapTotal": 19394560,
+        "heapUsed": 11716360,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 60358656,
+      "sampledHeapPeak": 11715768,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 33.69470000000001,
+      "meanMs": 0.00317417000000014,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.004099999999993997,
+      "p99Ms": 0.008500000000026375,
+      "opsPerSecond": 296782.5800496813,
+      "cpu": {
+        "user": 125000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 370.9782250621016,
+      "before": {
+        "rss": 65634304,
+        "heapTotal": 29618176,
+        "heapUsed": 11254416,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 84860928,
+        "heapTotal": 51195904,
+        "heapUsed": 19629648,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 85217280,
+      "sampledHeapPeak": 21458800,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 18.742999999999995,
+      "meanMs": 0.0017316599999999311,
+      "p50Ms": 0.0013999999999896318,
+      "p95Ms": 0.0030000000000427463,
+      "p99Ms": 0.005400000000008731,
+      "opsPerSecond": 533532.5188070214,
+      "cpu": {
+        "user": 0,
+        "system": 16000
+      },
+      "cpuPercentOfOneCore": 85.36520300912343,
+      "before": {
+        "rss": 83660800,
+        "heapTotal": 46919680,
+        "heapUsed": 11233968,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 88137728,
+        "heapTotal": 48574464,
+        "heapUsed": 24218288,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 88137728,
+      "sampledHeapPeak": 24217768,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 22.191599999999994,
+      "meanMs": 0.002072479999999791,
+      "p50Ms": 0.0015000000000213731,
+      "p95Ms": 0.0036999999999807187,
+      "p99Ms": 0.006199999999978445,
+      "opsPerSecond": 450620.9556769229,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 139.6924962598461,
+      "before": {
+        "rss": 91951104,
+        "heapTotal": 47181824,
+        "heapUsed": 11243232,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 97722368,
+        "heapTotal": 48574464,
+        "heapUsed": 24227520,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 97722368,
+      "sampledHeapPeak": 24227000,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.627399999999966,
+      "meanMs": 0.005827999999999065,
+      "p50Ms": 0.0049999999999954525,
+      "p95Ms": 0.0072000000000116415,
+      "p99Ms": 0.013199999999983447,
+      "opsPerSecond": 159387.95027096817,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 9660456,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 10000776,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 99307520,
+      "sampledHeapPeak": 10000256,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.3036999999999921,
+      "meanMs": 0.002829000000002679,
+      "p50Ms": 0.0027000000000043656,
+      "p95Ms": 0.0033000000000242835,
+      "p99Ms": 0.0034999999999740794,
+      "opsPerSecond": 329272.3081988891,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 9564912,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 9904248,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 99307520,
+      "sampledHeapPeak": 9903728,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.5131999999999834,
+      "meanMs": 0.004926999999999566,
+      "p50Ms": 0.0036000000000058208,
+      "p95Ms": 0.004300000000000637,
+      "p99Ms": 0.04550000000000409,
+      "opsPerSecond": 194855.80670304602,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 9661848,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 10002168,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 99307520,
+      "sampledHeapPeak": 10001648,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.224899999999991,
+      "meanMs": 0.002061600000000851,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.0027000000000043656,
+      "p99Ms": 0.007400000000018281,
+      "opsPerSecond": 449458.40262483887,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99307520,
+        "heapTotal": 44298240,
+        "heapUsed": 9581296,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 99340288,
+        "heapTotal": 44298240,
+        "heapUsed": 12981096,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 99340288,
+      "sampledHeapPeak": 12980576,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.663099999999986,
+      "meanMs": 0.002477600000000507,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.004700000000013915,
+      "p99Ms": 0.005300000000033833,
+      "opsPerSecond": 375502.2342382957,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99340288,
+        "heapTotal": 44560384,
+        "heapUsed": 9704112,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 99340288,
+        "heapTotal": 44560384,
+        "heapUsed": 13094552,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 99340288,
+      "sampledHeapPeak": 13094032,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.921800000000019,
+      "meanMs": 0.0027757000000001994,
+      "p50Ms": 0.0020000000000095497,
+      "p95Ms": 0.004599999999982174,
+      "p99Ms": 0.00580000000002201,
+      "opsPerSecond": 342254.77445410145,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 99340288,
+        "heapTotal": 44560384,
+        "heapUsed": 9590128,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 98713600,
+        "heapTotal": 44560384,
+        "heapUsed": 12980568,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 99340288,
+      "sampledHeapPeak": 12980048,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 20.186399999999992,
+      "meanMs": 0.0018855999999998743,
+      "p50Ms": 0.0016000000000531145,
+      "p95Ms": 0.0033999999999991815,
+      "p99Ms": 0.004599999999982174,
+      "opsPerSecond": 495383.03015891905,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 79.26128482542705,
+      "before": {
+        "rss": 98934784,
+        "heapTotal": 44560384,
+        "heapUsed": 9734824,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100356096,
+        "heapTotal": 44560384,
+        "heapUsed": 10091528,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 100356096,
+      "sampledHeapPeak": 26346064,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 12.57529999999997,
+      "meanMs": 0.001113899999999694,
+      "p50Ms": 0.0008000000000265572,
+      "p95Ms": 0.002000000000066393,
+      "p99Ms": 0.003200000000106229,
+      "opsPerSecond": 795209.6570260768,
+      "cpu": {
+        "user": 63000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 500.9820839264284,
+      "before": {
+        "rss": 99962880,
+        "heapTotal": 44560384,
+        "heapUsed": 9737184,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100044800,
+        "heapTotal": 44560384,
+        "heapUsed": 10090512,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 100044800,
+      "sampledHeapPeak": 26348360,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 11.630400000000009,
+      "meanMs": 0.0010255799999990926,
+      "p50Ms": 0.0007000000000516593,
+      "p95Ms": 0.002000000000066393,
+      "p99Ms": 0.003100000000017644,
+      "opsPerSecond": 859815.6555234551,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 137.57050488375282,
+      "before": {
+        "rss": 100880384,
+        "heapTotal": 44822528,
+        "heapUsed": 10004384,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100147200,
+        "heapTotal": 44822528,
+        "heapUsed": 10400856,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 101556224,
+      "sampledHeapPeak": 26659168,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 100,
+      "count": 100,
+      "wallMs": 1.418800000000033,
+      "meanMs": 0.01395300000000134,
+      "p50Ms": 0.013800000000060209,
+      "p95Ms": 0.017099999999913962,
+      "p99Ms": 0.03319999999996526,
+      "opsPerSecond": 70482.09754722138,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100388864,
+        "heapTotal": 44822528,
+        "heapUsed": 9684920,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100528128,
+        "heapTotal": 44822528,
+        "heapUsed": 10607064,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100528128,
+      "sampledHeapPeak": 10606640,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 100,
+      "count": 100,
+      "wallMs": 1.7711000000000467,
+      "meanMs": 0.017207999999993718,
+      "p50Ms": 0.013199999999983447,
+      "p95Ms": 0.02980000000002292,
+      "p99Ms": 0.05200000000002092,
+      "opsPerSecond": 56462.08570944462,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100532224,
+        "heapTotal": 44036096,
+        "heapUsed": 9589616,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100532224,
+        "heapTotal": 44036096,
+        "heapUsed": 10510056,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100532224,
+      "sampledHeapPeak": 10509632,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 100,
+      "count": 100,
+      "wallMs": 1.6189000000000533,
+      "meanMs": 0.01598300000000336,
+      "p50Ms": 0.013399999999933243,
+      "p95Ms": 0.019099999999980355,
+      "p99Ms": 0.03129999999998745,
+      "opsPerSecond": 61770.33788374619,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100532224,
+        "heapTotal": 44298240,
+        "heapUsed": 9686552,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100544512,
+        "heapTotal": 44298240,
+        "heapUsed": 10603640,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100544512,
+      "sampledHeapPeak": 10603216,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 8.978099999999927,
+      "meanMs": 0.008828599999999142,
+      "p50Ms": 0.007500000000050022,
+      "p95Ms": 0.014599999999973079,
+      "p99Ms": 0.01960000000008222,
+      "opsPerSecond": 111382.14098751497,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 345.2846370612964,
+      "before": {
+        "rss": 100556800,
+        "heapTotal": 44298240,
+        "heapUsed": 9605408,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100536320,
+        "heapTotal": 44298240,
+        "heapUsed": 18763712,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100556800,
+      "sampledHeapPeak": 18763288,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 9.354799999999955,
+      "meanMs": 0.009146199999998885,
+      "p50Ms": 0.006700000000023465,
+      "p95Ms": 0.01710000000002765,
+      "p99Ms": 0.02719999999999345,
+      "opsPerSecond": 106896.99405652765,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 171.03519049044425,
+      "before": {
+        "rss": 100601856,
+        "heapTotal": 44298240,
+        "heapUsed": 9727296,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100601856,
+        "heapTotal": 44298240,
+        "heapUsed": 18875256,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100601856,
+      "sampledHeapPeak": 18874832,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 8.49350000000004,
+      "meanMs": 0.008303300000001172,
+      "p50Ms": 0.006700000000023465,
+      "p95Ms": 0.014699999999947977,
+      "p99Ms": 0.01569999999992433,
+      "opsPerSecond": 117737.09307117152,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100618240,
+        "heapTotal": 44298240,
+        "heapUsed": 9613312,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100102144,
+        "heapTotal": 44298240,
+        "heapUsed": 18803648,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 101703680,
+      "sampledHeapPeak": 18803224,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 71.8202,
+      "meanMs": 0.007017060000000265,
+      "p50Ms": 0.006700000000023465,
+      "p95Ms": 0.008899999999925967,
+      "p99Ms": 0.013300000000072032,
+      "opsPerSecond": 139236.59360458478,
+      "cpu": {
+        "user": 78000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 108.60454301157613,
+      "before": {
+        "rss": 100311040,
+        "heapTotal": 44298240,
+        "heapUsed": 9720312,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100229120,
+        "heapTotal": 44298240,
+        "heapUsed": 18536960,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 100995072,
+      "sampledHeapPeak": 26407688,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 60.92330000000004,
+      "meanMs": 0.0059351699999999705,
+      "p50Ms": 0.005400000000008731,
+      "p95Ms": 0.008600000000001273,
+      "p99Ms": 0.010600000000067666,
+      "opsPerSecond": 164140.81312075994,
+      "cpu": {
+        "user": 62000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 101.76730413487115,
+      "before": {
+        "rss": 100409344,
+        "heapTotal": 44298240,
+        "heapUsed": 9724624,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100409344,
+        "heapTotal": 44298240,
+        "heapUsed": 18529152,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 100409344,
+      "sampledHeapPeak": 26406720,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 59.399400000000014,
+      "meanMs": 0.005786249999999711,
+      "p50Ms": 0.005300000000033833,
+      "p95Ms": 0.00760000000002492,
+      "p99Ms": 0.010300000000029286,
+      "opsPerSecond": 168351.86887409634,
+      "cpu": {
+        "user": 63000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 106.06167739068069,
+      "before": {
+        "rss": 100593664,
+        "heapTotal": 44560384,
+        "heapUsed": 9725376,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 100597760,
+        "heapTotal": 44560384,
+        "heapUsed": 18531592,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 100597760,
+      "sampledHeapPeak": 26409160,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 6
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.3892000000000735,
+      "meanMs": 0.002710000000002992,
+      "p50Ms": 0.0018000000000029104,
+      "p95Ms": 0.004299999999943793,
+      "p99Ms": 0.01340000000004693,
+      "opsPerSecond": 256937.307296971,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100638720,
+        "heapTotal": 44298240,
+        "heapUsed": 9773608,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100642816,
+        "heapTotal": 44560384,
+        "heapUsed": 9894888,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100642816,
+      "sampledHeapPeak": 9894464,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.21210000000007767,
+      "meanMs": 0.001967000000006465,
+      "p50Ms": 0.0013999999999896318,
+      "p95Ms": 0.0024000000000796717,
+      "p99Ms": 0.023700000000076216,
+      "opsPerSecond": 471475.7190002988,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100114432,
+        "heapTotal": 44298240,
+        "heapUsed": 9619840,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100114432,
+        "heapTotal": 44298240,
+        "heapUsed": 9739520,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100114432,
+      "sampledHeapPeak": 9739096,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.3201000000000249,
+      "meanMs": 0.0029189999999982776,
+      "p50Ms": 0.0013999999999896318,
+      "p95Ms": 0.0030000000000427463,
+      "p99Ms": 0.03160000000002583,
+      "opsPerSecond": 312402.37425802,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100405248,
+        "heapTotal": 44560384,
+        "heapUsed": 9776704,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 100405248,
+        "heapTotal": 44560384,
+        "heapUsed": 9897984,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 100405248,
+      "sampledHeapPeak": 9897560,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.639099999999985,
+      "meanMs": 0.0015040000000017244,
+      "p50Ms": 0.001199999999926149,
+      "p95Ms": 0.0018000000000029104,
+      "p99Ms": 0.0072999999999865395,
+      "opsPerSecond": 610090.9035446338,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100425728,
+        "heapTotal": 44560384,
+        "heapUsed": 9635648,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100237312,
+        "heapTotal": 44560384,
+        "heapUsed": 10814208,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100646912,
+      "sampledHeapPeak": 10813784,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.3600000000000136,
+      "meanMs": 0.0012193000000017946,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0016000000000531145,
+      "p99Ms": 0.00479999999993197,
+      "opsPerSecond": 735294.1176470515,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100474880,
+        "heapTotal": 44822528,
+        "heapUsed": 10352576,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100474880,
+        "heapTotal": 44822528,
+        "heapUsed": 11510888,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100474880,
+      "sampledHeapPeak": 11510464,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.2624999999999318,
+      "meanMs": 0.0011332999999991672,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0016000000000531145,
+      "p99Ms": 0.004500000000007276,
+      "opsPerSecond": 792079.2079208349,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100495360,
+        "heapTotal": 44822528,
+        "heapUsed": 9651016,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100495360,
+        "heapTotal": 44822528,
+        "heapUsed": 10808344,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100495360,
+      "sampledHeapPeak": 10807920,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 14.375,
+      "meanMs": 0.0012933400000004782,
+      "p50Ms": 0.00100000000009004,
+      "p95Ms": 0.002100000000041291,
+      "p99Ms": 0.004500000000007276,
+      "opsPerSecond": 695652.1739130435,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 101486592,
+        "heapTotal": 45346816,
+        "heapUsed": 10517360,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 101920768,
+        "heapTotal": 46043136,
+        "heapUsed": 22476448,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 102363136,
+      "sampledHeapPeak": 22476024,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 13.881999999999948,
+      "meanMs": 0.0012458000000006792,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.002100000000041291,
+      "p99Ms": 0.004199999999968895,
+      "opsPerSecond": 720357.2972194236,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 115.25716755510777,
+      "before": {
+        "rss": 100851712,
+        "heapTotal": 45346816,
+        "heapUsed": 10472976,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 101040128,
+        "heapTotal": 46043136,
+        "heapUsed": 23024392,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 101040128,
+      "sampledHeapPeak": 23023944,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 18.891899999999964,
+      "meanMs": 0.0017182499999989205,
+      "p50Ms": 0.0013000000000147338,
+      "p95Ms": 0.0030000000000427463,
+      "p99Ms": 0.005199999999945248,
+      "opsPerSecond": 529327.3836935416,
+      "cpu": {
+        "user": 46000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 243.49059649902915,
+      "before": {
+        "rss": 100470784,
+        "heapTotal": 45084672,
+        "heapUsed": 9809424,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 102588416,
+        "heapTotal": 45780992,
+        "heapUsed": 22429608,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 103038976,
+      "sampledHeapPeak": 22429160,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.13679999999999382,
+      "meanMs": 0.0011939999999992779,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0013999999999896318,
+      "p99Ms": 0.002399999999965985,
+      "opsPerSecond": 730994.1520468167,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 104013824,
+        "heapTotal": 44822528,
+        "heapUsed": 9901320,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 104038400,
+        "heapTotal": 44822528,
+        "heapUsed": 9946856,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 104038400,
+      "sampledHeapPeak": 9946432,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.12520000000006348,
+      "meanMs": 0.001088999999992666,
+      "p50Ms": 0.0008000000000265572,
+      "p95Ms": 0.0013000000000147338,
+      "p99Ms": 0.002599999999915781,
+      "opsPerSecond": 798722.0447280295,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 102903808,
+        "heapTotal": 44822528,
+        "heapUsed": 9735056,
+        "external": 8846195,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 102912000,
+        "heapTotal": 44822528,
+        "heapUsed": 9780592,
+        "external": 8846195,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 102912000,
+      "sampledHeapPeak": 9780168,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.11449999999990723,
+      "meanMs": 0.0009960000000000947,
+      "p50Ms": 0.0008000000000265572,
+      "p95Ms": 0.001100000000064938,
+      "p99Ms": 0.0018000000000029104,
+      "opsPerSecond": 873362.4454155548,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 102584320,
+        "heapTotal": 44822528,
+        "heapUsed": 9900928,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 102600704,
+        "heapTotal": 44822528,
+        "heapUsed": 9946464,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 102600704,
+      "sampledHeapPeak": 9946040,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.2737999999999374,
+      "meanMs": 0.0011127000000016097,
+      "p50Ms": 0.0007000000000516593,
+      "p95Ms": 0.002100000000041291,
+      "p99Ms": 0.0039000000000442014,
+      "opsPerSecond": 785052.5985241397,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100515840,
+        "heapTotal": 45084672,
+        "heapUsed": 10423592,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100900864,
+        "heapTotal": 45084672,
+        "heapUsed": 10885400,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100900864,
+      "sampledHeapPeak": 10884976,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 0.7209000000000287,
+      "meanMs": 0.000601800000000253,
+      "p50Ms": 0.0005000000001018634,
+      "p95Ms": 0.0008000000000265572,
+      "p99Ms": 0.0013000000000147338,
+      "opsPerSecond": 1387154.9452073243,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100691968,
+        "heapTotal": 45346816,
+        "heapUsed": 10426232,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100691968,
+        "heapTotal": 45346816,
+        "heapUsed": 11004320,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100691968,
+      "sampledHeapPeak": 11003872,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 0.9393000000000029,
+      "meanMs": 0.000818300000003319,
+      "p50Ms": 0.0005999999999630745,
+      "p95Ms": 0.001099999999951251,
+      "p99Ms": 0.002100000000041291,
+      "opsPerSecond": 1064622.5912913838,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 100761600,
+        "heapTotal": 45346816,
+        "heapUsed": 10426984,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 100360192,
+        "heapTotal": 45346816,
+        "heapUsed": 11006760,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 100765696,
+      "sampledHeapPeak": 11006312,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 9.804200000000037,
+      "meanMs": 0.0008295300000001817,
+      "p50Ms": 0.0007000000000516593,
+      "p95Ms": 0.0013999999999896318,
+      "p99Ms": 0.0024000000000796717,
+      "opsPerSecond": 1019971.032822664,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 104759296,
+        "heapTotal": 85131264,
+        "heapUsed": 16861224,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 105320448,
+        "heapTotal": 85131264,
+        "heapUsed": 22032048,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 105304064,
+      "sampledHeapPeak": 22031600,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 8.154700000000048,
+      "meanMs": 0.0006972200000008115,
+      "p50Ms": 0.0006000000000767614,
+      "p95Ms": 0.0012000000001535227,
+      "p99Ms": 0.002200000000129876,
+      "opsPerSecond": 1226286.6813003472,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 183.9430021950521,
+      "before": {
+        "rss": 107327488,
+        "heapTotal": 85655552,
+        "heapUsed": 16901968,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 107327488,
+        "heapTotal": 85655552,
+        "heapUsed": 22677584,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 107327488,
+      "sampledHeapPeak": 22677136,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 8.94340000000011,
+      "meanMs": 0.0007730499999989434,
+      "p50Ms": 0.0006000000000767614,
+      "p95Ms": 0.0014999999998508429,
+      "p99Ms": 0.0025000000000545697,
+      "opsPerSecond": 1118142.9881253077,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 111276032,
+        "heapTotal": 85131264,
+        "heapUsed": 16842672,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 111288320,
+        "heapTotal": 85131264,
+        "heapUsed": 22619904,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 111288320,
+      "sampledHeapPeak": 22619528,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.481899999999996,
+      "meanMs": 0.004546000000004824,
+      "p50Ms": 0.0041999999998552084,
+      "p95Ms": 0.006699999999909778,
+      "p99Ms": 0.01749999999992724,
+      "opsPerSecond": 207511.93193608805,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 110940160,
+        "heapTotal": 78376960,
+        "heapUsed": 9980960,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 110948352,
+        "heapTotal": 78376960,
+        "heapUsed": 10332960,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 110948352,
+      "sampledHeapPeak": 10332584,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.29700000000002547,
+      "meanMs": 0.0028119999999944413,
+      "p50Ms": 0.002599999999802094,
+      "p95Ms": 0.003000000000156433,
+      "p99Ms": 0.01089999999999236,
+      "opsPerSecond": 336700.33670030785,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 110964736,
+        "heapTotal": 78376960,
+        "heapUsed": 9815888,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 110964736,
+        "heapTotal": 78376960,
+        "heapUsed": 10167888,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 110964736,
+      "sampledHeapPeak": 10167512,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.28899999999998727,
+      "meanMs": 0.0027350000000092222,
+      "p50Ms": 0.0025000000000545697,
+      "p95Ms": 0.003000000000156433,
+      "p99Ms": 0.010099999999965803,
+      "opsPerSecond": 346020.76124569,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 5536.33217993104,
+      "before": {
+        "rss": 110628864,
+        "heapTotal": 78376960,
+        "heapUsed": 9816520,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 110632960,
+        "heapTotal": 78376960,
+        "heapUsed": 10168520,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 110632960,
+      "sampledHeapPeak": 10168144,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.2869000000000597,
+      "meanMs": 0.0021414000000002033,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.0029999999999290594,
+      "p99Ms": 0.006399999999985084,
+      "opsPerSecond": 437273.1645458804,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 110952448,
+        "heapTotal": 78376960,
+        "heapUsed": 9824464,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 111017984,
+        "heapTotal": 78376960,
+        "heapUsed": 13351944,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 111017984,
+      "sampledHeapPeak": 13351568,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.161100000000033,
+      "meanMs": 0.0020120000000006257,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.0028999999999541615,
+      "p99Ms": 0.005699999999933425,
+      "opsPerSecond": 462727.31479338516,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 111026176,
+        "heapTotal": 78376960,
+        "heapUsed": 9830480,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 111030272,
+        "heapTotal": 78376960,
+        "heapUsed": 13352776,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 111030272,
+      "sampledHeapPeak": 13352400,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 2.863099999999804,
+      "meanMs": 0.002667100000000346,
+      "p50Ms": 0.0018999999999778083,
+      "p95Ms": 0.00479999999993197,
+      "p99Ms": 0.006700000000137152,
+      "opsPerSecond": 349271.76836298715,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 110604288,
+        "heapTotal": 78376960,
+        "heapUsed": 10014512,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 110620672,
+        "heapTotal": 78376960,
+        "heapUsed": 13536624,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 110620672,
+      "sampledHeapPeak": 13536248,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 21.83920000000012,
+      "meanMs": 0.0020425600000007534,
+      "p50Ms": 0.0017000000000280124,
+      "p95Ms": 0.0037999999999556167,
+      "p99Ms": 0.0061000000000603904,
+      "opsPerSecond": 457892.2304846306,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 73.26275687754091,
+      "before": {
+        "rss": 110702592,
+        "heapTotal": 78376960,
+        "heapUsed": 9903872,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124379136,
+        "heapTotal": 78376960,
+        "heapUsed": 11416840,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 124379136,
+      "sampledHeapPeak": 43255888,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 9.608899999999949,
+      "meanMs": 0.0008381499999995868,
+      "p50Ms": 0.0007000000000516593,
+      "p95Ms": 0.0014000000001033186,
+      "p99Ms": 0.0024000000000796717,
+      "opsPerSecond": 1040701.8493271918,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124379136,
+        "heapTotal": 78376960,
+        "heapUsed": 9906304,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124379136,
+        "heapTotal": 78376960,
+        "heapUsed": 10549288,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 124379136,
+      "sampledHeapPeak": 43413976,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 9.450199999999995,
+      "meanMs": 0.0008188799999993762,
+      "p50Ms": 0.0007000000000516593,
+      "p95Ms": 0.0013000000001284207,
+      "p99Ms": 0.002200000000129876,
+      "opsPerSecond": 1058178.6628854421,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 158.7267994328163,
+      "before": {
+        "rss": 124403712,
+        "heapTotal": 78376960,
+        "heapUsed": 9907056,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124407808,
+        "heapTotal": 78376960,
+        "heapUsed": 10551728,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 124407808,
+      "sampledHeapPeak": 43416416,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 100
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.3024000000000342,
+      "meanMs": 0.0027479999999923165,
+      "p50Ms": 0.0016000000000531145,
+      "p95Ms": 0.0028999999999541615,
+      "p99Ms": 0.04780000000005202,
+      "opsPerSecond": 330687.8306877933,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124047360,
+        "heapTotal": 78376960,
+        "heapUsed": 9860368,
+        "external": 8846195,
+        "arrayBuffers": 30547
+      },
+      "after": {
+        "rss": 124059648,
+        "heapTotal": 78376960,
+        "heapUsed": 9958296,
+        "external": 8846195,
+        "arrayBuffers": 30547
+      },
+      "sampledRssPeak": 124059648,
+      "sampledHeapPeak": 9957872,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.3188000000000102,
+      "meanMs": 0.0028410000000053514,
+      "p50Ms": 0.0018000000000029104,
+      "p95Ms": 0.004200000000082582,
+      "p99Ms": 0.019099999999980355,
+      "opsPerSecond": 313676.28607276286,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124129280,
+        "heapTotal": 78376960,
+        "heapUsed": 9710880,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 124129280,
+        "heapTotal": 78376960,
+        "heapUsed": 9808544,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 124129280,
+      "sampledHeapPeak": 9808120,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 100,
+      "count": 100,
+      "wallMs": 0.22919999999999163,
+      "meanMs": 0.002103999999997086,
+      "p50Ms": 0.001099999999951251,
+      "p95Ms": 0.0036000000000058208,
+      "p99Ms": 0.016999999999825377,
+      "opsPerSecond": 436300.17452008574,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124203008,
+        "heapTotal": 78376960,
+        "heapUsed": 9860176,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 124203008,
+        "heapTotal": 78376960,
+        "heapUsed": 9959856,
+        "external": 8845395,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 124203008,
+      "sampledHeapPeak": 9959432,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.4441999999999098,
+      "meanMs": 0.001313899999999876,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0015999999998257408,
+      "p99Ms": 0.005999999999858119,
+      "opsPerSecond": 692424.871901442,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124231680,
+        "heapTotal": 78376960,
+        "heapUsed": 9726792,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 123834368,
+        "heapTotal": 78376960,
+        "heapUsed": 10697368,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 124231680,
+      "sampledHeapPeak": 10696944,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.4975999999999203,
+      "meanMs": 0.0013600999999996476,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0018999999999778083,
+      "p99Ms": 0.004900000000134241,
+      "opsPerSecond": 667735.0427350783,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124162048,
+        "heapTotal": 78639104,
+        "heapUsed": 10360376,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 123740160,
+        "heapTotal": 78639104,
+        "heapUsed": 11327608,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 124162048,
+      "sampledHeapPeak": 11327184,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 100,
+      "count": 1000,
+      "wallMs": 1.436200000000099,
+      "meanMs": 0.0012692000000035933,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.001900000000205182,
+      "p99Ms": 0.005599999999958527,
+      "opsPerSecond": 696281.8548948135,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 123846656,
+        "heapTotal": 78639104,
+        "heapUsed": 9728168,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 124035072,
+        "heapTotal": 78639104,
+        "heapUsed": 10698064,
+        "external": 8852595,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 124035072,
+      "sampledHeapPeak": 10697640,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 12.648099999999886,
+      "meanMs": 0.0011367500000001429,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0017000000000280124,
+      "p99Ms": 0.003400000000056025,
+      "opsPerSecond": 790632.5851313707,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 125059072,
+        "heapTotal": 78376960,
+        "heapUsed": 9877560,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124342272,
+        "heapTotal": 78872576,
+        "heapUsed": 19586624,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 125755392,
+      "sampledHeapPeak": 19586200,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 12.800799999999981,
+      "meanMs": 0.001150120000000561,
+      "p50Ms": 0.0009999999999763531,
+      "p95Ms": 0.0018000000000029104,
+      "p99Ms": 0.0036000000000058208,
+      "opsPerSecond": 781201.1749265683,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 124.99218798825092,
+      "before": {
+        "rss": 124309504,
+        "heapTotal": 78639104,
+        "heapUsed": 9853872,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124461056,
+        "heapTotal": 78872576,
+        "heapUsed": 20730784,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 125308928,
+      "sampledHeapPeak": 20730408,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 100,
+      "count": 10000,
+      "wallMs": 11.683300000000145,
+      "meanMs": 0.0010476799999997865,
+      "p50Ms": 0.0009000000000014552,
+      "p95Ms": 0.001399999999875945,
+      "p99Ms": 0.0030999999999039574,
+      "opsPerSecond": 855922.556127111,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 128.38838341906666,
+      "before": {
+        "rss": 124289024,
+        "heapTotal": 78639104,
+        "heapUsed": 9866040,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 124579840,
+        "heapTotal": 78872576,
+        "heapUsed": 20730080,
+        "external": 8924595,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 124579840,
+      "sampledHeapPeak": 20729704,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.23859999999990578,
+      "meanMs": 0.002211999999994987,
+      "p50Ms": 0.0012000000001535227,
+      "p95Ms": 0.002200000000129876,
+      "p99Ms": 0.03700000000003456,
+      "opsPerSecond": 419111.4836548176,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124698624,
+        "heapTotal": 79163392,
+        "heapUsed": 10665760,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 124698624,
+        "heapTotal": 79163392,
+        "heapUsed": 10905440,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 124698624,
+      "sampledHeapPeak": 10905064,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.36850000000004,
+      "meanMs": 0.00342099999999391,
+      "p50Ms": 0.0020999999999276042,
+      "p95Ms": 0.003400000000056025,
+      "p99Ms": 0.03040000000009968,
+      "opsPerSecond": 271370.4206241225,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124702720,
+        "heapTotal": 79425536,
+        "heapUsed": 10666608,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 124702720,
+        "heapTotal": 79425536,
+        "heapUsed": 10906104,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 124702720,
+      "sampledHeapPeak": 10905728,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.23019999999996799,
+      "meanMs": 0.0021389999999883004,
+      "p50Ms": 0.0012000000001535227,
+      "p95Ms": 0.0019999999999527063,
+      "p99Ms": 0.033699999999953434,
+      "opsPerSecond": 434404.86533455213,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124891136,
+        "heapTotal": 79687680,
+        "heapUsed": 10667272,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 124899328,
+        "heapTotal": 79687680,
+        "heapUsed": 10906952,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 124899328,
+      "sampledHeapPeak": 10906576,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.8355999999998858,
+      "meanMs": 0.0016901999999977305,
+      "p50Ms": 0.0013000000001284207,
+      "p95Ms": 0.0019999999999527063,
+      "p99Ms": 0.004900000000134241,
+      "opsPerSecond": 544780.9980388223,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 125124608,
+        "heapTotal": 79687680,
+        "heapUsed": 10812072,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 124116992,
+        "heapTotal": 79687680,
+        "heapUsed": 12186000,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 125124608,
+      "sampledHeapPeak": 12185624,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.7635999999999967,
+      "meanMs": 0.0016196000000049935,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.002300000000104774,
+      "p99Ms": 0.004599999999982174,
+      "opsPerSecond": 567022.0004536187,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124284928,
+        "heapTotal": 79425536,
+        "heapUsed": 10823664,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 124284928,
+        "heapTotal": 79425536,
+        "heapUsed": 12182040,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 124284928,
+      "sampledHeapPeak": 12181664,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.6540999999999713,
+      "meanMs": 0.0015179999999979828,
+      "p50Ms": 0.001299999999901047,
+      "p95Ms": 0.0017000000000280124,
+      "p99Ms": 0.004500000000007276,
+      "opsPerSecond": 604558.3701106447,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 124350464,
+        "heapTotal": 79687680,
+        "heapUsed": 10824464,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 124350464,
+        "heapTotal": 79687680,
+        "heapUsed": 12184344,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 124350464,
+      "sampledHeapPeak": 12183968,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 18.68399999999997,
+      "meanMs": 0.0017313399999988634,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.0027000000000043656,
+      "p99Ms": 0.004699999999957072,
+      "opsPerSecond": 535217.2982230794,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 85.63476771569272,
+      "before": {
+        "rss": 124551168,
+        "heapTotal": 80998400,
+        "heapUsed": 12265112,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 126234624,
+        "heapTotal": 82653184,
+        "heapUsed": 26418320,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 126234624,
+      "sampledHeapPeak": 26417944,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 18.560600000000022,
+      "meanMs": 0.0017189399999994292,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.0027000000000043656,
+      "p99Ms": 0.004599999999982174,
+      "opsPerSecond": 538775.6861308357,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 86.2041097809337,
+      "before": {
+        "rss": 124841984,
+        "heapTotal": 81260544,
+        "heapUsed": 12265752,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 126414848,
+        "heapTotal": 82653184,
+        "heapUsed": 26416568,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 126414848,
+      "sampledHeapPeak": 26416192,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 18.870100000000093,
+      "meanMs": 0.0017516599999999698,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.0026000000000294676,
+      "p99Ms": 0.004599999999982174,
+      "opsPerSecond": 529938.8980450528,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 84.79022368720845,
+      "before": {
+        "rss": 124588032,
+        "heapTotal": 81522688,
+        "heapUsed": 12266504,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 126164992,
+        "heapTotal": 82915328,
+        "heapUsed": 26420272,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 126164992,
+      "sampledHeapPeak": 26419896,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 1.032799999999952,
+      "meanMs": 0.010063999999990756,
+      "p50Ms": 0.009700000000066211,
+      "p95Ms": 0.01160000000004402,
+      "p99Ms": 0.01639999999997599,
+      "opsPerSecond": 96824.16731216562,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 127852544,
+        "heapTotal": 146272256,
+        "heapUsed": 10668096,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 127918080,
+        "heapTotal": 146272256,
+        "heapUsed": 14411896,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 127913984,
+      "sampledHeapPeak": 14411520,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 1.004799999999932,
+      "meanMs": 0.009606999999998606,
+      "p50Ms": 0.008800000000064756,
+      "p95Ms": 0.010800000000017462,
+      "p99Ms": 0.025800000000117507,
+      "opsPerSecond": 99522.29299363731,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 128757760,
+        "heapTotal": 146534400,
+        "heapUsed": 10668968,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 129146880,
+        "heapTotal": 146534400,
+        "heapUsed": 14415960,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 129146880,
+      "sampledHeapPeak": 14415584,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 1.3354999999999109,
+      "meanMs": 0.013058000000005449,
+      "p50Ms": 0.013699999999971624,
+      "p95Ms": 0.01939999999990505,
+      "p99Ms": 0.02490000000011605,
+      "opsPerSecond": 74878.32272557594,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 128270336,
+        "heapTotal": 146534400,
+        "heapUsed": 10673056,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 128303104,
+        "heapTotal": 146534400,
+        "heapUsed": 14416856,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 128303104,
+      "sampledHeapPeak": 14416480,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 11.51039999999989,
+      "meanMs": 0.01120939999999905,
+      "p50Ms": 0.009299999999939246,
+      "p95Ms": 0.019900000000006912,
+      "p99Ms": 0.02930000000014843,
+      "opsPerSecond": 86877.95385043175,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 128688128,
+        "heapTotal": 146272256,
+        "heapUsed": 10677600,
+        "external": 8854767,
+        "arrayBuffers": 37747
+      },
+      "after": {
+        "rss": 129306624,
+        "heapTotal": 146272256,
+        "heapUsed": 48126024,
+        "external": 8854767,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 130572288,
+      "sampledHeapPeak": 48125648,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 15.557999999999993,
+      "meanMs": 0.01521630000000232,
+      "p50Ms": 0.01089999999999236,
+      "p95Ms": 0.028999999999996362,
+      "p99Ms": 0.04039999999986321,
+      "opsPerSecond": 64275.613832112125,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 96.41342074816819,
+      "before": {
+        "rss": 128139264,
+        "heapTotal": 146534400,
+        "heapUsed": 10728816,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 145235968,
+        "heapTotal": 146534400,
+        "heapUsed": 48173000,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 145235968,
+      "sampledHeapPeak": 48172624,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 9.362600000000157,
+      "meanMs": 0.009177799999998798,
+      "p50Ms": 0.008500000000140062,
+      "p95Ms": 0.01389999999992142,
+      "p99Ms": 0.019800000000032014,
+      "opsPerSecond": 106807.93796594784,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 170.89270074551655,
+      "before": {
+        "rss": 147152896,
+        "heapTotal": 146272256,
+        "heapUsed": 10672400,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 147247104,
+        "heapTotal": 146272256,
+        "heapUsed": 48119248,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 147247104,
+      "sampledHeapPeak": 48118872,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 114.55780000000004,
+      "meanMs": 0.01131814000000054,
+      "p50Ms": 0.00889999999981228,
+      "p95Ms": 0.023300000000062937,
+      "p99Ms": 0.03690000000005966,
+      "opsPerSecond": 87292.1791445017,
+      "cpu": {
+        "user": 125000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 109.11522393062712,
+      "before": {
+        "rss": 147681280,
+        "heapTotal": 146534400,
+        "heapUsed": 10744936,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200941568,
+        "heapTotal": 146534400,
+        "heapUsed": 49772280,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200941568,
+      "sampledHeapPeak": 75675184,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 99.779,
+      "meanMs": 0.009853869999999801,
+      "p50Ms": 0.008900000000039654,
+      "p95Ms": 0.015399999999999636,
+      "p99Ms": 0.02109999999993306,
+      "opsPerSecond": 100221.48949177683,
+      "cpu": {
+        "user": 109000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 109.24142354603674,
+      "before": {
+        "rss": 200953856,
+        "heapTotal": 146534400,
+        "heapUsed": 10745688,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200953856,
+        "heapTotal": 146534400,
+        "heapUsed": 49774720,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200953856,
+      "sampledHeapPeak": 75677624,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 97.98029999999994,
+      "meanMs": 0.009671870000000445,
+      "p50Ms": 0.008700000000089858,
+      "p95Ms": 0.01569999999992433,
+      "p99Ms": 0.01929999999993015,
+      "opsPerSecond": 102061.3327372952,
+      "cpu": {
+        "user": 110000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 112.26746601102474,
+      "before": {
+        "rss": 200986624,
+        "heapTotal": 146534400,
+        "heapUsed": 10746328,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200986624,
+        "heapTotal": 146534400,
+        "heapUsed": 49773672,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200986624,
+      "sampledHeapPeak": 75676576,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 6.4874999999999545,
+      "meanMs": 0.0642739999999867,
+      "p50Ms": 0.059300000000121145,
+      "p95Ms": 0.09139999999979409,
+      "p99Ms": 0.10830000000009932,
+      "opsPerSecond": 15414.258188824771,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201043968,
+        "heapTotal": 146534400,
+        "heapUsed": 10578416,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201043968,
+        "heapTotal": 146534400,
+        "heapUsed": 19753248,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201043968,
+      "sampledHeapPeak": 19752824,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 5.914099999999962,
+      "meanMs": 0.058844999999996615,
+      "p50Ms": 0.05529999999998836,
+      "p95Ms": 0.07089999999993779,
+      "p99Ms": 0.11580000000003565,
+      "opsPerSecond": 16908.743511269786,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201043968,
+        "heapTotal": 146272256,
+        "heapUsed": 10579232,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201043968,
+        "heapTotal": 146272256,
+        "heapUsed": 19755568,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201043968,
+      "sampledHeapPeak": 19755144,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 6.0125000000000455,
+      "meanMs": 0.05985400000001391,
+      "p50Ms": 0.05510000000003856,
+      "p95Ms": 0.07750000000010004,
+      "p99Ms": 0.08380000000011023,
+      "opsPerSecond": 16632.016632016504,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201043968,
+        "heapTotal": 146534400,
+        "heapUsed": 10580272,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201043968,
+        "heapTotal": 146534400,
+        "heapUsed": 19755104,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201043968,
+      "sampledHeapPeak": 19754680,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 62.672599999999875,
+      "meanMs": 0.062298600000002355,
+      "p50Ms": 0.05580000000009022,
+      "p95Ms": 0.09139999999979409,
+      "p99Ms": 0.11660000000006221,
+      "opsPerSecond": 15955.936086902442,
+      "cpu": {
+        "user": 78000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 124.45630147783905,
+      "before": {
+        "rss": 201158656,
+        "heapTotal": 146534400,
+        "heapUsed": 10595472,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 201166848,
+        "heapTotal": 146534400,
+        "heapUsed": 35249912,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 201166848,
+      "sampledHeapPeak": 74818264,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 59.14509999999996,
+      "meanMs": 0.05886830000000737,
+      "p50Ms": 0.05580000000009022,
+      "p95Ms": 0.07270000000016807,
+      "p99Ms": 0.09000000000014552,
+      "opsPerSecond": 16907.571379539484,
+      "cpu": {
+        "user": 63000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 106.51769969109876,
+      "before": {
+        "rss": 201166848,
+        "heapTotal": 146272256,
+        "heapUsed": 10596064,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 201166848,
+        "heapTotal": 146272256,
+        "heapUsed": 35249000,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 201166848,
+      "sampledHeapPeak": 74817352,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 59.49220000000014,
+      "meanMs": 0.05919989999999006,
+      "p50Ms": 0.05580000000009022,
+      "p95Ms": 0.07150000000001455,
+      "p99Ms": 0.08839999999963766,
+      "opsPerSecond": 16808.926212175673,
+      "cpu": {
+        "user": 62000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 104.21534251548918,
+      "before": {
+        "rss": 201801728,
+        "heapTotal": 146534400,
+        "heapUsed": 10596864,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200327168,
+        "heapTotal": 146534400,
+        "heapUsed": 35332160,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 201801728,
+      "sampledHeapPeak": 74887960,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 589.8395999999998,
+      "meanMs": 0.058738519999999246,
+      "p50Ms": 0.055899999999837746,
+      "p95Ms": 0.0706000000000131,
+      "p99Ms": 0.08399999999983265,
+      "opsPerSecond": 16953.761666731098,
+      "cpu": {
+        "user": 657000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 111.38621415042331,
+      "before": {
+        "rss": 200605696,
+        "heapTotal": 146534400,
+        "heapUsed": 10718032,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200605696,
+        "heapTotal": 146534400,
+        "heapUsed": 58884176,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200605696,
+      "sampledHeapPeak": 77574288,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 594.8134,
+      "meanMs": 0.05922730000000083,
+      "p50Ms": 0.056199999999989814,
+      "p95Ms": 0.07240000000001601,
+      "p99Ms": 0.08930000000009386,
+      "opsPerSecond": 16811.995156800436,
+      "cpu": {
+        "user": 594000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 99.86325123139459,
+      "before": {
+        "rss": 200638464,
+        "heapTotal": 146534400,
+        "heapUsed": 10718784,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200712192,
+        "heapTotal": 146534400,
+        "heapUsed": 58886616,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200712192,
+      "sampledHeapPeak": 77576728,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 590.4400999999998,
+      "meanMs": 0.05879688000000142,
+      "p50Ms": 0.056199999999989814,
+      "p95Ms": 0.0704000000000633,
+      "p99Ms": 0.0828999999998814,
+      "opsPerSecond": 16936.519047402104,
+      "cpu": {
+        "user": 578000,
+        "system": 16000
+      },
+      "cpuPercentOfOneCore": 100.6029231415685,
+      "before": {
+        "rss": 200712192,
+        "heapTotal": 146534400,
+        "heapUsed": 10719424,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 200712192,
+        "heapTotal": 146534400,
+        "heapUsed": 58885568,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 200712192,
+      "sampledHeapPeak": 77575680,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 34
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.2784999999998945,
+      "meanMs": 0.002585000000003674,
+      "p50Ms": 0.0016000000000531145,
+      "p95Ms": 0.0039999999999054126,
+      "p99Ms": 0.03999999999996362,
+      "opsPerSecond": 359066.4272891845,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201035776,
+        "heapTotal": 146534400,
+        "heapUsed": 10642512,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201035776,
+        "heapTotal": 146534400,
+        "heapUsed": 10768584,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201035776,
+      "sampledHeapPeak": 10768208,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.24839999999994689,
+      "meanMs": 0.0023030000000335347,
+      "p50Ms": 0.0015000000003055902,
+      "p95Ms": 0.0025000000000545697,
+      "p99Ms": 0.033399999999801366,
+      "opsPerSecond": 402576.48953309737,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200564736,
+        "heapTotal": 146272256,
+        "heapUsed": 10643384,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 200617984,
+        "heapTotal": 146272256,
+        "heapUsed": 10769456,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 200609792,
+      "sampledHeapPeak": 10769080,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.24920000000020082,
+      "meanMs": 0.0023140000000239523,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.0025000000000545697,
+      "p99Ms": 0.03530000000000655,
+      "opsPerSecond": 401284.10914895433,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200884224,
+        "heapTotal": 146534400,
+        "heapUsed": 10643936,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 200884224,
+        "heapTotal": 146534400,
+        "heapUsed": 10770008,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 200884224,
+      "sampledHeapPeak": 10769632,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.8656999999998334,
+      "meanMs": 0.0017274000000097659,
+      "p50Ms": 0.001299999999901047,
+      "p95Ms": 0.0019999999999527063,
+      "p99Ms": 0.006899999999859574,
+      "opsPerSecond": 535991.8529238835,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200916992,
+        "heapTotal": 146796544,
+        "heapUsed": 10651992,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200376320,
+        "heapTotal": 146796544,
+        "heapUsed": 11894496,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200916992,
+      "sampledHeapPeak": 11894120,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.4894999999996799,
+      "meanMs": 0.0013575999999975465,
+      "p50Ms": 0.0012000000001535227,
+      "p95Ms": 0.0016999999998006388,
+      "p99Ms": 0.004500000000007276,
+      "opsPerSecond": 671366.2302787612,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 1007.0493454181419,
+      "before": {
+        "rss": 200527872,
+        "heapTotal": 146534400,
+        "heapUsed": 10654696,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200527872,
+        "heapTotal": 146534400,
+        "heapUsed": 11891520,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200527872,
+      "sampledHeapPeak": 11891144,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.6676000000002205,
+      "meanMs": 0.0015127000000006775,
+      "p50Ms": 0.001299999999901047,
+      "p95Ms": 0.0019999999999527063,
+      "p99Ms": 0.004999999999654392,
+      "opsPerSecond": 599664.18805461,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200605696,
+        "heapTotal": 146272256,
+        "heapUsed": 10655552,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200650752,
+        "heapTotal": 146272256,
+        "heapUsed": 11895736,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200650752,
+      "sampledHeapPeak": 11895360,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 16.32439999999997,
+      "meanMs": 0.0014972099999966304,
+      "p50Ms": 0.0012000000001535227,
+      "p95Ms": 0.001900000000205182,
+      "p99Ms": 0.0045999999997548,
+      "opsPerSecond": 612579.9416823908,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 189.89978192154112,
+      "before": {
+        "rss": 200765440,
+        "heapTotal": 146534400,
+        "heapUsed": 10728088,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 201252864,
+        "heapTotal": 147230720,
+        "heapUsed": 23520040,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 202035200,
+      "sampledHeapPeak": 23519664,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 17.683700000000044,
+      "meanMs": 0.0016321700000037254,
+      "p50Ms": 0.001299999999901047,
+      "p95Ms": 0.002800000000206637,
+      "p99Ms": 0.004699999999957072,
+      "opsPerSecond": 565492.5157065532,
+      "cpu": {
+        "user": 47000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 265.78148238208,
+      "before": {
+        "rss": 200740864,
+        "heapTotal": 146796544,
+        "heapUsed": 10741064,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 201609216,
+        "heapTotal": 147492864,
+        "heapUsed": 23523320,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 201609216,
+      "sampledHeapPeak": 23522944,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 14.982300000000123,
+      "meanMs": 0.001365870000005225,
+      "p50Ms": 0.0011000000004059984,
+      "p95Ms": 0.002199999999902502,
+      "p99Ms": 0.004300000000512227,
+      "opsPerSecond": 667454.2626966432,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 100.11813940449649,
+      "before": {
+        "rss": 200830976,
+        "heapTotal": 146796544,
+        "heapUsed": 10734448,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 201904128,
+        "heapTotal": 147492864,
+        "heapUsed": 23924112,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 201904128,
+      "sampledHeapPeak": 23923736,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.11889999999948486,
+      "meanMs": 0.0010389999999460997,
+      "p50Ms": 0.0007999999997991836,
+      "p95Ms": 0.001900000000205182,
+      "p99Ms": 0.0030000000006111804,
+      "opsPerSecond": 841042.8931911964,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201027584,
+        "heapTotal": 146796544,
+        "heapUsed": 10674816,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201027584,
+        "heapTotal": 146796544,
+        "heapUsed": 10720352,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201027584,
+      "sampledHeapPeak": 10719928,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.2426000000004933,
+      "meanMs": 0.00206200000001445,
+      "p50Ms": 0.0018000000000029104,
+      "p95Ms": 0.0024000000003070454,
+      "p99Ms": 0.005100000000311411,
+      "opsPerSecond": 412201.1541623935,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 201052160,
+        "heapTotal": 146272256,
+        "heapUsed": 10675648,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 201052160,
+        "heapTotal": 146272256,
+        "heapUsed": 10721184,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 201052160,
+      "sampledHeapPeak": 10720760,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.11650000000008731,
+      "meanMs": 0.0010040000000390136,
+      "p50Ms": 0.0007999999997991836,
+      "p95Ms": 0.0011000000004059984,
+      "p99Ms": 0.009600000000318687,
+      "opsPerSecond": 858369.0987118031,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200458240,
+        "heapTotal": 146534400,
+        "heapUsed": 10676208,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 200458240,
+        "heapTotal": 146534400,
+        "heapUsed": 10721744,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 200458240,
+      "sampledHeapPeak": 10721320,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.1013999999995576,
+      "meanMs": 0.0009798999999975422,
+      "p50Ms": 0.0008000000007086783,
+      "p95Ms": 0.0020000000004074536,
+      "p99Ms": 0.002800000000206637,
+      "opsPerSecond": 907935.3550030885,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200720384,
+        "heapTotal": 147058688,
+        "heapUsed": 11308800,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200720384,
+        "heapTotal": 147058688,
+        "heapUsed": 11759120,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200720384,
+      "sampledHeapPeak": 11758696,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.0028000000002066,
+      "meanMs": 0.0008812000000043554,
+      "p50Ms": 0.0007999999997991836,
+      "p95Ms": 0.0011999999996987754,
+      "p99Ms": 0.002199999999902502,
+      "opsPerSecond": 997207.8181090885,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200806400,
+        "heapTotal": 147058688,
+        "heapUsed": 11309496,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200806400,
+        "heapTotal": 147058688,
+        "heapUsed": 11759816,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200806400,
+      "sampledHeapPeak": 11759392,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.0171000000000276,
+      "meanMs": 0.0008889999999855718,
+      "p50Ms": 0.0007999999997991836,
+      "p95Ms": 0.001299999999901047,
+      "p99Ms": 0.0020000000004074536,
+      "opsPerSecond": 983187.4938550515,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 200531968,
+        "heapTotal": 147058688,
+        "heapUsed": 11367912,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 200531968,
+        "heapTotal": 147058688,
+        "heapUsed": 11818232,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 200531968,
+      "sampledHeapPeak": 11817808,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 12.644499999999425,
+      "meanMs": 0.001129529999994611,
+      "p50Ms": 0.0009000000000014552,
+      "p95Ms": 0.001900000000205182,
+      "p99Ms": 0.0033999999996012775,
+      "opsPerSecond": 790857.6851595915,
+      "cpu": {
+        "user": 31000,
+        "system": 31000
+      },
+      "cpuPercentOfOneCore": 490.3317647989467,
+      "before": {
+        "rss": 206028800,
+        "heapTotal": 153550848,
+        "heapUsed": 17762760,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 205807616,
+        "heapTotal": 153550848,
+        "heapUsed": 23554408,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206929920,
+      "sampledHeapPeak": 23554032,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 9.099099999999453,
+      "meanMs": 0.000792260000002534,
+      "p50Ms": 0.000699999999596912,
+      "p95Ms": 0.001399999999193824,
+      "p99Ms": 0.002599999999802094,
+      "opsPerSecond": 1099009.7921773144,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206344192,
+        "heapTotal": 153288704,
+        "heapUsed": 17777464,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206360576,
+        "heapTotal": 153288704,
+        "heapUsed": 23554784,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206360576,
+      "sampledHeapPeak": 23554408,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 9.133300000000418,
+      "meanMs": 0.0007969800000015312,
+      "p50Ms": 0.000699999999596912,
+      "p95Ms": 0.0014000000001033186,
+      "p99Ms": 0.0027000000000043656,
+      "opsPerSecond": 1094894.5069142086,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 175.1831211062734,
+      "before": {
+        "rss": 206360576,
+        "heapTotal": 153550848,
+        "heapUsed": 17778104,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206360576,
+        "heapTotal": 153550848,
+        "heapUsed": 23553736,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206360576,
+      "sampledHeapPeak": 23553360,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.939900000000307,
+      "meanMs": 0.009159000000008745,
+      "p50Ms": 0.008100000000013097,
+      "p95Ms": 0.013700000000426371,
+      "p99Ms": 0.018799999999828287,
+      "opsPerSecond": 106394.2972656318,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 11371392,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 15115040,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 205979648,
+      "sampledHeapPeak": 15114664,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 1.106499999999869,
+      "meanMs": 0.01079000000000633,
+      "p50Ms": 0.009399999999914144,
+      "p95Ms": 0.018299999999726424,
+      "p99Ms": 0.027999999999337888,
+      "opsPerSecond": 90375.056484421,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 11372144,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 15117480,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 205979648,
+      "sampledHeapPeak": 15117104,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.9329999999999927,
+      "meanMs": 0.009097000000028856,
+      "p50Ms": 0.008199999999305874,
+      "p95Ms": 0.01389999999992142,
+      "p99Ms": 0.023000000000138243,
+      "opsPerSecond": 107181.13612004371,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 11372784,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 205979648,
+        "heapTotal": 147058688,
+        "heapUsed": 15116432,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 205979648,
+      "sampledHeapPeak": 15116056,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 9.749499999999898,
+      "meanMs": 0.009541699999992489,
+      "p50Ms": 0.008800000000519503,
+      "p95Ms": 0.015099999999620195,
+      "p99Ms": 0.020299999999224383,
+      "opsPerSecond": 102569.36253141295,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 164.1109800502607,
+      "before": {
+        "rss": 206012416,
+        "heapTotal": 147582976,
+        "heapUsed": 11380736,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 206012416,
+        "heapTotal": 147582976,
+        "heapUsed": 48826072,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 206012416,
+      "sampledHeapPeak": 48825696,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 9.444899999999507,
+      "meanMs": 0.009248099999997976,
+      "p50Ms": 0.008700000000317232,
+      "p95Ms": 0.013299999999617285,
+      "p99Ms": 0.018799999999828287,
+      "opsPerSecond": 105877.24592108463,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 158.81586888162695,
+      "before": {
+        "rss": 206094336,
+        "heapTotal": 147320832,
+        "heapUsed": 11381376,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 206094336,
+        "heapTotal": 147320832,
+        "heapUsed": 48825024,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 206094336,
+      "sampledHeapPeak": 48824648,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 9.722099999999955,
+      "meanMs": 0.009509700000015983,
+      "p50Ms": 0.008700000000317232,
+      "p95Ms": 0.01540000000022701,
+      "p99Ms": 0.019800000000032014,
+      "opsPerSecond": 102858.43593462366,
+      "cpu": {
+        "user": 47000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 483.43464889273116,
+      "before": {
+        "rss": 206094336,
+        "heapTotal": 147582976,
+        "heapUsed": 11382128,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 206094336,
+        "heapTotal": 147582976,
+        "heapUsed": 48827464,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 206094336,
+      "sampledHeapPeak": 48827088,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 100.69999999999982,
+      "meanMs": 0.00988096000000005,
+      "p50Ms": 0.008800000000519503,
+      "p95Ms": 0.016100000000733417,
+      "p99Ms": 0.02129999999942811,
+      "opsPerSecond": 99304.86593843116,
+      "cpu": {
+        "user": 94000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 93.34657398212529,
+      "before": {
+        "rss": 206094336,
+        "heapTotal": 147058688,
+        "heapUsed": 11454768,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206970880,
+        "heapTotal": 147058688,
+        "heapUsed": 50482160,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206970880,
+      "sampledHeapPeak": 76385008,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 114.39890000000014,
+      "meanMs": 0.011192780000001038,
+      "p50Ms": 0.009500000000116415,
+      "p95Ms": 0.01900000000023283,
+      "p99Ms": 0.02489999999943393,
+      "opsPerSecond": 87413.42792631737,
+      "cpu": {
+        "user": 109000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 95.28063643968594,
+      "before": {
+        "rss": 206970880,
+        "heapTotal": 147320832,
+        "heapUsed": 11455520,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206970880,
+        "heapTotal": 147320832,
+        "heapUsed": 50484600,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206970880,
+      "sampledHeapPeak": 76387448,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 104.69210000000021,
+      "meanMs": 0.010246169999996892,
+      "p50Ms": 0.009000000000014552,
+      "p95Ms": 0.016899999999623105,
+      "p99Ms": 0.02050000000053842,
+      "opsPerSecond": 95518.19096187754,
+      "cpu": {
+        "user": 140000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 133.72546734662856,
+      "before": {
+        "rss": 207851520,
+        "heapTotal": 147582976,
+        "heapUsed": 11456160,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206163968,
+        "heapTotal": 147582976,
+        "heapUsed": 50534344,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210939904,
+      "sampledHeapPeak": 76437192,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 1000
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.1977999999999156,
+      "meanMs": 0.0018830000000161816,
+      "p50Ms": 0.0011999999996987754,
+      "p95Ms": 0.002599999999802094,
+      "p99Ms": 0.020499999999628926,
+      "opsPerSecond": 505561.17290213687,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206761984,
+        "heapTotal": 146534400,
+        "heapUsed": 10683752,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 206761984,
+        "heapTotal": 146534400,
+        "heapUsed": 10784720,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 206761984,
+      "sampledHeapPeak": 10784344,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.2070000000003347,
+      "meanMs": 0.001923000000006141,
+      "p50Ms": 0.0015999999995983671,
+      "p95Ms": 0.002500000000509317,
+      "p99Ms": 0.014899999999215652,
+      "opsPerSecond": 483091.7874388324,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206778368,
+        "heapTotal": 146796544,
+        "heapUsed": 10684624,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 206778368,
+        "heapTotal": 146796544,
+        "heapUsed": 10785408,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 206778368,
+      "sampledHeapPeak": 10785032,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 100,
+      "wallMs": 0.15830000000005384,
+      "meanMs": 0.0014840000000185683,
+      "p50Ms": 0.0010000000002037268,
+      "p95Ms": 0.002300000000104774,
+      "p99Ms": 0.014500000000225555,
+      "opsPerSecond": 631711.9393554389,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206143488,
+        "heapTotal": 146272256,
+        "heapUsed": 10685144,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 206143488,
+        "heapTotal": 146272256,
+        "heapUsed": 10786112,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 206143488,
+      "sampledHeapPeak": 10785736,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.9841999999998734,
+      "meanMs": 0.001798699999991186,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.002599999999802094,
+      "p99Ms": 0.009399999999914144,
+      "opsPerSecond": 503981.453482544,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206479360,
+        "heapTotal": 146534400,
+        "heapUsed": 10692640,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 207523840,
+        "heapTotal": 146534400,
+        "heapUsed": 11675104,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 207515648,
+      "sampledHeapPeak": 11674680,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.848399999999856,
+      "meanMs": 0.0016957000000193147,
+      "p50Ms": 0.0014000000001033186,
+      "p95Ms": 0.0027000000000043656,
+      "p99Ms": 0.006399999999302963,
+      "opsPerSecond": 541008.439731702,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206594048,
+        "heapTotal": 146796544,
+        "heapUsed": 10634584,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 206594048,
+        "heapTotal": 146796544,
+        "heapUsed": 11611760,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 206594048,
+      "sampledHeapPeak": 11611336,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 1000,
+      "wallMs": 1.5823999999993248,
+      "meanMs": 0.0014525999999923443,
+      "p50Ms": 0.00120000000060827,
+      "p95Ms": 0.0018000000000029104,
+      "p99Ms": 0.004799999999704596,
+      "opsPerSecond": 631951.4661276711,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 206774272,
+        "heapTotal": 146534400,
+        "heapUsed": 10635384,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 206000128,
+        "heapTotal": 146534400,
+        "heapUsed": 11614064,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 206782464,
+      "sampledHeapPeak": 11613640,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 14.881099999999606,
+      "meanMs": 0.001359099999988939,
+      "p50Ms": 0.00120000000060827,
+      "p95Ms": 0.0020000000004074536,
+      "p99Ms": 0.004100000000107684,
+      "opsPerSecond": 671993.3338261462,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 107.5189334121834,
+      "before": {
+        "rss": 206434304,
+        "heapTotal": 146534400,
+        "heapUsed": 10779976,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206708736,
+        "heapTotal": 147030016,
+        "heapUsed": 20488832,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206708736,
+      "sampledHeapPeak": 20488408,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 14.0024999999996,
+      "meanMs": 0.0012744499999901564,
+      "p50Ms": 0.0011000000004059984,
+      "p95Ms": 0.0018000000000029104,
+      "p99Ms": 0.004300000000512227,
+      "opsPerSecond": 714158.1860382279,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 107.12372790573419,
+      "before": {
+        "rss": 206471168,
+        "heapTotal": 146534400,
+        "heapUsed": 10784648,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206610432,
+        "heapTotal": 146767872,
+        "heapUsed": 20842192,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 206970880,
+      "sampledHeapPeak": 20841768,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 1000,
+      "count": 10000,
+      "wallMs": 12.979800000000068,
+      "meanMs": 0.0011709799999990538,
+      "p50Ms": 0.0010000000002037268,
+      "p95Ms": 0.0015999999995983671,
+      "p99Ms": 0.004100000000107684,
+      "opsPerSecond": 770427.8956532418,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 123.26846330451868,
+      "before": {
+        "rss": 206462976,
+        "heapTotal": 146534400,
+        "heapUsed": 10792152,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 206614528,
+        "heapTotal": 146767872,
+        "heapUsed": 20712960,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 207220736,
+      "sampledHeapPeak": 20712536,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.2610999999997148,
+      "meanMs": 0.0024530000000413566,
+      "p50Ms": 0.0018000000000029104,
+      "p95Ms": 0.0033999999996012775,
+      "p99Ms": 0.020899999999528518,
+      "opsPerSecond": 382995.0210651445,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 208998400,
+        "heapTotal": 155000832,
+        "heapUsed": 19363352,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 208998400,
+        "heapTotal": 155000832,
+        "heapUsed": 19475472,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 208998400,
+      "sampledHeapPeak": 19475048,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.25939999999991414,
+      "meanMs": 0.0024229999999442952,
+      "p50Ms": 0.0017000000007101335,
+      "p95Ms": 0.0030999999999039574,
+      "p99Ms": 0.018699999999626016,
+      "opsPerSecond": 385505.01156527794,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209342464,
+        "heapTotal": 155000832,
+        "heapUsed": 19363640,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 209342464,
+        "heapTotal": 155000832,
+        "heapUsed": 19475760,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 209342464,
+      "sampledHeapPeak": 19475336,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.26900000000023283,
+      "meanMs": 0.002522999999964668,
+      "p50Ms": 0.0018999999992956873,
+      "p95Ms": 0.0037000000002080924,
+      "p99Ms": 0.01989999999932479,
+      "opsPerSecond": 371747.211895589,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209555456,
+        "heapTotal": 155000832,
+        "heapUsed": 19346032,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 209555456,
+        "heapTotal": 155000832,
+        "heapUsed": 19458152,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 209555456,
+      "sampledHeapPeak": 19457728,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.2286999999996624,
+      "meanMs": 0.002088000000017928,
+      "p50Ms": 0.0018999999992956873,
+      "p95Ms": 0.0034000000005107722,
+      "p99Ms": 0.005199999999604188,
+      "opsPerSecond": 448692.0626374799,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209256448,
+        "heapTotal": 155000832,
+        "heapUsed": 19497928,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 209256448,
+        "heapTotal": 155000832,
+        "heapUsed": 20613824,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 209256448,
+      "sampledHeapPeak": 20613400,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.5461000000004788,
+      "meanMs": 0.002404299999988325,
+      "p50Ms": 0.0020999999997002305,
+      "p95Ms": 0.004199999999400461,
+      "p99Ms": 0.006199999999807915,
+      "opsPerSecond": 392757.55076383956,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209379328,
+        "heapTotal": 155262976,
+        "heapUsed": 19498624,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 209379328,
+        "heapTotal": 155262976,
+        "heapUsed": 20614520,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 209379328,
+      "sampledHeapPeak": 20614096,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.058100000000195,
+      "meanMs": 0.0019259000000220112,
+      "p50Ms": 0.0016999999998006388,
+      "p95Ms": 0.002899999999499414,
+      "p99Ms": 0.005000000000109139,
+      "opsPerSecond": 485885.0395995847,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209408000,
+        "heapTotal": 155000832,
+        "heapUsed": 19499320,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 209408000,
+        "heapTotal": 155000832,
+        "heapUsed": 20615032,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 209408000,
+      "sampledHeapPeak": 20614608,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "create",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 21.90859999999975,
+      "meanMs": 0.00204864999999927,
+      "p50Ms": 0.0016999999998006388,
+      "p95Ms": 0.0033999999996012775,
+      "p99Ms": 0.005199999999604188,
+      "opsPerSecond": 456441.76259551564,
+      "cpu": {
+        "user": 32000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 146.061364030565,
+      "before": {
+        "rss": 209428480,
+        "heapTotal": 156835840,
+        "heapUsed": 21012016,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 211394560,
+        "heapTotal": 158679040,
+        "heapUsed": 34000544,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 211394560,
+      "sampledHeapPeak": 34000120,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "create",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 21.289999999999964,
+      "meanMs": 0.0019675200000036966,
+      "p50Ms": 0.0016000000005078618,
+      "p95Ms": 0.003200000000106229,
+      "p99Ms": 0.004799999999704596,
+      "opsPerSecond": 469704.0864255527,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 145.60826679192135,
+      "before": {
+        "rss": 209444864,
+        "heapTotal": 156835840,
+        "heapUsed": 21012712,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 212316160,
+        "heapTotal": 158679040,
+        "heapUsed": 34460024,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 212733952,
+      "sampledHeapPeak": 34459576,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "create",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 20.565599999999904,
+      "meanMs": 0.0019283099999941441,
+      "p50Ms": 0.0016000000005078618,
+      "p95Ms": 0.0029999999997016857,
+      "p99Ms": 0.004800000000614091,
+      "opsPerSecond": 486248.8816275745,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 77.79982106041193,
+      "before": {
+        "rss": 209575936,
+        "heapTotal": 156573696,
+        "heapUsed": 21069232,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 211542016,
+        "heapTotal": 158416896,
+        "heapUsed": 34057840,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 211542016,
+      "sampledHeapPeak": 34057416,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 8.988000000000284,
+      "meanMs": 0.08946700000005876,
+      "p50Ms": 0.0830999999998312,
+      "p95Ms": 0.11859999999978754,
+      "p99Ms": 0.12630000000081054,
+      "opsPerSecond": 11125.945705384607,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 209416192,
+        "heapTotal": 155262976,
+        "heapUsed": 19388232,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 209416192,
+        "heapTotal": 155262976,
+        "heapUsed": 54331680,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 209416192,
+      "sampledHeapPeak": 54331304,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 10.344000000000051,
+      "meanMs": 0.10276899999998931,
+      "p50Ms": 0.09680000000025757,
+      "p95Ms": 0.15560000000004948,
+      "p99Ms": 0.17819999999937863,
+      "opsPerSecond": 9667.440061871568,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 299.6906419180186,
+      "before": {
+        "rss": 209416192,
+        "heapTotal": 155000832,
+        "heapUsed": 19388984,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 208818176,
+        "heapTotal": 155000832,
+        "heapUsed": 54334120,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 209416192,
+      "sampledHeapPeak": 54333744,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 10.173499999999876,
+      "meanMs": 0.10121200000001408,
+      "p50Ms": 0.09739999999965221,
+      "p95Ms": 0.13549999999941065,
+      "p99Ms": 0.1540000000004511,
+      "opsPerSecond": 9829.45888828832,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 157.27134221261312,
+      "before": {
+        "rss": 209346560,
+        "heapTotal": 155262976,
+        "heapUsed": 19389624,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 209346560,
+        "heapTotal": 155262976,
+        "heapUsed": 54333072,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 209346560,
+      "sampledHeapPeak": 54332696,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 102.85720000000038,
+      "meanMs": 0.10236330000000998,
+      "p50Ms": 0.09479999999985012,
+      "p95Ms": 0.14330000000063592,
+      "p99Ms": 0.2191000000002532,
+      "opsPerSecond": 9722.21682099062,
+      "cpu": {
+        "user": 125000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 121.52771026238274,
+      "before": {
+        "rss": 209416192,
+        "heapTotal": 154738688,
+        "heapUsed": 19397576,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210583552,
+        "heapTotal": 154738688,
+        "heapUsed": 34159288,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210583552,
+      "sampledHeapPeak": 66227360,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 92.21050000000014,
+      "meanMs": 0.09185499999999229,
+      "p50Ms": 0.08169999999972788,
+      "p95Ms": 0.13100000000031287,
+      "p99Ms": 0.20250000000032742,
+      "opsPerSecond": 10844.751953410929,
+      "cpu": {
+        "user": 94000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 101.94066836206274,
+      "before": {
+        "rss": 210657280,
+        "heapTotal": 154738688,
+        "heapUsed": 19398216,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210657280,
+        "heapTotal": 154738688,
+        "heapUsed": 34158240,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210657280,
+      "sampledHeapPeak": 66226312,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 91.91060000000016,
+      "meanMs": 0.09149610000000757,
+      "p50Ms": 0.08190000000013242,
+      "p95Ms": 0.12690000000020518,
+      "p99Ms": 0.166599999999562,
+      "opsPerSecond": 10880.137873107109,
+      "cpu": {
+        "user": 78000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 84.86507541023545,
+      "before": {
+        "rss": 210657280,
+        "heapTotal": 154738688,
+        "heapUsed": 19398968,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210657280,
+        "heapTotal": 154738688,
+        "heapUsed": 34160680,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210657280,
+      "sampledHeapPeak": 66228752,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 994.6130999999996,
+      "meanMs": 0.09898213999999944,
+      "p50Ms": 0.08709999999973661,
+      "p95Ms": 0.14580000000023574,
+      "p99Ms": 0.2205999999996493,
+      "opsPerSecond": 10054.160758590455,
+      "cpu": {
+        "user": 984000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 98.93294186453008,
+      "before": {
+        "rss": 210673664,
+        "heapTotal": 154738688,
+        "heapUsed": 19472304,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210702336,
+        "heapTotal": 154738688,
+        "heapUsed": 34115352,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210702336,
+      "sampledHeapPeak": 86222128,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 1042.8694000000005,
+      "meanMs": 0.10380022999999665,
+      "p50Ms": 0.09180000000014843,
+      "p95Ms": 0.1588000000001557,
+      "p99Ms": 0.2721000000001368,
+      "opsPerSecond": 9588.92839314299,
+      "cpu": {
+        "user": 1047000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 100.39608027620712,
+      "before": {
+        "rss": 210108416,
+        "heapTotal": 155000832,
+        "heapUsed": 19473000,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210157568,
+        "heapTotal": 155000832,
+        "heapUsed": 34116048,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210157568,
+      "sampledHeapPeak": 86222824,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "retrieve",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 986.9241999999995,
+      "meanMs": 0.09818771000000742,
+      "p50Ms": 0.08849999999983993,
+      "p95Ms": 0.1396999999997206,
+      "p99Ms": 0.1966999999986001,
+      "opsPerSecond": 10132.490418210442,
+      "cpu": {
+        "user": 984000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 99.70370571519075,
+      "before": {
+        "rss": 210583552,
+        "heapTotal": 155262976,
+        "heapUsed": 19473696,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210583552,
+        "heapTotal": 155262976,
+        "heapUsed": 34116744,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210583552,
+      "sampledHeapPeak": 86223520,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 69.36399999999958,
+      "meanMs": 0.69092899999996,
+      "p50Ms": 0.6586000000006607,
+      "p95Ms": 0.9797000000016851,
+      "p99Ms": 1.1205000000009022,
+      "opsPerSecond": 1441.6700305634133,
+      "cpu": {
+        "user": 63000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 90.82521192549504,
+      "before": {
+        "rss": 210649088,
+        "heapTotal": 155000832,
+        "heapUsed": 19395192,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210649088,
+        "heapTotal": 155000832,
+        "heapUsed": 43965240,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210649088,
+      "sampledHeapPeak": 43964864,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 69.1864999999998,
+      "meanMs": 0.6910330000000795,
+      "p50Ms": 0.675600000000486,
+      "p95Ms": 0.7897000000011758,
+      "p99Ms": 1.0380000000004657,
+      "opsPerSecond": 1445.368677415396,
+      "cpu": {
+        "user": 125000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 180.6710846769245,
+      "before": {
+        "rss": 210718720,
+        "heapTotal": 155262976,
+        "heapUsed": 19395944,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210726912,
+        "heapTotal": 155262976,
+        "heapUsed": 43967680,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210726912,
+      "sampledHeapPeak": 43967304,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 67.38760000000002,
+      "meanMs": 0.6733300000000054,
+      "p50Ms": 0.6628999999993539,
+      "p95Ms": 0.7731999999996333,
+      "p99Ms": 1.097700000000259,
+      "opsPerSecond": 1483.9525372620478,
+      "cpu": {
+        "user": 78000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 115.74829790643973,
+      "before": {
+        "rss": 210780160,
+        "heapTotal": 155000832,
+        "heapUsed": 19396584,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210780160,
+        "heapTotal": 155000832,
+        "heapUsed": 43966632,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210780160,
+      "sampledHeapPeak": 43966256,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 696.2654000000002,
+      "meanMs": 0.6956744999999847,
+      "p50Ms": 0.6587999999992462,
+      "p95Ms": 0.9489000000012311,
+      "p99Ms": 1.1000999999996566,
+      "opsPerSecond": 1436.2339418273546,
+      "cpu": {
+        "user": 672000,
+        "system": 16000
+      },
+      "cpuPercentOfOneCore": 98.81289519772199,
+      "before": {
+        "rss": 210792448,
+        "heapTotal": 155262976,
+        "heapUsed": 19404536,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210866176,
+        "heapTotal": 155262976,
+        "heapUsed": 65995456,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210866176,
+      "sampledHeapPeak": 83468832,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 687.4242000000013,
+      "meanMs": 0.6868656000000319,
+      "p50Ms": 0.6600999999991473,
+      "p95Ms": 0.8702000000012049,
+      "p99Ms": 1.2179999999989377,
+      "opsPerSecond": 1454.705842476884,
+      "cpu": {
+        "user": 687000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 99.93829137816195,
+      "before": {
+        "rss": 210149376,
+        "heapTotal": 155000832,
+        "heapUsed": 19405176,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210186240,
+        "heapTotal": 155000832,
+        "heapUsed": 65994408,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210186240,
+      "sampledHeapPeak": 83467784,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 675.0684999999994,
+      "meanMs": 0.6745441000000046,
+      "p50Ms": 0.656699999999546,
+      "p95Ms": 0.804999999998472,
+      "p99Ms": 1.0390999999999622,
+      "opsPerSecond": 1481.3311538014304,
+      "cpu": {
+        "user": 672000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 99.54545353545612,
+      "before": {
+        "rss": 210685952,
+        "heapTotal": 155262976,
+        "heapUsed": 19405928,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210685952,
+        "heapTotal": 155262976,
+        "heapUsed": 65996848,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210685952,
+      "sampledHeapPeak": 83470224,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 1,
+      "workload": "search",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 6837.437400000001,
+      "meanMs": 0.6831740500000025,
+      "p50Ms": 0.6599000000023807,
+      "p95Ms": 0.8282999999992171,
+      "p99Ms": 1.1412000000000262,
+      "opsPerSecond": 1462.536242013711,
+      "cpu": {
+        "user": 6796000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 99.3939630072518,
+      "before": {
+        "rss": 210411520,
+        "heapTotal": 155262976,
+        "heapUsed": 19478568,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210411520,
+        "heapTotal": 155262976,
+        "heapUsed": 85376448,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210411520,
+      "sampledHeapPeak": 86251280,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 2,
+      "workload": "search",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 6927.3109,
+      "meanMs": 0.6920941699999675,
+      "p50Ms": 0.6340999999993073,
+      "p95Ms": 1.0769000000000233,
+      "p99Ms": 1.1970000000001164,
+      "opsPerSecond": 1443.561599061477,
+      "cpu": {
+        "user": 6875000,
+        "system": 31000
+      },
+      "cpuPercentOfOneCore": 99.69236403118562,
+      "before": {
+        "rss": 210591744,
+        "heapTotal": 155787264,
+        "heapUsed": 19479264,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210595840,
+        "heapTotal": 155787264,
+        "heapUsed": 85377144,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210595840,
+      "sampledHeapPeak": 86251976,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 3,
+      "workload": "search",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 9506.994300000002,
+      "meanMs": 0.949791370000019,
+      "p50Ms": 1.0174000000006345,
+      "p95Ms": 1.3018000000010943,
+      "p99Ms": 1.5546999999969557,
+      "opsPerSecond": 1051.8571574193536,
+      "cpu": {
+        "user": 9343000,
+        "system": 62000
+      },
+      "cpuPercentOfOneCore": 98.9271656552902,
+      "before": {
+        "rss": 210370560,
+        "heapTotal": 155262976,
+        "heapUsed": 19523168,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 210350080,
+        "heapTotal": 155262976,
+        "heapUsed": 85421048,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 210403328,
+      "sampledHeapPeak": 86295880,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 307
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.3990999999950873,
+      "meanMs": 0.003757000000186963,
+      "p50Ms": 0.0021000000051571988,
+      "p95Ms": 0.004300000000512227,
+      "p99Ms": 0.05129999999917345,
+      "opsPerSecond": 250563.76848216224,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210657280,
+        "heapTotal": 155262976,
+        "heapUsed": 19349328,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210657280,
+        "heapTotal": 155262976,
+        "heapUsed": 19462608,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210657280,
+      "sampledHeapPeak": 19462184,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.43530000000464497,
+      "meanMs": 0.0040610000000742726,
+      "p50Ms": 0.0030000000042491592,
+      "p95Ms": 0.005700000001525041,
+      "p99Ms": 0.009899999997287523,
+      "opsPerSecond": 229726.62531342276,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210657280,
+        "heapTotal": 155262976,
+        "heapUsed": 19350024,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210657280,
+        "heapTotal": 155262976,
+        "heapUsed": 19463120,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210657280,
+      "sampledHeapPeak": 19462696,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.3014000000039232,
+      "meanMs": 0.002802999999403255,
+      "p50Ms": 0.0018999999956577085,
+      "p95Ms": 0.004399999997986015,
+      "p99Ms": 0.008099999999103602,
+      "opsPerSecond": 331785.00331353134,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210661376,
+        "heapTotal": 155262976,
+        "heapUsed": 19350720,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210661376,
+        "heapTotal": 155262976,
+        "heapUsed": 19463800,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210661376,
+      "sampledHeapPeak": 19463376,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.902800000003481,
+      "meanMs": 0.0027137000001821432,
+      "p50Ms": 0.0019000000029336661,
+      "p95Ms": 0.00480000000243308,
+      "p99Ms": 0.01299999999901047,
+      "opsPerSecond": 344494.97037301946,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 516.7424555595292,
+      "before": {
+        "rss": 210669568,
+        "heapTotal": 155262976,
+        "heapUsed": 19365848,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210780160,
+        "heapTotal": 155262976,
+        "heapUsed": 20475544,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210780160,
+      "sampledHeapPeak": 20475120,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.7093999999997322,
+      "meanMs": 0.002468400000107067,
+      "p50Ms": 0.0021000000051571988,
+      "p95Ms": 0.0039000000033411197,
+      "p99Ms": 0.008399999998800922,
+      "opsPerSecond": 369085.4063630689,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210571264,
+        "heapTotal": 155262976,
+        "heapUsed": 19373144,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210571264,
+        "heapTotal": 155262976,
+        "heapUsed": 20466424,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210571264,
+      "sampledHeapPeak": 20466000,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.340599999995902,
+      "meanMs": 0.0021540999998760526,
+      "p50Ms": 0.001600000003236346,
+      "p95Ms": 0.003700000001117587,
+      "p99Ms": 0.00879999999597203,
+      "opsPerSecond": 427240.878407994,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210288640,
+        "heapTotal": 155000832,
+        "heapUsed": 19429592,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210288640,
+        "heapTotal": 155000832,
+        "heapUsed": 20522872,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210288640,
+      "sampledHeapPeak": 20522448,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "book",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 33.34070000000065,
+      "meanMs": 0.0030931299999938347,
+      "p50Ms": 0.0026999999972758815,
+      "p95Ms": 0.004899999999906868,
+      "p99Ms": 0.008099999999103602,
+      "opsPerSecond": 299933.71464905667,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 92.97945154120758,
+      "before": {
+        "rss": 210456576,
+        "heapTotal": 155262976,
+        "heapUsed": 19491160,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 211382272,
+        "heapTotal": 155959296,
+        "heapUsed": 32264856,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 211382272,
+      "sampledHeapPeak": 32264480,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "book",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 28.961200000005192,
+      "meanMs": 0.002676350000043749,
+      "p50Ms": 0.002300000000104774,
+      "p95Ms": 0.0044999999954598024,
+      "p99Ms": 0.007599999997182749,
+      "opsPerSecond": 345289.5598248072,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 107.03976354569023,
+      "before": {
+        "rss": 210706432,
+        "heapTotal": 155262976,
+        "heapUsed": 19492416,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 211771392,
+        "heapTotal": 155959296,
+        "heapUsed": 32682008,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 211771392,
+      "sampledHeapPeak": 32681632,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "book",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 32.939100000003236,
+      "meanMs": 0.003040619999952469,
+      "p50Ms": 0.002400000004854519,
+      "p95Ms": 0.005199999999604188,
+      "p99Ms": 0.009700000002339948,
+      "opsPerSecond": 303590.565619553,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 94.11307534206142,
+      "before": {
+        "rss": 210374656,
+        "heapTotal": 155262976,
+        "heapUsed": 19495680,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 211177472,
+        "heapTotal": 155959296,
+        "heapUsed": 32051488,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 211177472,
+      "sampledHeapPeak": 32051112,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.2569999999977881,
+      "meanMs": 0.0023150000000168804,
+      "p50Ms": 0.0018999999956577085,
+      "p95Ms": 0.004600000000209548,
+      "p99Ms": 0.005699999994249083,
+      "opsPerSecond": 389105.0583691076,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 211005440,
+        "heapTotal": 155000832,
+        "heapUsed": 19453496,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 211005440,
+        "heapTotal": 155000832,
+        "heapUsed": 19499032,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 211005440,
+      "sampledHeapPeak": 19498608,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.23950000000331784,
+      "meanMs": 0.002128000000302563,
+      "p50Ms": 0.001799999998183921,
+      "p95Ms": 0.004100000005564652,
+      "p99Ms": 0.005599999996775296,
+      "opsPerSecond": 417536.5344409799,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210632704,
+        "heapTotal": 155262976,
+        "heapUsed": 19454192,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210632704,
+        "heapTotal": 155262976,
+        "heapUsed": 19499728,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210632704,
+      "sampledHeapPeak": 19499304,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.3087000000014086,
+      "meanMs": 0.0026200000001699664,
+      "p50Ms": 0.0021000000051571988,
+      "p95Ms": 0.00420000000303844,
+      "p99Ms": 0.006000000001222361,
+      "opsPerSecond": 323939.09944782534,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210755584,
+        "heapTotal": 155525120,
+        "heapUsed": 19454888,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 210755584,
+        "heapTotal": 155525120,
+        "heapUsed": 19500424,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 210755584,
+      "sampledHeapPeak": 19500000,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 1.3565999999991618,
+      "meanMs": 0.0012182999999422464,
+      "p50Ms": 0.000999999996565748,
+      "p95Ms": 0.002499999995052349,
+      "p99Ms": 0.0054000000018277206,
+      "opsPerSecond": 737136.9600476322,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210518016,
+        "heapTotal": 155525120,
+        "heapUsed": 20087464,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210518016,
+        "heapTotal": 155525120,
+        "heapUsed": 20537784,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210518016,
+      "sampledHeapPeak": 20537360,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 1.9553999999989173,
+      "meanMs": 0.0017321000000229106,
+      "p50Ms": 0.0014999999984866008,
+      "p95Ms": 0.003400000001420267,
+      "p99Ms": 0.004699999997683335,
+      "opsPerSecond": 511404.31625271233,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210571264,
+        "heapTotal": 156049408,
+        "heapUsed": 20088160,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210571264,
+        "heapTotal": 156049408,
+        "heapUsed": 20538480,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210571264,
+      "sampledHeapPeak": 20538056,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 1.776400000002468,
+      "meanMs": 0.0015842000000775443,
+      "p50Ms": 0.0012999999962630682,
+      "p95Ms": 0.0034999999988940544,
+      "p99Ms": 0.005199999999604188,
+      "opsPerSecond": 562936.2756128184,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 210927616,
+        "heapTotal": 156049408,
+        "heapUsed": 20146096,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 210927616,
+        "heapTotal": 156049408,
+        "heapUsed": 20596400,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 210927616,
+      "sampledHeapPeak": 20595976,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 20.06529999999475,
+      "meanMs": 0.001782239999997546,
+      "p50Ms": 0.0015999999959603883,
+      "p95Ms": 0.003299999996670522,
+      "p99Ms": 0.005199999999604188,
+      "opsPerSecond": 498372.81276644836,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 154.495571957599,
+      "before": {
+        "rss": 212992000,
+        "heapTotal": 163065856,
+        "heapUsed": 26540960,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 212992000,
+        "heapTotal": 163065856,
+        "heapUsed": 32316592,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 212992000,
+      "sampledHeapPeak": 32316216,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 18.07770000000164,
+      "meanMs": 0.0016150099999460508,
+      "p50Ms": 0.0014000000010128133,
+      "p95Ms": 0.003099999994446989,
+      "p99Ms": 0.0051000000021304,
+      "opsPerSecond": 553167.7149194363,
+      "cpu": {
+        "user": 16000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 88.50683438710979,
+      "before": {
+        "rss": 213487616,
+        "heapTotal": 163328000,
+        "heapUsed": 26541656,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 213487616,
+        "heapTotal": 163328000,
+        "heapUsed": 32317288,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 213487616,
+      "sampledHeapPeak": 32316912,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "cancel",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 18.226300000002084,
+      "meanMs": 0.0016366800000432705,
+      "p50Ms": 0.0014000000010128133,
+      "p95Ms": 0.0031999999991967343,
+      "p99Ms": 0.00480000000243308,
+      "opsPerSecond": 548657.7089150763,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 82.29865633726146,
+      "before": {
+        "rss": 213557248,
+        "heapTotal": 163065856,
+        "heapUsed": 26542352,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 213557248,
+        "heapTotal": 163065856,
+        "heapUsed": 32317944,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 213557248,
+      "sampledHeapPeak": 32317568,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 10.496400000003632,
+      "meanMs": 0.10433699999986856,
+      "p50Ms": 0.09640000000217697,
+      "p95Ms": 0.1635999999998603,
+      "p99Ms": 0.18530000000464497,
+      "opsPerSecond": 9527.075949846176,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 142.90613924769264,
+      "before": {
+        "rss": 214978560,
+        "heapTotal": 163065856,
+        "heapUsed": 26467552,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 214978560,
+        "heapTotal": 163065856,
+        "heapUsed": 61411000,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 214978560,
+      "sampledHeapPeak": 61410624,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 16.884299999997893,
+      "meanMs": 0.1676570000000356,
+      "p50Ms": 0.15610000000015134,
+      "p95Ms": 0.22650000000430737,
+      "p99Ms": 0.3003000000026077,
+      "opsPerSecond": 5922.661881156606,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 88.83992821734908,
+      "before": {
+        "rss": 215019520,
+        "heapTotal": 162803712,
+        "heapUsed": 26468304,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 214323200,
+        "heapTotal": 162803712,
+        "heapUsed": 61413440,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 215019520,
+      "sampledHeapPeak": 61413064,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 10.557300000000396,
+      "meanMs": 0.10502299999949173,
+      "p50Ms": 0.09369999999762513,
+      "p95Ms": 0.15989999999874271,
+      "p99Ms": 0.18409999999857973,
+      "opsPerSecond": 9472.1188182581,
+      "cpu": {
+        "user": 15000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 142.0817822738715,
+      "before": {
+        "rss": 216932352,
+        "heapTotal": 163328000,
+        "heapUsed": 26468944,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 216932352,
+        "heapTotal": 163328000,
+        "heapUsed": 61412392,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 216932352,
+      "sampledHeapPeak": 61412016,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 154.97219999999652,
+      "meanMs": 0.15428179999998975,
+      "p50Ms": 0.14589999999589054,
+      "p95Ms": 0.21779999999853317,
+      "p99Ms": 0.27999999999883585,
+      "opsPerSecond": 6452.7702387913605,
+      "cpu": {
+        "user": 141000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 90.98406036695818,
+      "before": {
+        "rss": 217427968,
+        "heapTotal": 163065856,
+        "heapUsed": 26476896,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 217427968,
+        "heapTotal": 163065856,
+        "heapUsed": 41238608,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 217427968,
+      "sampledHeapPeak": 73306680,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 152.88450000000012,
+      "meanMs": 0.15213499999990018,
+      "p50Ms": 0.14400000000023283,
+      "p95Ms": 0.20190000000002328,
+      "p99Ms": 0.33290000000124564,
+      "opsPerSecond": 6540.885439661962,
+      "cpu": {
+        "user": 157000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 102.6919014026928,
+      "before": {
+        "rss": 217542656,
+        "heapTotal": 163328000,
+        "heapUsed": 26477536,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 217542656,
+        "heapTotal": 163328000,
+        "heapUsed": 41237560,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 217542656,
+      "sampledHeapPeak": 73305632,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 155.5757999999987,
+      "meanMs": 0.15481850000011035,
+      "p50Ms": 0.14869999999791617,
+      "p95Ms": 0.18989999999757856,
+      "p99Ms": 0.256600000000617,
+      "opsPerSecond": 6427.734904786016,
+      "cpu": {
+        "user": 156000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 100.27266451466186,
+      "before": {
+        "rss": 217423872,
+        "heapTotal": 163328000,
+        "heapUsed": 26528432,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 217423872,
+        "heapTotal": 163328000,
+        "heapUsed": 41290144,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 217423872,
+      "sampledHeapPeak": 73358216,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "history",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 1477.3949999999968,
+      "meanMs": 0.147280809999982,
+      "p50Ms": 0.14259999999922002,
+      "p95Ms": 0.19140000000334112,
+      "p99Ms": 0.28289999999833526,
+      "opsPerSecond": 6768.670531577555,
+      "cpu": {
+        "user": 1453000,
+        "system": 15000
+      },
+      "cpuPercentOfOneCore": 99.36408340355851,
+      "before": {
+        "rss": 217632768,
+        "heapTotal": 163590144,
+        "heapUsed": 26463696,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217866240,
+        "heapTotal": 163590144,
+        "heapUsed": 41106696,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 217866240,
+      "sampledHeapPeak": 93213472,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 2,
+      "workload": "history",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 1516.4948000000004,
+      "meanMs": 0.15116668000000935,
+      "p50Ms": 0.1451999999990221,
+      "p95Ms": 0.20010000000183936,
+      "p99Ms": 0.29659999999421416,
+      "opsPerSecond": 6594.153834223498,
+      "cpu": {
+        "user": 1469000,
+        "system": 31000
+      },
+      "cpuPercentOfOneCore": 98.91230751335247,
+      "before": {
+        "rss": 217645056,
+        "heapTotal": 163328000,
+        "heapUsed": 26464392,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217645056,
+        "heapTotal": 163328000,
+        "heapUsed": 41107392,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 217645056,
+      "sampledHeapPeak": 93214168,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 3,
+      "workload": "history",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 1521.9878000000026,
+      "meanMs": 0.15171248000004708,
+      "p50Ms": 0.14459999999962747,
+      "p95Ms": 0.2032000000035623,
+      "p99Ms": 0.3453000000008615,
+      "opsPerSecond": 6570.354900348073,
+      "cpu": {
+        "user": 1484000,
+        "system": 16000
+      },
+      "cpuPercentOfOneCore": 98.5553235052211,
+      "before": {
+        "rss": 217714688,
+        "heapTotal": 162803712,
+        "heapUsed": 26465088,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217714688,
+        "heapTotal": 162803712,
+        "heapUsed": 41108088,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 217714688,
+      "sampledHeapPeak": 93214864,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true,
+      "lastResultCount": 10000
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.5740000000005239,
+      "meanMs": 0.005254999999961001,
+      "p50Ms": 0.003400000001420267,
+      "p95Ms": 0.008900000000721775,
+      "p99Ms": 0.04940000000351574,
+      "opsPerSecond": 174216.02787440547,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 217075712,
+        "heapTotal": 154738688,
+        "heapUsed": 19366528,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 217079808,
+        "heapTotal": 154738688,
+        "heapUsed": 19465992,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 217079808,
+      "sampledHeapPeak": 19465568,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.4287999999942258,
+      "meanMs": 0.0039730000002600714,
+      "p50Ms": 0.0031000000017229468,
+      "p95Ms": 0.005900000003748573,
+      "p99Ms": 0.03929999999672873,
+      "opsPerSecond": 233208.95522702098,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 217518080,
+        "heapTotal": 155262976,
+        "heapUsed": 19373680,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 217518080,
+        "heapTotal": 155262976,
+        "heapUsed": 19472728,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 217518080,
+      "sampledHeapPeak": 19472304,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 100,
+      "wallMs": 0.28730000000359723,
+      "meanMs": 0.002672000000166008,
+      "p50Ms": 0.0020000000004074536,
+      "p95Ms": 0.005600000004051253,
+      "p99Ms": 0.026499999999941792,
+      "opsPerSecond": 348068.2213670307,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 217518080,
+        "heapTotal": 155525120,
+        "heapUsed": 19374376,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "after": {
+        "rss": 217518080,
+        "heapTotal": 155525120,
+        "heapUsed": 19473240,
+        "external": 8846767,
+        "arrayBuffers": 29747
+      },
+      "sampledRssPeak": 217518080,
+      "sampledHeapPeak": 19472816,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 3.4849000000031083,
+      "meanMs": 0.0031719000001103267,
+      "p50Ms": 0.002700000004551839,
+      "p95Ms": 0.004899999999906868,
+      "p99Ms": 0.017899999998917338,
+      "opsPerSecond": 286952.27983560733,
+      "cpu": {
+        "user": 32000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 918.2472954739435,
+      "before": {
+        "rss": 217518080,
+        "heapTotal": 155262976,
+        "heapUsed": 19389096,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 217604096,
+        "heapTotal": 155262976,
+        "heapUsed": 20369936,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 217604096,
+      "sampledHeapPeak": 20369512,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 2.8535999999949127,
+      "meanMs": 0.0026057999999247843,
+      "p50Ms": 0.002499999995052349,
+      "p95Ms": 0.0044000000052619725,
+      "p99Ms": 0.010699999998905696,
+      "opsPerSecond": 350434.5388287717,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 216788992,
+        "heapTotal": 155000832,
+        "heapUsed": 19393584,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 216817664,
+        "heapTotal": 155000832,
+        "heapUsed": 20370576,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 216788992,
+      "sampledHeapPeak": 20370152,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 1000,
+      "wallMs": 3.0284000000028755,
+      "meanMs": 0.002771899999876041,
+      "p50Ms": 0.002300000000104774,
+      "p95Ms": 0.005000000004656613,
+      "p99Ms": 0.010500000003958121,
+      "opsPerSecond": 330207.37022819,
+      "cpu": {
+        "user": 0,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 0,
+      "before": {
+        "rss": 217309184,
+        "heapTotal": 155525120,
+        "heapUsed": 19450888,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "after": {
+        "rss": 217309184,
+        "heapTotal": 155525120,
+        "heapUsed": 20427880,
+        "external": 8853967,
+        "arrayBuffers": 36947
+      },
+      "sampledRssPeak": 217309184,
+      "sampledHeapPeak": 20427456,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 1,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 35.68379999999888,
+      "meanMs": 0.003314199999967241,
+      "p50Ms": 0.002899999999499414,
+      "p95Ms": 0.0054000000018277206,
+      "p99Ms": 0.009500000000116415,
+      "opsPerSecond": 280239.21219153545,
+      "cpu": {
+        "user": 31000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 86.874155779376,
+      "before": {
+        "rss": 217350144,
+        "heapTotal": 155262976,
+        "heapUsed": 19512400,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217182208,
+        "heapTotal": 155758592,
+        "heapUsed": 30506360,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 217534464,
+      "sampledHeapPeak": 30505984,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 2,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 29.48689999999624,
+      "meanMs": 0.002701339999949414,
+      "p50Ms": 0.002300000000104774,
+      "p95Ms": 0.004300000000512227,
+      "p99Ms": 0.00819999999657739,
+      "opsPerSecond": 339133.6491798485,
+      "cpu": {
+        "user": 15000,
+        "system": 16000
+      },
+      "cpuPercentOfOneCore": 105.13143124575303,
+      "before": {
+        "rss": 217120768,
+        "heapTotal": 155262976,
+        "heapUsed": 19521552,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217382912,
+        "heapTotal": 155496448,
+        "heapUsed": 30941184,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 217382912,
+      "sampledHeapPeak": 30940808,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    },
+    {
+      "run": 3,
+      "workload": "mixed",
+      "size": 10000,
+      "count": 10000,
+      "wallMs": 28.25409999999829,
+      "meanMs": 0.0025902900000030057,
+      "p50Ms": 0.002300000000104774,
+      "p95Ms": 0.004199999995762482,
+      "p99Ms": 0.00789999999688007,
+      "opsPerSecond": 353930.93391757674,
+      "cpu": {
+        "user": 47000,
+        "system": 0
+      },
+      "cpuPercentOfOneCore": 166.3475389412611,
+      "before": {
+        "rss": 217186304,
+        "heapTotal": 155787264,
+        "heapUsed": 19522248,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "after": {
+        "rss": 217313280,
+        "heapTotal": 156020736,
+        "heapUsed": 30648296,
+        "external": 8925967,
+        "arrayBuffers": 108947
+      },
+      "sampledRssPeak": 218267648,
+      "sampledHeapPeak": 30647920,
+      "failures": 0,
+      "failureRate": 0,
+      "inventoryCorrect": true
+    }
+  ]
+}

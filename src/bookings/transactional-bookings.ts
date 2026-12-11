@@ -20,6 +20,10 @@ export class TransactionalBookings {
     this.nextId = nextId
   }
 
+  mine(): Promise<Booking[]> {
+    return this.repository.bookingsFor(this.userId)
+  }
+
   async cancel(bookingId: string): Promise<Booking> {
     return this.repository.withBookingTransaction(async transaction => {
       const reference = await transaction.findBooking(bookingId)
@@ -44,9 +48,9 @@ export class TransactionalBookings {
       const totalPrice = purchaseTotal(event, tickets, bookedAt)
       const booking: Booking = Object.freeze({
         id: this.nextId(), eventId, userId: this.userId, tickets, totalPrice, bookedAt, status: 'confirmed',
-    })
+      })
       await transaction.persist({ ...event, seats: event.seats - tickets }, booking)
       return booking
-      })
+    })
   }
 }

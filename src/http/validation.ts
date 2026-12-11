@@ -103,3 +103,8 @@ export function searchFilter(query: Record<string, unknown>): EventFilter {
 export function noQuery(query: Record<string, unknown>): void {
   keys(query, [])
 }
+
+export function optionalEmptyBody(request: Request): void {
+  if (request.body !== undefined || request.headers['transfer-encoding'] ||
+      Number(request.headers['content-length'] ?? 0) > 0) body(request, [])
+}

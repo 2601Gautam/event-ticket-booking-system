@@ -22,6 +22,12 @@ const domainStatuses: Record<EngineErrorCode, number> = {
   DUPLICATE_EVENT_CODE: 409, DUPLICATE_ID: 409,
 }
 
+function databaseUnavailable(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null || !('code' in error) || typeof error.code !== 'string') return false
+  return /^08[0-9A-Z]{3}$/.test(error.code) ||
+    ['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', '57P01', '57P02', '57P03', '53300'].includes(error.code)
+}
+
 export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler {
   return (error: unknown, _request, response, next) => {
     if (response.headersSent) { next(error); return }
@@ -37,7 +43,9 @@ export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler
         failure = new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Unsupported JSON encoding')
       } else {
         log(error)
-        failure = new HttpError(500, 'INTERNAL_ERROR', 'An unexpected error occurred')
+        failure = databaseUnavailable(error)
+          ? new HttpError(503, 'DATABASE_UNAVAILABLE', 'Database temporarily unavailable')
+          : new HttpError(500, 'INTERNAL_ERROR', 'An unexpected error occurred')
       }
     }
     response.status(failure.status).json({ error: { code: failure.code, message: failure.message } })

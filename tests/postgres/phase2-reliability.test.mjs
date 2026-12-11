@@ -21,7 +21,7 @@ async function unusedPort() {
   return port
 }
 
-async function startApi(t, url) {
+async function startApi(url, stops) {
   const port = await unusedPort()
   const child = spawn(process.execPath, ['src/http/server.ts'], {
     env: { ...process.env, NODE_ENV: 'test', DATABASE_URL: url, API_PORT: String(port), API_ACTOR_ID: owner },
@@ -32,7 +32,7 @@ async function startApi(t, url) {
     if (child.exitCode === null && child.signalCode === null) child.kill()
     await exited
   }
-  t.after(stop)
+  stops.push(stop)
   let output = ''
   child.stderr.on('data', data => { output += data })
   await new Promise((resolve, reject) => {
@@ -53,11 +53,15 @@ async function startApi(t, url) {
 }
 
 test('inventory and booking history persist through two fresh API processes', { skip: !adminUrl }, async t => {
+  const stops = []
+  t.after(async () => {
+    for (const stop of stops) await stop()
+  })
   const pool = await isolatedDatabase(t)
   await migrate(pool)
   const store = new PostgresStore(pool)
   await store.createUser({ id: owner, email: 'owner@example.test' })
-  const first = await startApi(t, pool.options.connectionString)
+  const first = await startApi(pool.options.connectionString, stops)
   const event = (await first.api.post('/api/events').send({
     ...eventBody, startsAt: '2099-01-01T00:00:00Z',
   }).expect(201)).body.data
@@ -67,7 +71,7 @@ test('inventory and booking history persist through two fresh API processes', { 
   assert.equal((await first.api.get('/api/events').expect(200)).body.data[0].seats, 0)
   await first.stop()
 
-  const second = await startApi(t, pool.options.connectionString)
+  const second = await startApi(pool.options.connectionString, stops)
   assert.deepEqual((await second.api.get('/api/bookings/me').expect(200)).body.data, [booked])
   assert.equal((await second.api.get('/api/events').expect(200)).body.data[0].seats, 0)
   await second.api.post(path + '/add-seats').send({ seats: 2 }).expect(200)
@@ -75,9 +79,10 @@ test('inventory and booking history persist through two fresh API processes', { 
   assert.deepEqual(cancelled, { ...booked, status: 'cancelled' })
   await second.stop()
 
-  const third = await startApi(t, pool.options.connectionString)
+  const third = await startApi(pool.options.connectionString, stops)
   assert.deepEqual((await third.api.get('/api/bookings/me').expect(200)).body.data, [cancelled])
   assert.equal((await third.api.get('/api/events').expect(200)).body.data[0].seats, 5)
+  await third.stop()
 })
 
 test('invalid inventory requests and empty searches never mutate persisted events', { skip: !adminUrl }, async t => {

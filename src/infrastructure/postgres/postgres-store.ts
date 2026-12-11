@@ -1,0 +1,144 @@
+import type { Pool, PoolClient } from 'pg'
+import type { Event } from '../../events/event.ts'
+import type { EventRepository } from '../../events/event-repository.ts'
+import type { Booking } from '../../bookings/booking.ts'
+import type { BookingRepository } from '../../bookings/booking-repository.ts'
+import { EngineError } from '../../shared/engine-error.ts'
+import { inTransaction } from './transaction.ts'
+
+type AsyncRepository<T> = {
+  [K in keyof T]: T[K] extends (...args: infer Args) => infer Result
+    ? (...args: Args) => Promise<Result>
+    : never
+}
+
+type User = Readonly<{ id: string; email: string }>
+type EventRow = Omit<Event, 'startsAt' | 'price' | 'seats'> & {
+  starts_at: Date; price: string; seats: string
+}
+type BookingRow = {
+  id: string; event_id: string; user_id: string; tickets: string
+  total_price: string; booked_at: Date; status: Booking['status']
+}
+
+function safeInteger(value: string): number {
+  const parsed = Number(value)
+  if (!Number.isSafeInteger(parsed)) throw new RangeError('PostgreSQL integer exceeds the supported range')
+  return parsed
+}
+
+function eventFromRow(row: EventRow): Event {
+  return Object.freeze({
+    id: row.id, code: row.code, name: row.name, venue: row.venue, category: row.category,
+    startsAt: row.starts_at.getTime(), price: safeInteger(row.price), seats: safeInteger(row.seats),
+  })
+}
+
+function bookingFromRow(row: BookingRow): Booking {
+  return Object.freeze({
+    id: row.id, eventId: row.event_id, userId: row.user_id, tickets: safeInteger(row.tickets),
+    totalPrice: safeInteger(row.total_price), bookedAt: row.booked_at.getTime(), status: row.status,
+  })
+}
+
+async function countConfirmed(db: Pool | PoolClient, id: string): Promise<number> {
+  const { rows } = await db.query<{ tickets: string }>(
+    "SELECT COALESCE(sum(tickets), 0) AS tickets FROM bookings WHERE event_id = $1 AND status = 'confirmed'", [id],
+  )
+  return safeInteger(rows[0].tickets)
+}
+
+export class PostgresStore implements AsyncRepository<EventRepository & BookingRepository> {
+  private readonly pool: Pool
+
+  constructor(pool: Pool) {
+    this.pool = pool
+  }
+
+  async createUser(user: User): Promise<void> {
+    await this.pool.query('INSERT INTO users (id, email) VALUES ($1, $2)', [user.id, user.email])
+  }
+
+  async findUser(id: string): Promise<User | undefined> {
+    const { rows } = await this.pool.query<User>('SELECT id, email FROM users WHERE id = $1', [id])
+    return rows[0] && Object.freeze(rows[0])
+  }
+
+  async all(): Promise<Event[]> {
+    const { rows } = await this.pool.query<EventRow>('SELECT * FROM events WHERE deleted_at IS NULL ORDER BY starts_at, id')
+    return rows.map(eventFromRow)
+  }
+
+  async findEvent(id: string): Promise<Event | undefined> {
+    const { rows } = await this.pool.query<EventRow>('SELECT * FROM events WHERE id = $1 AND deleted_at IS NULL', [id])
+    return rows[0] && eventFromRow(rows[0])
+  }
+
+  async save(event: Event): Promise<void> {
+    try {
+      const result = await this.pool.query(`INSERT INTO events
+        (id, code, code_key, name, venue, category, starts_at, price, seats)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        ON CONFLICT (id) DO UPDATE SET code = excluded.code, code_key = excluded.code_key,
+          name = excluded.name, venue = excluded.venue, category = excluded.category,
+          starts_at = excluded.starts_at, price = excluded.price, seats = excluded.seats
+        WHERE events.deleted_at IS NULL`,
+      [event.id, event.code, event.code.trim().toLowerCase(), event.name, event.venue, event.category,
+        new Date(event.startsAt), event.price, event.seats])
+      if (result.rowCount === 0) throw new EngineError('EVENT_NOT_FOUND', 'Event was deleted')
+    } catch (error) {
+      if (typeof error === 'object' && error !== null && 'constraint' in error &&
+          error.constraint === 'events_active_code_key') {
+        throw new EngineError('DUPLICATE_EVENT_CODE', 'Duplicate code')
+      }
+      throw error
+    }
+  }
+
+  async remove(id: string): Promise<void> {
+    await inTransaction(this.pool, async client => {
+      const locked = await client.query('SELECT id FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [id])
+      if (!locked.rowCount) return
+      if (await countConfirmed(client, id) > 0) {
+        throw new EngineError('EVENT_HAS_BOOKINGS', 'Event has confirmed bookings')
+      }
+      await client.query('UPDATE events SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1', [id])
+    })
+  }
+
+  confirmedTickets(id: string): Promise<number> {
+    return countConfirmed(this.pool, id)
+  }
+
+  async bookingsFor(id: string): Promise<Booking[]> {
+    const { rows } = await this.pool.query<BookingRow>(
+      'SELECT * FROM bookings WHERE user_id = $1 ORDER BY booked_at, id', [id],
+    )
+    return rows.map(bookingFromRow)
+  }
+
+  async findBooking(id: string): Promise<Booking | undefined> {
+    const { rows } = await this.pool.query<BookingRow>('SELECT * FROM bookings WHERE id = $1', [id])
+    return rows[0] && bookingFromRow(rows[0])
+  }
+
+  async commitBooking(event: Event, booking: Booking): Promise<void> {
+    if (event.id !== booking.eventId) throw new EngineError('INVALID_INPUT', 'Booking event does not match')
+    await inTransaction(this.pool, async client => {
+      const seats = await client.query(
+        'UPDATE events SET seats = $2 WHERE id = $1 AND deleted_at IS NULL', [event.id, event.seats],
+      )
+      if (!seats.rowCount) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
+      if (booking.status === 'confirmed') {
+        await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
+          VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
+        [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
+      } else {
+        const cancelled = await client.query(`UPDATE bookings SET status = 'cancelled'
+          WHERE id = $1 AND event_id = $2 AND user_id = $3 AND status = 'confirmed'`,
+        [booking.id, booking.eventId, booking.userId])
+        if (!cancelled.rowCount) throw new EngineError('BOOKING_CANCELLED', 'Booking is not cancellable')
+      }
+    })
+  }
+}

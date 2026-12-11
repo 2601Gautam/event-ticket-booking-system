@@ -14,7 +14,7 @@ type BookingOperations = Pick<TransactionalBookings, 'book' | 'mine' | 'cancel'>
 interface ApiServices {
   events: Pick<TransactionalEvents, 'create' | 'upcoming' | 'update' | 'delete' | 'addSeats'>
   bookings: (response: Response) => BookingOperations
-  security?: { authRoutes: RequestHandler; authenticate: RequestHandler; beforeJson?: RequestHandler[] }
+  security: { authRoutes: RequestHandler; authenticate: RequestHandler; beforeJson?: RequestHandler[] } | null
   logError?: (error: unknown) => void
 }
 

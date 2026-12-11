@@ -1,17 +1,25 @@
-# Phase 2 REST API
+# Phase 3 REST API
 
 ## Run locally
 
-Follow [PostgreSQL setup](POSTGRESQL.md), including `npm ci` and `npm run db:migrate`. Provision a development user in the local database:
+Follow [PostgreSQL setup](POSTGRESQL.md). Apply both Prisma migrations with `npm run db:migrate`. Set `JWT_SIGNING_KEY` to a cryptographically random base64url value of at least 32 decoded bytes. Generate it in your local secret store. Keep it out of Git, command arguments, reports, and application logs. Start the loopback server with `npm start` and optionally set `API_PORT` or a comma-separated `CORS_ORIGINS` allowlist.
 
-```sql
-INSERT INTO users (id, email)
-VALUES ('20000000-0000-4000-8000-000000000001', 'dev@example.test');
-```
+Use `POST /api/auth/register` for a customer account. For an administrator, run `npm run auth:provision-admin` with `DIRECT_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` supplied through the operator environment. It creates a new account and refuses an existing email. Clear the provisioning password from that environment after use. Never supply the operator URL or provisioning password to the runtime service. Phase 2 fixture users keep booking history and cannot log in without credential enrollment.
 
-Set `API_ACTOR_ID` to that UUID and optionally set `API_PORT` in `.env`. Run `npm start`. The server listens on `127.0.0.1:3000` by default and refuses to start with `NODE_ENV=production`. On SIGINT or SIGTERM, the server stops accepting connections, drains active HTTP requests, and closes its connection pool.
+## Authentication and authorization
 
-The server uses the configured actor for purchase, history and cancellation. There are no request fields, headers or query parameters that select an actor or assign administrator privileges. Integration tests construct separate application instances with known fixture actors. Local management routes are available to the local caller until Phase 3 introduces authentication and admin authorization.
+| Route | Input | Success |
+|---|---|---|
+| `POST /api/auth/register` | JSON `email` and `password` | `201` with public account fields |
+| `POST /api/auth/login` | JSON `email` and `password` | `200` with `accessToken`, `tokenType`, and `expiresIn` |
+
+Emails are trimmed, lowercased and unique. Passwords need at least 12 characters and at most 256 UTF-8 bytes. Login uses one generic error for unknown accounts and incorrect passwords. Duplicate registration returns `409`. This makes registration email availability observable, subject to rate limits.
+
+Send access tokens via `Authorization: Bearer <token>` over HTTPS outside loopback. Tokens expire after 15 minutes. Signature, algorithm, issuer, audience, issue time, expiry and subject are checked. Authorization loads the current database role on each protected request. Replacing the signing key invalidates previously issued tokens. There is no refresh endpoint. Keep access tokens in client memory and exclude authorization headers and password bodies from proxy logs.
+
+Every event and booking route requires authentication. Both roles can browse, search, book and access their own booking history. Only ADMIN can create, edit, archive and add seats. Only the original owner can cancel a booking, including when the caller is ADMIN. `401` denotes missing or invalid authentication and `403` denotes insufficient privileges or an ownership failure.
+
+The server sends security headers and allows only configured cross-origin clients. Registration and login share a limit of 10 requests per source IP per 15 minutes and 60 total per process per minute. Excess attempts return `429` with `Retry-After`. Forwarded IP headers are ignored. Behind a shared proxy, clients share the proxy's bucket until a trusted-proxy policy is configured. These local limits reset on restart and are per process.
 
 ## Endpoints
 
@@ -44,11 +52,13 @@ Success bodies wrap the record or array in `data`. Errors return:
 ```
 
 - `400` for malformed JSON, invalid fields, IDs, or search parameters.
-- `403` for cancellation by another actor.
+- `401` for missing or invalid authentication and rejected login credentials.
+- `403` for insufficient role, disallowed origin or cancellation by another actor.
 - `404` for missing resources or routes.
 - `409` for duplicate codes, insufficient seats, started events, repeat cancellation, or deletion blocked by confirmed bookings.
 - `413` for bodies above the JSON limit and `415` for unsupported request media or encoding.
 - `503` with `DATABASE_UNAVAILABLE` for database connectivity failures or `DATABASE_BUSY` for database statement and lock timeouts.
+- `429` for excessive authentication requests.
 - `500` for other unexpected errors. Server logs retain the diagnostic detail.
 
 Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The suite uses Supertest for HTTP calls and disposes of each case's isolated database.

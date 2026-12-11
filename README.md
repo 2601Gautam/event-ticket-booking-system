@@ -7,9 +7,9 @@ An event catalog and booking engine with two execution paths. Phase 1 is a singl
 1. Install Node.js 24 or later and Docker with Compose. Run `npm ci`.
 2. Copy `.env.example` to `.env` and supply separate local passwords and connection URLs.
 3. Start the development database with `docker compose up -d --wait postgres`. Run `npm run db:migrate`.
-4. Provision a development user and set `API_ACTOR_ID` as described in the [API startup guide](API.md). Run `npm start`.
+4. Set `JWT_SIGNING_KEY` as described in the [API startup guide](API.md). Run `npm start`, then register a user or provision an administrator.
 
-The API listens only on loopback and uses the configured development user. Authentication, admin authorization, and the frontend remain later-phase acceptance items. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
+The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. The frontend remains a later-phase acceptance item. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
 For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
@@ -27,7 +27,7 @@ See [cumulative results](PERFORMANCE.md), the [Phase 2 comparison, charts, and r
 
 ## My AI Usage
 
-I used OpenAI Codex for assessment review, architecture design, test-first implementation, code review, migration and repository development, REST integration, Neon configuration verification, benchmarking, and release preparation. Codex wrote and ran tests and benchmark scripts and used the measured PostgreSQL and Docker output in the reports.
+I used OpenAI Codex for Phase 3 security design, authentication and authorization tests, and implementation. I also used it for assessment review, architecture design, test-first implementation, code review, migration and repository development, REST integration, Neon configuration verification, benchmarking, and release preparation. Codex wrote and ran tests and benchmark scripts and used the measured PostgreSQL and Docker output in the reports.
 
 The main benefit was the shorter feedback loop between a failing test, a verified fix, and a reviewable commit. Phase 1 event-management work grouped several behaviors into shared red–green cycles. Later work used separate failing-test and fix commits where applicable. Benchmark smoke runs exposed missing instrumentation and were excluded from the baseline after the harness was corrected. I approved the Phase 1 design and requested the follow-up architecture and database work.
 

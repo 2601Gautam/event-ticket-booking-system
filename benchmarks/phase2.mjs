@@ -11,7 +11,7 @@ import { MemoryStore } from '../memory-store.ts'
 import { TransactionalEvents } from '../src/events/transactional-events.ts'
 import { TransactionalBookings } from '../src/bookings/transactional-bookings.ts'
 import { PostgresStore } from '../src/infrastructure/postgres/postgres-store.ts'
-import { createLocalApi } from '../src/http/local-api.ts'
+import { createLocalApi } from './phase2-api.ts'
 import { localWorkloadUrl } from '../src/infrastructure/postgres/database-target.ts'
 
 const adminUrl = localWorkloadUrl(process.env, 'PG_BENCH_ADMIN_URL')

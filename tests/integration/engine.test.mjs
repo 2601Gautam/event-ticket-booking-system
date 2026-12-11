@@ -27,3 +27,18 @@ test('composition rejects an empty user with a stable error code', () => {
   assert.throws(() => createEngine({ userId: ' ' }),
     error => error instanceof EngineError && error.code === 'INVALID_INPUT')
 })
+
+test('repeated injected IDs cannot overwrite existing events or purchases', () => {
+  const { events, bookings } = createEngine({
+    userId: 'owner', clock: () => 0,
+    nextEventId: () => 'event', nextBookingId: () => 'booking',
+  })
+  const event = events.create({
+    code: 'A', name: 'Show', venue: 'Hall', category: 'Music', startsAt: 100, price: 100, seats: 2,
+  })
+  assert.throws(() => events.create({ ...event, code: 'B' }), { code: 'DUPLICATE_ID' })
+  const first = bookings.book(event.id, 1)
+  assert.throws(() => bookings.book(event.id, 1), { code: 'DUPLICATE_ID' })
+  assert.equal(events.upcoming()[0].seats, 1)
+  assert.deepEqual(bookings.mine(), [first])
+})

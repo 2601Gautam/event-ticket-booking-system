@@ -68,7 +68,15 @@ async function journey(device,profile,run,profiling=false){
           const start=performance.now()
           const observer=new MutationObserver(check)
           observer.observe(document.body,{subtree:true,childList:true,attributes:true})
-          function check(){if(document.querySelector(selector)){observer.disconnect();requestAnimationFrame(()=>resolve(performance.now()-start))}}
+          function check(){if(document.querySelector(selector)){observer.disconnect();requestAnimationFrame(()=>{
+            const end=performance.now()
+            if(selector==='.lead h2'){
+              const resource=performance.getEntriesByType('resource').findLast(r=>new URL(r.name).pathname==='/api/events')
+              if(!resource) throw Error('Missing catalog resource timing')
+              window.qaListing={apiToFrameMs:end-resource.startTime,responseToFrameMs:end-resource.responseEnd}
+            }
+            resolve(end-start)
+          })}}
           check()
         },{capture:true,once:true}))
       },{selector})
@@ -82,7 +90,7 @@ async function journey(device,profile,run,profiling=false){
     await page.getByRole('link',{name:'Session 08',exact:true}).click()
     const booking=await timing('Book tickets','.purchase [role=status]')
     await page.getByText('Booking confirmed',{exact:true}).waitFor()
-    const metrics=await page.evaluate(()=>({events:window.qaEvents,commits:window.qaCommits}))
+    const metrics=await page.evaluate(()=>({listing:window.qaListing,events:window.qaEvents,commits:window.qaCommits}))
     const heap=await cdp.send('Runtime.getHeapUsage')
     // Restore inventory through the real application after the timed interval.
     await page.locator('main').getByRole('link',{name:'My bookings'}).click()
@@ -122,8 +130,8 @@ try{
   }
   await stopServer()
   // Separate profiling renderer. It never enters the shipping bundle or Lighthouse timing.
-  await build({resolve:{alias:[{find:'react-dom/client',replacement:'react-dom/profiling'}]},build:{outDir:'dist/profile'}})
-  server=await serve('dist/profile')
+  await build({resolve:{alias:[{find:'react-dom/client',replacement:'react-dom/profiling'}]},build:{outDir:'dist-qa-profile'}})
+  server=await serve('dist-qa-profile')
   const renders=[]
   for(const [device,profile] of Object.entries(profiles)) for(let i=1;i<=3;i++){
     const row=await journey(device,profile,i,true)

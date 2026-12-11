@@ -119,12 +119,13 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   }
 
   async findBooking(id: string): Promise<Booking | undefined> {
-    const { rows } = await this.pool.query<BookingRow>('SELECT * FROM bookings WHERE id = $1', [id])
-    return rows[0] && bookingFromRow(rows[0])
+    return readBooking(this.pool, id)
   }
 
   withBookingTransaction<T>(operation: (transaction: BookingTransaction) => Promise<T>): Promise<T> {
     return inTransaction(this.pool, client => operation({
+      findBooking: id => readBooking(client, id),
+      lockBooking: id => readBooking(client, id, true),
       lockEvent: id => lockEvent(client, id),
       persist: (event, booking) => writeBooking(client, event, booking),
     }))
@@ -147,6 +148,13 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   }
 }
 
+async function readBooking(db: Pool | PoolClient, id: string, lock = false): Promise<Booking | undefined> {
+  const { rows } = await db.query<BookingRow>(
+    'SELECT * FROM bookings WHERE id = $1' + (lock ? ' FOR UPDATE' : ''), [id],
+  )
+  return rows[0] && bookingFromRow(rows[0])
+}
+
 async function lockEvent(client: PoolClient, id: string): Promise<Event | undefined> {
   const { rows } = await client.query<EventRow>(
     'SELECT * FROM events WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [id],
@@ -157,9 +165,17 @@ async function lockEvent(client: PoolClient, id: string): Promise<Event | undefi
 async function writeBooking(client: PoolClient, event: Event, booking: Booking): Promise<void> {
   await client.query('UPDATE events SET seats = $2 WHERE id = $1', [event.id, event.seats])
   if (booking.status === 'confirmed') {
-    await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
-      VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
-    [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
+    try {
+      await client.query(`INSERT INTO bookings (id, event_id, user_id, tickets, total_price, booked_at, status)
+        VALUES ($1, $2, $3, $4, $5, $6, 'confirmed')`,
+      [booking.id, booking.eventId, booking.userId, booking.tickets, booking.totalPrice, new Date(booking.bookedAt)])
+    } catch (error) {
+      if (typeof error === 'object' && error !== null && 'constraint' in error &&
+          error.constraint === 'bookings_pkey') {
+        throw new EngineError('DUPLICATE_ID', 'Booking ID already exists')
+      }
+      throw error
+    }
   } else {
     const cancelled = await client.query(`UPDATE bookings SET status = 'cancelled'
       WHERE id = $1 AND event_id = $2 AND user_id = $3 AND tickets = $4 AND status = 'confirmed'`,

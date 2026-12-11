@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
-import { purchaseTotal } from './booking.ts'
+import { cancelPurchase, purchaseTotal, requireCancellationOwner } from './booking.ts'
 import type { Booking } from './booking.ts'
 import type { TransactionalBookingRepository } from './transactional-booking-repository.ts'
 
@@ -18,6 +18,22 @@ export class TransactionalBookings {
     this.userId = userId
     this.clock = clock
     this.nextId = nextId
+  }
+
+  async cancel(bookingId: string): Promise<Booking> {
+    return this.repository.withBookingTransaction(async transaction => {
+      const reference = await transaction.findBooking(bookingId)
+      if (!reference) throw new EngineError('BOOKING_NOT_FOUND', 'Unknown booking')
+      requireCancellationOwner(reference, this.userId)
+      const event = await transaction.lockEvent(reference.eventId)
+      if (!event) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
+      const booking = await transaction.lockBooking(bookingId)
+      if (!booking) throw new EngineError('BOOKING_NOT_FOUND', 'Unknown booking')
+      requireCancellationOwner(booking, this.userId)
+      const change = cancelPurchase(event, booking, this.clock())
+      await transaction.persist(change.event, change.booking)
+      return change.booking
+    })
   }
 
   async book(eventId: string, tickets: number): Promise<Booking> {

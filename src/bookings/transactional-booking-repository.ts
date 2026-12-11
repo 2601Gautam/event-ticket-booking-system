@@ -3,6 +3,8 @@ import type { Booking } from './booking.ts'
 
 // Persist only a transition derived from the event locked in this transaction.
 export interface BookingTransaction {
+  findBooking(id: string): Promise<Booking | undefined>
+  lockBooking(id: string): Promise<Booking | undefined>
   lockEvent(id: string): Promise<Event | undefined>
   persist(event: Event, booking: Booking): Promise<void>
 }

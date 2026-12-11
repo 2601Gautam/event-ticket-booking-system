@@ -10,5 +10,18 @@ export function createPool(env: NodeJS.ProcessEnv = process.env): pg.Pool {
   if (!/^\d+$/.test(size) || max < 1 || max > 100) {
     throw new Error('PG_POOL_MAX must be an integer between 1 and 100')
   }
-  return new pg.Pool({ connectionString, max, connectionTimeoutMillis: 5000, idleTimeoutMillis: 30000 })
+  return new pg.Pool({
+    connectionString, max, connectionTimeoutMillis: 5000, idleTimeoutMillis: 30000,
+    lock_timeout: timeout(env, 'PG_LOCK_TIMEOUT_MS', 2000),
+    statement_timeout: timeout(env, 'PG_STATEMENT_TIMEOUT_MS', 15000),
+  })
+}
+
+function timeout(env: NodeJS.ProcessEnv, key: string, fallback: number): number {
+  const value = env[key] ?? String(fallback)
+  const milliseconds = Number(value)
+  if (!/^\d+$/.test(value) || milliseconds < 1 || milliseconds > 2147483647) {
+    throw new Error(key + ' must be a positive PostgreSQL timeout in milliseconds')
+  }
+  return milliseconds
 }

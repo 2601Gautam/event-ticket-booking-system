@@ -28,6 +28,11 @@ function databaseUnavailable(error: unknown): boolean {
     ['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', '57P01', '57P02', '57P03', '53300'].includes(error.code)
 }
 
+function databaseBusy(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error &&
+    (error.code === '55P03' || error.code === '57014')
+}
+
 export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler {
   return (error: unknown, _request, response, next) => {
     if (response.headersSent) { next(error); return }
@@ -41,6 +46,9 @@ export function errorHandler(log: (error: unknown) => void): ErrorRequestHandler
       else if (kind === 'entity.parse.failed') failure = new HttpError(400, 'INVALID_JSON', 'Malformed JSON body')
       else if (kind === 'charset.unsupported' || kind === 'encoding.unsupported') {
         failure = new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Unsupported JSON encoding')
+      } else if (databaseBusy(error)) {
+        log(error)
+        failure = new HttpError(503, 'DATABASE_BUSY', 'Database operation timed out')
       } else {
         log(error)
         failure = databaseUnavailable(error)

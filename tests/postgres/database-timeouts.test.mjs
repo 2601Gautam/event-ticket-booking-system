@@ -9,13 +9,14 @@ import { PostgresStore } from '../../src/infrastructure/postgres/postgres-store.
 import { createLocalApi } from '../../src/http/local-api.ts'
 
 test('a blocked purchase times out, rolls back and releases its pooled connection', { skip: !adminUrl }, async t => {
+  let constrainedPool
+  t.after(() => constrainedPool?.end())
   const { api, pool, store } = await apiFixture(t)
   const event = (await api.post('/api/events').send(eventBody).expect(201)).body.data
-  const constrainedPool = createPool({
+  constrainedPool = createPool({
     DATABASE_URL: pool.options.connectionString, PG_POOL_MAX: '1',
     PG_LOCK_TIMEOUT_MS: '100', PG_STATEMENT_TIMEOUT_MS: '5000',
   })
-  t.after(() => constrainedPool.end())
   const settings = await constrainedPool.query(`SELECT current_setting('lock_timeout') AS lock,
     current_setting('statement_timeout') AS statement`)
   assert.deepEqual(settings.rows[0], { lock: '100ms', statement: '5s' })

@@ -75,3 +75,19 @@ test('rejects seat additions that would prevent a future cancellation', () => {
   bookings.cancel(purchase.id)
   assert.equal(events.upcoming()[0].seats, 4)
 })
+
+test('search defaults to upcoming events and supports one-sided bounds', () => {
+  const { events, event } = setup()
+  const later = events.create({ ...event, code: 'LATER', startsAt: 2000, price: 800 })
+  events.create({ ...event, code: 'STARTED', startsAt: 0 })
+  assert.deepEqual(events.search(), [event, later])
+  assert.deepEqual(events.search({ from: 1500 }), [later])
+  assert.deepEqual(events.search({ maxPrice: 500 }), [event])
+})
+
+test('rejects non-text event details and a fractional timestamp before saving', () => {
+  const { events, event } = setup()
+  assert.throws(() => events.update(event.id, { name: null }), /Invalid name/)
+  assert.throws(() => events.update(event.id, { startsAt: 1000.5 }), /Invalid startsAt/)
+  assert.deepEqual(events.upcoming(), [event])
+})

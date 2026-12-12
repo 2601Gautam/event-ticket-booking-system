@@ -97,3 +97,5 @@ The Docker campaign measured 123 trials and 146,459 requests with zero unexpecte
 [Phase 7 benchmark readiness and preserved no-cache results](PHASE7-BENCHMARK.md)
 
 [Phase 7 engineering review and scaling implications](PHASE7-REVIEW.md)
+
+[Managed Upstash experiment and correctness evidence](PHASE7-UPSTASH-EXPERIMENT.md)

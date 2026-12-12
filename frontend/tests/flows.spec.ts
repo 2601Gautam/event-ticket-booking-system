@@ -1,6 +1,7 @@
 import { expect,test } from '@playwright/test'
 import {inspect} from '../qa/screen'
 import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 
 async function signIn(page:import('@playwright/test').Page,email:string,password:string,returnToDetail=false) {
   await page.goto('/login')
@@ -31,7 +32,20 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByLabel('Start time').fill('19:30')
   const imageUrl='https://images.example.test/event.webp'
   await page.route(imageUrl,route=>route.fulfill({path:'public/images/venue-640.webp',contentType:'image/webp'}))
-  await page.getByLabel('Image URL (optional)').fill(imageUrl)
+  if(width===390){
+    const drop=page.getByRole('group',{name:'Image upload'})
+    const transfer=await page.evaluateHandle(bytes=>{
+      const data=new DataTransfer()
+      data.items.add(new File([Uint8Array.from(bytes)],'event.webp',{type:'image/webp'}))
+      return data
+    },Array.from(await readFile('public/images/venue-640.webp')))
+    await drop.dispatchEvent('drop',{dataTransfer:transfer})
+    await expect(page.getByText('event.webp',{exact:true})).toBeVisible()
+  }else if(width===768){
+    await page.getByLabel('Choose image file').setInputFiles('public/images/venue-640.webp')
+  }else{
+    await page.getByLabel('Image URL (optional)').fill(imageUrl)
+  }
   await expect(page.getByRole('img',{name:'Event image preview'})).toBeVisible()
   await page.getByLabel('Ticket price').fill('24.00')
   await page.getByLabel('Initial seats').fill('2')
@@ -41,7 +55,8 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.screenshot({path:'test-results/admin-'+width+'.png',fullPage:true})
   await page.getByRole('link',{name:'Manage '+event}).click()
   await expect(page.getByLabel('Venue')).toBeVisible()
-  await expect(page.getByLabel('Image URL (optional)')).toHaveValue(imageUrl)
+  if(width===1440) await expect(page.getByLabel('Image URL (optional)')).toHaveValue(imageUrl)
+  else await expect(page.getByRole('img',{name:'Event image preview'})).toHaveAttribute('src',/^blob:/)
   await inspect(page,'edit-event')
   await page.getByLabel('Venue').fill('Assembly Hall')
   await page.getByRole('button',{name:'Save event'}).click()
@@ -73,7 +88,6 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await signIn(page,email,'Browser fixture only')
   const image=page.locator('.lead img')
   await expect(image).toBeVisible()
-  await expect(image).toHaveAttribute('src',imageUrl)
   await expect.poll(()=>image.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await inspect(page,'discovery')
   await page.screenshot({path:'test-results/events-'+width+'.png',fullPage:true})
@@ -83,6 +97,9 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByRole('button',{name:'Search',exact:true}).click()
   await page.getByRole('link',{name:event,exact:true}).click()
   await expect(page.getByText('3 tickets available')).toBeVisible()
+  const artwork=page.locator('.detail img')
+  await expect(artwork).toHaveAttribute('src',width===1440?imageUrl:/^blob:/)
+  await expect.poll(()=>artwork.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await inspect(page,'detail')
   await page.screenshot({path:'test-results/detail-'+width+'.png',fullPage:true})
   if(width===1440) {

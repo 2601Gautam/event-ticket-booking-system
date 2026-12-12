@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 
 async function signIn(page:import('@playwright/test').Page,email:string,password:string,returnToDetail=false) {
-  await page.goto('/login')
+  if(!returnToDetail) await page.goto('/login')
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password',{exact:true}).fill(password)
   await page.getByRole('button',{name:'Sign in',exact:true}).click()
@@ -12,14 +12,29 @@ async function signIn(page:import('@playwright/test').Page,email:string,password
   else await expect(page.getByRole('heading',{name:'Upcoming events',exact:true})).toBeVisible()
 }
 
-for(const width of [390,768,1440]) test('real booking and admin flow at '+width,async ({page,request})=>{
+for(const width of [390,768,1440,360,1024,1920]) test('real booking and admin flow at '+width,async ({page,request})=>{
   await page.setViewportSize({width,height:900})
+  const imageUrl='https://images.example.test/event.webp'
+  await page.route(imageUrl,route=>route.fulfill({path:'public/images/venue-640.webp',contentType:'image/webp'}))
+  const runtimeErrors:string[]=[]
+  page.on('console',msg=>{
+    if(msg.type()==='error' && !msg.text().startsWith('Failed to load resource:')) runtimeErrors.push('Console error: '+msg.text())
+  })
+  page.on('pageerror',error=>runtimeErrors.push(error.name))
+  page.on('requestfailed',req=>{if(req.failure()?.errorText!=='net::ERR_ABORTED') runtimeErrors.push(req.method()+' '+new URL(req.url()).pathname)})
+  page.on('response',res=>{if(res.status()>=400 && ![401,409].includes(res.status())) runtimeErrors.push(String(res.status())+' '+new URL(res.url()).pathname)})
   const suffix=randomUUID().slice(0,6)
   const event='Printworks Sessions '+suffix
+  await page.goto('/unknown-page')
+  await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible()
+  await inspect(page,'not-found')
   await page.goto('/login')
   await expect(page.getByLabel('Email')).toBeVisible()
   await inspect(page,'login')
   await signIn(page,'admin@example.test','Browser fixture only')
+  await page.goto('/admin/events/no-such-page')
+  await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible()
+  await page.locator('main').getByRole('link',{name:'Manage events'}).click()
   await page.getByRole('link',{name:'Manage events'}).click()
   await page.getByRole('link',{name:'New event'}).click()
   await expect(page.getByLabel('Event name')).toBeVisible()
@@ -30,8 +45,6 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByLabel('Category').fill('Music')
   await page.getByLabel('Event date').fill('2040-01-02')
   await page.getByLabel('Start time').fill('19:30')
-  const imageUrl='https://images.example.test/event.webp'
-  await page.route(imageUrl,route=>route.fulfill({path:'public/images/venue-640.webp',contentType:'image/webp'}))
   if(width===390){
     const drop=page.getByRole('group',{name:'Image upload'})
     const transfer=await page.evaluateHandle(bytes=>{
@@ -41,7 +54,7 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
     },Array.from(await readFile('public/images/venue-640.webp')))
     await drop.dispatchEvent('drop',{dataTransfer:transfer})
     await expect(page.getByText('event.webp',{exact:true})).toBeVisible()
-  }else if(width===768){
+  }else if(width!==1440){
     await page.getByLabel('Choose image file').setInputFiles('public/images/venue-640.webp')
   }else{
     await page.getByLabel('Image URL (optional)').fill(imageUrl)
@@ -86,6 +99,10 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
   await page.getByRole('button',{name:'Create account',exact:true}).click()
   await expect(page.getByText('Account created. Sign in to continue.')).toBeVisible()
   await signIn(page,email,'Browser fixture only')
+  await page.goto('/admin/events')
+  await expect(page.getByRole('heading',{name:'Access restricted'})).toBeVisible()
+  await inspect(page,'restricted')
+  await page.getByRole('link',{name:'Explore events'}).click()
   const image=page.locator('.lead img')
   await expect(image).toBeVisible()
   await expect.poll(()=>image.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
@@ -141,4 +158,5 @@ for(const width of [390,768,1440]) test('real booking and admin flow at '+width,
     await expect(page.getByRole('heading',{name:'Manage events',exact:true})).toBeVisible()
     await expect(page.getByRole('link',{name:'Manage '+event})).toHaveCount(0)
   }
+  expect(runtimeErrors).toEqual([])
 })

@@ -7,7 +7,7 @@ declare global { interface Window { axe:AxeStatic } }
 export async function inspect(page:Page,name:string) {
   if(!process.env.PHASE5_AUDIT) return
   const width=page.viewportSize()!.width
-  const dir='../qa/phase5/screens/'+width
+  const dir=(process.env.UI_AUDIT_DIR ?? '../qa/phase5/screens')+'/'+width
   await mkdir(dir,{recursive:true})
   await page.evaluate(()=>document.fonts.ready.then(()=>undefined))
   await page.screenshot({path:dir+'/'+name+'.png',fullPage:true,animations:'disabled'})

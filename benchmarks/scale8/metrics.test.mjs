@@ -21,3 +21,11 @@ test('per-event invariants and duplicate effects cannot cancel each other out',(
   assert.equal(reconcile([a],2,1).extraPurchases,1)
   assert.equal(reconcile([a],3,0).extraCancellations,1)
 })
+
+test('a benchmark cannot start while the gateway routes to stale or missing workers',async()=>{
+  const {discovered}=await import('./metrics.mjs')
+  assert.equal(discovered(['a','b'],['a','a']),false)
+  assert.equal(discovered(['a','b'],['a','old']),false)
+  assert.equal(discovered(['a','b'],['a','b','old']),false)
+  assert.equal(discovered(['a','b'],['a','b','a']),true)
+})

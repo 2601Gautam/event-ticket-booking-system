@@ -21,3 +21,7 @@ Source commit: cacbf67178f909da3a9794ddbbf72b70fa9a7401
 | 10000 | mixed | 25 | 300 | 3 | 462.41 | 57.00 | 54.71 | 89.58 | 101.86 | 4.27 | 0 | 0 |
 | 10000 | mixed | 50 | 300 | 3 | 543.75 | 87.81 | 86.03 | 123.38 | 142.99 | 4.27 | 0 | 0 |
 | 10000 | mixed | 100 | 300 | 3 | 551.63 | 165.85 | 169.68 | 224.45 | 235.52 | 4.27 | 0 | 0 |
+
+## Fresh regression verification
+
+All 106 tests passed on isolated local PostgreSQL, including 83 backend tests, 3 frontend formatting tests, 10 component tests and 10 production-browser tests. Backend type checking and frontend production build passed. The last-seat and competing-cancellation browser tests passed. [Backend](qa/phase7/backend.txt) · [Browser](qa/phase7/browser.txt) · [Component](qa/phase7/component.txt) · [Formatting](qa/phase7/unit.txt)

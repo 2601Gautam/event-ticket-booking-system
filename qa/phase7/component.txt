@@ -1,0 +1,32 @@
+
+ RUN  v3.2.7 C:/Users/mg932/.codex/worktrees/phase5-frontend/event-engine/frontend
+      Coverage enabled with v8
+
+ ✓ component/session.spec.tsx (2 tests) 151ms
+ ✓ component/detail.spec.tsx (2 tests) 274ms
+ ✓ component/customer.spec.tsx (6 tests) 611ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  15:53:47
+   Duration  25.41s (transform 622ms, setup 0ms, collect 18.98s, tests 1.04s, environment 48.93s, prepare 2.32s)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+---------------|---------|----------|---------|---------|-------------------
+All files      |   57.45 |    73.33 |      72 |   57.45 |
+ app           |   37.37 |    84.61 |   83.33 |   37.37 |
+  main.tsx     |       0 |        0 |       0 |       0 | 1-60
+  session.tsx  |   86.04 |    91.66 |     100 |   86.04 | 43-48
+ features      |   54.33 |    72.95 |   62.96 |   54.33 |
+  admin.tsx    |       0 |        0 |       0 |       0 | 1-119
+  auth.tsx     |   95.65 |    76.31 |     100 |   95.65 | 26-27
+  bookings.tsx |   96.22 |    68.75 |      60 |   96.22 | 22,28
+  detail.tsx   |   63.93 |       60 |      50 |   63.93 | 25-42,55-58
+  events.tsx   |   76.05 |    80.55 |   66.66 |   76.05 | 12-16,60-64,67-73
+ shared        |   88.77 |    71.11 |   82.35 |   88.77 |
+  api.ts       |   81.25 |    71.42 |      80 |   81.25 | 26-28,32-34
+  format.ts    |   86.11 |     62.5 |   83.33 |   86.11 | 10-14
+  ui.tsx       |     100 |      100 |   83.33 |     100 |
+---------------|---------|----------|---------|---------|-------------------

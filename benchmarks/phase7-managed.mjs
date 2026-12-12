@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { openSync, writeSync, closeSync } from 'node:fs'
+import { openSync, writeSync, closeSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { Redis } from '@upstash/redis'
 import { createPool } from '../src/infrastructure/postgres/pool.ts'
@@ -70,19 +70,36 @@ for (const op of ['read','write','invalidate']) {
 }
 const endpoints = new Map()
 const workloads = ['cold-list','warm-list','repeat-search','diverse-search','read-heavy','write-heavy','redis-refusal']
+workloads.push('overlap')
+const previous = process.env.PHASE7_PREVIOUS
+  ? readFileSync(process.env.PHASE7_PREVIOUS,'utf8').trim().split(/\r?\n/).map(JSON.parse)
+  : []
+const selected = process.env.PHASE7_WORKLOADS?.split(',') ?? workloads
+assert.ok(selected.length && selected.every(name=>workloads.includes(name)))
+function overThreshold(row) {
+  const sorted=row.samples.map(sample=>sample.ms).sort((a,b)=>a-b)
+  const percentile=q=>sorted[Math.ceil(sorted.length*q)-1]
+  return percentile(.95)>1800 || percentile(.99)>3000 || row.errors/sorted.length>.01
+}
+const stopped = new Map()
+function recordThreshold(row) {
+  if (overThreshold(row)) stopped.set(row.work, Math.min(row.vu,stopped.get(row.work)??Infinity))
+}
+for (const row of previous.filter(r=>r.samples)) recordThreshold(row)
 let tokens
 const list = '/api/events?limit=8'
 const search = '/api/events/search?limit=8&category=Group0'
 function plan(work, i) {
+  if (work === 'overlap') return i%2===0?'book':list
   if (work === 'repeat-search') return search
   if (work === 'diverse-search') return '/api/events/search?limit=8&venue=Hall'+String(i).padStart(2,'0')
   if ((work === 'read-heavy' && i%8===4) || (work==='write-heavy' && i%4!==2)) return 'book'
   return list
 }
 async function trial(work, vu, rep, enabled) {
-  const count = Math.max(8,vu)
+  const count = Math.max(8,work==='overlap'?2*vu:vu)
   const api = endpoints.get(enabled)
-  const mutate = work === 'read-heavy' || work === 'write-heavy'
+  const mutate = work === 'overlap' || work === 'read-heavy' || work === 'write-heavy'
   fault = false
   if (enabled) await instrumented.invalidate()
   if (mutate) {
@@ -109,8 +126,7 @@ async function trial(work, vu, rep, enabled) {
   const timer=setInterval(samplePool,5)
   const started=performance.now()
   try {
-    await Promise.all(Array.from({length:vu},async()=>{
-      while (next<count) {
+    async function issue() {
         const index=next++, path=plan(work,index), before=acknowledged, start=performance.now()
         let status=0
         try {
@@ -129,6 +145,11 @@ async function trial(work, vu, rep, enabled) {
           }
         } catch {row.errors++}
         row.samples.push({index,book:path==='book',status,ms:performance.now()-start})
+    }
+    await Promise.all(Array.from({length:vu},async()=>{
+      while (next<count) {
+        if (work==='overlap') await Promise.all([issue(),issue()])
+        else await issue()
       }
     }))
   } finally {
@@ -148,6 +169,7 @@ async function trial(work, vu, rep, enabled) {
     await fixture.query('UPDATE events SET seats=$2 WHERE id=$1',[ids[0],baseSeats])
   }
   save(row)
+  recordThreshold(row)
   assert.ok(!row.errors && !row.discrepancy && !row.recordMismatch && !row.stale && commands<4950,'Correctness or quota stop')
   assert.ok(row.elapsedMs/count*vu<15000,'Latency stop')
 }
@@ -162,7 +184,7 @@ try {
     (SELECT count(*)::int FROM events WHERE deleted_at IS NULL AND starts_at>now()) AS upcoming`)
   assert.ok(opsLimit>=200 && pg.connections>=10 && pg.upcoming===0,'Require quiet, empty staging catalog and sufficient limits')
   save({kind:'config',start:new Date().toISOString(),commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-    node:process.version,levels,reps,events:ids.length,opsLimit,pgServerMax:pg.connections,pgPoolMax:5,
+    node:process.version,levels,selected,reps,events:ids.length,opsLimit,pgServerMax:pg.connections,pgPoolMax:5,
     ttlMs:config.ttlMs,timeoutMs:config.timeoutMs,apiLocation:'loopback',stores:['Neon staging','Upstash staging']})
   seeded=true
   await fixture.query('INSERT INTO users(id,email,password_hash) VALUES($1,$2,$3)',[user,prefix+'@example.test',await passwords.hash(randomBytes(30).toString('hex'))])
@@ -188,6 +210,8 @@ try {
   }
   for(const vu of levels) {
     for(const [w,work] of workloads.entries()) {
+      if (!selected.includes(work)) continue
+      if ((stopped.get(work)??Infinity)<vu) { save({kind:'load-stop',work,vu,failedAt:stopped.get(work)}); continue }
       for(let rep=0;rep<reps;rep++) {
         for(const enabled of (rep+w)%2 ? [true,false] : [false,true]) await trial(work,vu,rep,enabled)
       }
@@ -217,5 +241,6 @@ try {
     closeSync(out)
   }
 }
+
 
 

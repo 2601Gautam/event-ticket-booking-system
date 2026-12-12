@@ -78,3 +78,7 @@ The owner selected local Redis only. No managed Redis or Neon tests ran for this
 - [Upstash Redis Free](https://upstash.com/pricing/redis) lists 500,000 monthly commands, 250 MB data and 10 GB bandwidth. Before any future managed test verify the actual plan, remaining allowance and Lua command accounting. With approval for staging, set `APP_ENV=staging`, `AUTH_LIMIT_MODE=redis`, `STAGING_UPSTASH_REDIS_REST_URL` and `STAGING_UPSTASH_REDIS_REST_TOKEN` in the server's secret store. Set `DATABASE_URL` and `STAGING_DATABASE_URL` to the verified staging runtime target with TLS. Set `PRODUCTION_UPSTASH_REDIS_REST_URL` for the host exclusion check and verify isolation independently. Leave `EVENT_CACHE_ENABLED=false`. Shared mode rejects production. Hosted Lua compatibility and latency remain unverified.
 - [Neon Free](https://neon.com/pricing) lists 100 CU-hours per project per month, 1 GB PostgreSQL storage per project and 5 GB monthly transfer per project. Frequent probes can keep compute active.
 - [Render Free](https://render.com/docs/free) shares 750 monthly instance hours across the workspace and [does not support horizontal scaling on Free](https://render.com/docs/scaling). The measured deployments were local containers only.
+
+### Follow-up measurement
+
+The [controlled campaign](PHASE8-BENCHMARK.md) separates fixed and growing compute budgets and exercises sustained failures. Nginx now forwards an explicit 503 with Retry-After directly. Connection failures, timeouts, 502 and 504 still permit bounded GET failover. Mutation retries remain disabled.

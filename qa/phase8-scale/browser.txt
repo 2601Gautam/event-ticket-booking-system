@@ -1,0 +1,18 @@
+Running 14 tests using 1 worker
+
+  ok  1 tests\competition.spec.ts:27:1 › two buyers race for the last seat and two owner sessions cancel the winner once (5.0s)
+  ok  2 tests\competition.spec.ts:59:1 › customer deep links enforce role and a rejected session returns to sign in (1.2s)
+  ok  3 tests\competition.spec.ts:70:1 › double submit with a lost booking response cannot repeat the purchase (1.9s)
+  ok  4 tests\competition.spec.ts:97:36 › search recovery and keyboard at 390 (3.2s)
+  ok  5 tests\competition.spec.ts:97:36 › search recovery and keyboard at 768 (3.0s)
+  ok  6 tests\competition.spec.ts:97:36 › search recovery and keyboard at 1440 (3.5s)
+  ok  7 tests\competition.spec.ts:129:1 › reload restores a verified login and logout clears it (2.0s)
+  ok  8 tests\entry.spec.ts:2:1 › sign-in is ready without a serial route script on a cold production navigation (673ms)
+  ok  9 tests\flows.spec.ts:15:50 › real booking and admin flow at 390 (15.9s)
+  ok 10 tests\flows.spec.ts:15:50 › real booking and admin flow at 768 (13.8s)
+  ok 11 tests\flows.spec.ts:15:50 › real booking and admin flow at 1440 (16.5s)
+  ok 12 tests\flows.spec.ts:15:50 › real booking and admin flow at 360 (11.1s)
+  ok 13 tests\flows.spec.ts:15:50 › real booking and admin flow at 1024 (12.5s)
+  ok 14 tests\flows.spec.ts:15:50 › real booking and admin flow at 1920 (14.3s)
+
+  14 passed (1.9m)

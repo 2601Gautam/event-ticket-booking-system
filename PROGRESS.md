@@ -16,3 +16,5 @@ Phase 6 baseline checkpoint is ready for review. The optimization comparison and
 Phase 7 is ready for review as a decision to defer distributed caching. [Decision and regression evidence](PHASE7-REVIEW.md)
 
 Phase 7 was released at `v0.7.0` with the optional staging catalog adapter. Phase 8 is in progress on `perf/horizontal-scaling`. The [local scaling experiment](PHASE8-SCALING.md) uses shared authentication counters independently of that adapter. No hosted scaling or release is claimed.
+
+Phase 8 local performance and reliability testing recorded [controlled scaling results](PHASE8-BENCHMARK.md) and tightened gateway overload behavior. Hosted verification was excluded by the owner. No merge or release has taken place.

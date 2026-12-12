@@ -29,7 +29,11 @@ See [cumulative results](PERFORMANCE.md), the [Phase 2 comparison, charts, and r
 
 Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local Docker during three 15-second trials. The 10-connection default was retained. Separate staging measurements stopped at five virtual users after a trial exceeded its latency threshold. Booking and cancellation are atomic, and repeated cancellation restores inventory only once. Phase 8 adds an optional [booking replay key](API.md). Reconcile history before retrying a purchase made without a key. [Concurrency and performance report](PHASE4-STRESS.md)
 
+See the [Phase 8 scaling and reliability results](PHASE8-BENCHMARK.md) for the two resource budgets, workload limits and failure recovery observations.
+
 ## My AI Usage
+
+I used Codex for the local scaling tests, telemetry, fault injection, regression checks and charts. An isolated gateway test showed that one rejection produced two upstream attempts. Codex revised the Nginx GET policy and repeated the affected workload. The reported results retain rejected requests and failed trials.
 
 In Phase 8 I used Codex to trace per-process state, implement and test shared authentication limits, configure Nginx, verify PostgreSQL-backed booking retries, and measure local replica behavior. Early checks exposed delayed Redis recovery and a pool timeout returning HTTP 500. The owner chose local Redis only. No managed counter verification was performed.
 

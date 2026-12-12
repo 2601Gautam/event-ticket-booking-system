@@ -11,20 +11,46 @@ import { currentActor, requireAuthentication } from './authorize.ts'
 import { PostgresStore } from '../infrastructure/postgres/postgres-store.ts'
 import { TransactionalEvents } from '../events/transactional-events.ts'
 import { TransactionalBookings } from '../bookings/transactional-bookings.ts'
+import { CachedEventCatalog } from '../events/cached-event-catalog.ts'
+import type { EventReadCache } from '../events/cached-event-catalog.ts'
 
 interface AuthenticatedOptions {
   signingKey: Uint8Array
   clock?: () => number
   origins?: readonly string[]
   authAttemptLimit?: number
+  catalogCache?: {
+    cache: EventReadCache
+    ttlMs: number
+    onFailure?: (operation: 'read' | 'write' | 'invalidate') => void
+  }
 }
 
 export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions) {
   const authentication = new Authentication(postgresAccounts(pool), passwords, accessTokens(options.signingKey, options.clock))
   const store = new PostgresStore(pool)
+  const events = new TransactionalEvents(store, options.clock)
+  const caching = options.catalogCache
+  const catalog = caching && new CachedEventCatalog(caching.cache, events.upcoming.bind(events), {
+    ttlMs: caching.ttlMs, clock: options.clock, onFailure: caching.onFailure,
+  })
   return createApi({
-    events: new TransactionalEvents(store, options.clock),
-    bookings: response => new TransactionalBookings(store, currentActor(response).id, options.clock),
+    events: catalog ? {
+      upcoming: catalog.upcoming.bind(catalog),
+      create: input => catalog.afterCommit(events.create(input)),
+      update: (id, changes) => catalog.afterCommit(events.update(id, changes)),
+      delete: id => catalog.afterCommit(events.delete(id)),
+      addSeats: (id, seats) => catalog.afterCommit(events.addSeats(id, seats)),
+    } : events,
+    bookings: response => {
+      const booking = new TransactionalBookings(store, currentActor(response).id, options.clock)
+      if (!catalog) return booking
+      return {
+        book: (...args) => catalog.afterCommit(booking.book(...args)),
+        cancel: id => catalog.afterCommit(booking.cancel(id)),
+        mine: booking.mine.bind(booking),
+      }
+    },
     eventDetail: id => store.findEvent(id),
     bookingContext: (response, window) => store.bookingHistory(currentActor(response).id, window),
     logError: logUnexpected,

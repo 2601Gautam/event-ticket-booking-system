@@ -97,3 +97,9 @@ The Docker campaign measured 123 trials and 146,459 requests with zero unexpecte
 [Phase 7 benchmark readiness and preserved no-cache results](PHASE7-BENCHMARK.md)
 
 [Phase 7 engineering review and scaling implications](PHASE7-REVIEW.md)
+
+[Managed Upstash experiment and correctness evidence](PHASE7-UPSTASH-EXPERIMENT.md)
+
+## Managed catalog cache experiment
+
+Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)

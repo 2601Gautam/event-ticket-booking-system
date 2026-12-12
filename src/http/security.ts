@@ -16,7 +16,7 @@ function allowOrigins(origins: readonly string[]): RequestHandler {
     if (sessionPaths.has(request.path)) response.set('Access-Control-Allow-Credentials', 'true')
     if (request.method !== 'OPTIONS' || !request.get('Access-Control-Request-Method')) return next()
     response.set('Access-Control-Allow-Methods', methods.join(', '))
-    response.set('Access-Control-Allow-Headers', 'Authorization, Content-Type')
+    response.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key')
     response.status(204).end()
   }
 }

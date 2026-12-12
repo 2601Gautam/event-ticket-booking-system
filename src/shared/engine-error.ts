@@ -15,6 +15,7 @@ export type EngineErrorCode =
   | 'EVENT_HAS_BOOKINGS'
   | 'DUPLICATE_EVENT_CODE'
   | 'DUPLICATE_ID'
+  | 'IDEMPOTENCY_CONFLICT'
 
 export class EngineError extends Error {
   readonly code: EngineErrorCode

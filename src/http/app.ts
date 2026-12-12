@@ -106,7 +106,7 @@ export function mountCatalog(app: Express, { events, bookings, eventDetail, even
         (price !== undefined && (typeof price !== 'number' || !Number.isSafeInteger(price) || price < 0))) {
       throw new HttpError(400, 'INVALID_INPUT', 'Invalid ticket quantity or expected price')
     }
-    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), tickets, price as number | undefined)) })
+    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), tickets, price as number | undefined, request.get('Idempotency-Key'))) })
   })
   app.get('/api/bookings/me', async (request, response) => {
     const { include, ...query } = request.query

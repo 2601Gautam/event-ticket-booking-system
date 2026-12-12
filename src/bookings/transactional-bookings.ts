@@ -1,9 +1,19 @@
 import type { ReadWindow } from '../shared/read-window.ts'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 import { cancelPurchase, purchaseTotal, requireCancellationOwner } from './booking.ts'
 import type { Booking } from './booking.ts'
 import type { TransactionalBookingRepository } from './transactional-booking-repository.ts'
+
+// Derive a UUIDv8 in a space separate from unkeyed, random UUIDv4 purchases.
+function replayId(owner: string, event: string, key: string) {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(key)) throw new EngineError('INVALID_INPUT','Invalid Idempotency-Key')
+  const bytes = createHash('sha256').update(JSON.stringify([owner.toLowerCase(),event.toLowerCase(),key])).digest()
+  bytes[6] = (bytes[6] & 15) | 128
+  bytes[8] = (bytes[8] & 63) | 128
+  const hex = bytes.subarray(0,16).toString('hex')
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-')
+}
 
 export class TransactionalBookings {
   private readonly repository: TransactionalBookingRepository
@@ -41,9 +51,20 @@ export class TransactionalBookings {
     })
   }
 
-  async book(eventId: string, tickets: number, expectedUnitPrice?: number): Promise<Booking> {
+  async book(eventId: string, tickets: number, expectedUnitPrice?: number, key?: string): Promise<Booking> {
+    const durableId = key === undefined ? undefined : replayId(this.userId,eventId,key)
     return this.repository.withBookingTransaction(async transaction => {
       const event = await transaction.lockEvent(eventId)
+      if (durableId) {
+        const prior = await transaction.findBooking(durableId)
+        if (prior) {
+          if (prior.userId.toLowerCase() !== this.userId.toLowerCase() || prior.eventId.toLowerCase() !== eventId.toLowerCase() ||
+              prior.tickets !== tickets || (expectedUnitPrice !== undefined && prior.totalPrice / tickets !== expectedUnitPrice)) {
+            throw new EngineError('IDEMPOTENCY_CONFLICT','This key already identifies a different purchase')
+          }
+          return prior
+        }
+      }
       if (!event) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
       const bookedAt = this.clock()
       const totalPrice = purchaseTotal(event, tickets, bookedAt)
@@ -51,7 +72,7 @@ export class TransactionalBookings {
         throw new EngineError('PRICE_CHANGED', 'Ticket price changed. Review the new price before booking.')
       }
       const booking: Booking = Object.freeze({
-        id: this.nextId(), eventId, userId: this.userId, tickets, totalPrice, bookedAt, status: 'confirmed',
+        id: durableId ?? this.nextId(), eventId, userId: this.userId, tickets, totalPrice, bookedAt, status: 'confirmed',
       })
       await transaction.persist({ ...event, seats: event.seats - tickets }, booking)
       return booking

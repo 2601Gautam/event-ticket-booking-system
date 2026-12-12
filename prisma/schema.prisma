@@ -23,6 +23,7 @@ model Event {
   startsAt  DateTime  @map("starts_at") @db.Timestamptz(3)
   price     BigInt
   seats     BigInt
+  imageUrl  String?   @map("image_url")
   deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
   bookings  Booking[]
 

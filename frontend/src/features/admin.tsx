@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react'
 import { useApi } from '../app/session'
 import { ambiguous,type EventRecord,type Page } from '../shared/api'
 import { date,eventStart,localEventFields,minorUnits,money,quantity } from '../shared/format'
+import { EventArt,imageLink } from '../shared/event-art'
 import { Dialog,Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 export default function Admin(){
@@ -46,6 +47,7 @@ function EventForm({event}:{event?:EventRecord}){
   const [action,setAction]=useState<'seats'|'archive'|null>(null)
   const [error,setError]=useState<unknown>(null),[dialogError,setDialogError]=useState<unknown>(null)
   const [notice,setNotice]=useState(''),[pending,setPending]=useState(false),[uncertain,setUncertain]=useState(false)
+  const [image,setImage]=useState(event?.imageUrl??'')
   const lock=useRef(false)
   async function refresh(){
     await Promise.all(['admin-events','events','event','bookings'].map(key=>cache.invalidateQueries({queryKey:[key]})))
@@ -70,7 +72,9 @@ function EventForm({event}:{event?:EventRecord}){
     void run(async()=>{
       const value=(name:string)=>String(input.get(name)??'').trim()
       const startsAt=eventStart(value('eventDate'),value('eventTime'),event?.startsAt)
-      const body={code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
+      const imageUrl=value('imageUrl')
+      if(imageUrl&&!imageLink(imageUrl)) throw new Error('Enter an HTTPS image URL.')
+      const body={imageUrl:imageUrl||null,code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
         ...(!event?{seats:minorSeats(value('seats'))}:{})}
       await call('/events'+(event?'/'+event.id:''),{method:event?'PUT':'POST',body})
       await refresh()
@@ -81,6 +85,7 @@ function EventForm({event}:{event?:EventRecord}){
   const schedule=event?localEventFields(event.startsAt):undefined
   const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone
   return <><form className="form editor" onSubmit={save}>
+    <p className="muted form-guide">All fields are required except the event image.</p>
     <fieldset className="editor-group"><legend>Event details</legend><div className="fields">
       {(['name','code','venue','category'] as const).map(key=><Field key={key} label={{name:'Event name',code:'Event code',venue:'Venue',category:'Category'}[key]}><input name={key} maxLength={200} required defaultValue={event?.[key]}/></Field>)}
     </div></fieldset>
@@ -96,6 +101,11 @@ function EventForm({event}:{event?:EventRecord}){
       {!event&&<Field label="Initial seats"><input name="seats" type="number" min="0" step="1" placeholder="0" required/></Field>}
     </div></fieldset>
     {error!=null&&<ErrorNotice error={error}/>}
+    <fieldset className="editor-group"><legend>Event image</legend>
+      <Field label="Image URL (optional)"><input name="imageUrl" type="url" maxLength={2048} placeholder="https://" value={image} onChange={e=>setImage(e.target.value)} aria-describedby="image-hint"/></Field>
+      <p id="image-hint" className="muted">Paste a public HTTPS link to a photo you have permission to use. A landscape image works best.</p>
+      {imageLink(image.trim())&&<EventArt key={image.trim()} url={image.trim()} preview/>}
+    </fieldset>
     <div className="actions"><Link className="button" to="/admin/events">Back to catalog</Link><button className="button primary" disabled={pending||uncertain}>{pending?'Please wait…':'Save event'}</button></div>
     </form>
     {event&&<section className="admin-inventory"><h2>Inventory</h2><p>{event.seats} seats available</p>

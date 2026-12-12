@@ -1,5 +1,5 @@
 export type Actor = {id:string;email:string;role:'USER'|'ADMIN'}
-export type EventRecord = {id:string;code:string;name:string;venue:string;category:string;startsAt:string;price:number;seats:number}
+export type EventRecord = {id:string;code:string;name:string;venue:string;category:string;startsAt:string;price:number;seats:number;imageUrl?:string}
 export type Booking = {id:string;eventId:string;tickets:number;totalPrice:number;bookedAt:string;status:'confirmed'|'cancelled';event?:{name:string;startsAt:string;archived:boolean}}
 export type Page<T> = {data:T[];page:{nextOffset:number|null}}
 

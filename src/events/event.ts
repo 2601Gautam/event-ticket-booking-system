@@ -8,12 +8,19 @@ export interface EventDetails {
   startsAt: number
   price: number
   seats: number
+  imageUrl?: string | null
 }
 
 export type Event = Readonly<EventDetails & { id: string }>
 export type EventChanges = Partial<Omit<EventDetails, 'seats'>>
 
 export function validateEvent(event: Event): Event {
+  if (event.imageUrl != null) {
+    const image = typeof event.imageUrl === 'string' && URL.canParse(event.imageUrl) ? new URL(event.imageUrl) : undefined
+    if (!image || image.protocol !== 'https:' || image.username || image.password || event.imageUrl.length > 2048) {
+      throw new EngineError('INVALID_INPUT', 'Image URL must be a public HTTPS link')
+    }
+  }
   for (const field of ['code', 'name', 'venue', 'category'] as const) {
     if (typeof event[field] !== 'string' || !event[field].trim()) {
       throw new EngineError('INVALID_INPUT', 'Invalid ' + field)

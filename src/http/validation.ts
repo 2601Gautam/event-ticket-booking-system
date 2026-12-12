@@ -5,7 +5,7 @@ import type { EventFilter } from '../events/event-repository.ts'
 import { HttpError } from './http-error.ts'
 
 const textFields = ['code', 'name', 'venue', 'category'] as const
-const editFields = [...textFields, 'startsAt', 'price'] as const
+const editFields = [...textFields, 'startsAt', 'price', 'imageUrl'] as const
 const filterFields = ['name', 'venue', 'category', 'from', 'to', 'minPrice', 'maxPrice'] as const
 const timestampPattern = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/
 
@@ -57,6 +57,12 @@ function timestamp(value: unknown, field: string): number {
   return time
 }
 
+function optionalImage(value: unknown): string | null {
+  if (value === null) return null
+  if (typeof value !== 'string' || !value.trim() || value.length > 2048) invalid('imageUrl')
+  return value.trim()
+}
+
 export function eventDetails(request: Request): EventDetails {
   const input = body(request, [...editFields, 'seats'])
   return {
@@ -64,6 +70,7 @@ export function eventDetails(request: Request): EventDetails {
     venue: text(input.venue, 'venue'), category: text(input.category, 'category'),
     startsAt: timestamp(input.startsAt, 'startsAt'), price: integer(input.price, 'price'),
     seats: integer(input.seats, 'seats'),
+    ...('imageUrl' in input ? { imageUrl: optionalImage(input.imageUrl) } : {}),
   }
 }
 
@@ -73,6 +80,7 @@ export function eventChanges(request: Request): EventChanges {
   const changes: EventChanges = {}
   for (const field of textFields) if (field in input) changes[field] = text(input[field], field)
   if ('startsAt' in input) changes.startsAt = timestamp(input.startsAt, 'startsAt')
+  if ('imageUrl' in input) changes.imageUrl = optionalImage(input.imageUrl)
   if ('price' in input) changes.price = integer(input.price, 'price')
   return changes
 }

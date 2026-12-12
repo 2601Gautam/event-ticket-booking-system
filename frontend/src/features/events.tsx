@@ -5,6 +5,7 @@ import { ArrowUpRight, SlidersHorizontal } from 'lucide-react'
 import { useApi } from '../app/session'
 import type { EventRecord,Page } from '../shared/api'
 import { date,money,searchQuery,type Filters } from '../shared/format'
+import { EventArt } from '../shared/event-art'
 import { Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 const keys=['name','venue','category','from','to','minPrice','maxPrice'] as const
@@ -57,7 +58,7 @@ export default function Events(){
     {!parseError&&list.isPending&&<Loading/>}
     {list.isError&&<><ErrorNotice error={list.error}/><button className="button" onClick={()=>void list.refetch()}>Try again</button></>}
     {lead&&<section className="lead" aria-label="Next event">
-      <picture><source srcSet="/images/venue-640.webp 640w, /images/venue-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 55vw"/><img width="1280" height="720" src="/images/venue-1280.webp" alt=""/></picture>
+      <EventArt key={lead.imageUrl??lead.id} url={lead.imageUrl} label={lead.category}/>
       <div><p className="label">{date(lead.startsAt)}</p><h2>{lead.name}</h2><p>{lead.venue} · {lead.category}</p>
       <p className="lead-price">{lead.seats?money(lead.price):'Sold out'}</p>
       <BookingLink event={lead}/></div>
@@ -66,7 +67,7 @@ export default function Events(){
     {entries.length>(lead?1:0)&&<section aria-label="Event results">
       <h2>{filter?'Search results':'Event listings'}</h2>
       <ul className="ruled">{entries.filter(e=>e!==lead).map(event=><li className="event-row" key={event.id}>
-        <time dateTime={event.startsAt}>{date(event.startsAt)}</time><div><Link className="row-title" to={'/events/'+event.id}>{event.name}</Link><div className="muted">{event.venue} · {event.category}</div></div>
+        <time dateTime={event.startsAt}>{date(event.startsAt)}</time><div className="event-row-info">{event.imageUrl&&<EventArt key={event.imageUrl} url={event.imageUrl} lazy/>}<div><Link className="row-title" to={'/events/'+event.id}>{event.name}</Link><div className="muted">{event.venue} · {event.category}</div></div></div>
         <div>{event.seats?money(event.price):'Sold out'} <BookingLink event={event}/></div>
       </li>)}</ul>
       {list.hasNextPage&&<button className="button" disabled={list.isFetchingNextPage} onClick={()=>void list.fetchNextPage()}>{list.isFetchingNextPage?'Loading…':'Load more'}</button>}

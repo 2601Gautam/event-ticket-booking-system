@@ -79,3 +79,7 @@ Booking POST requests are independent purchases and have no idempotency key. If 
 The SPA uses bearer authorization with credential-free cross-origin fetch. Grant only the exact deployed frontend HTTPS origin in CORS_ORIGINS. A rejected authenticated request clears the session. An ambiguous purchase requires checking My bookings before initiating another purchase.
 
 [Phase 6 compatibility review](PHASE6-REVIEW.md). Collection paging retains the existing limit, offset, nextOffset and stable timestamp-plus-ID ordering.
+
+### Optional event artwork
+
+Administrators may supply imageUrl on event creation and updates. Use a public HTTPS image URL without embedded credentials. Omit it on an update to retain the current image, or send null to remove it. Older events can continue without artwork. The browser loads images directly and shows a placeholder when an event has no usable artwork.

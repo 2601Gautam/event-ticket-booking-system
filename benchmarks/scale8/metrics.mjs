@@ -26,3 +26,8 @@ export function reconcile(events,purchases,cancellations) {
     discrepancies:events.filter(e=>e.seats<0 || e.capacity!==e.seats+e.confirmed || e.records!==e.confirmed+e.cancelled).length,
     extraPurchases:records-purchases,extraCancellations:cancelled-cancellations}
 }
+
+export function discovered(workers,replies){
+  const unique=new Set(replies)
+  return workers.length>0 && workers.length===unique.size && workers.every(name=>unique.has(name))
+}

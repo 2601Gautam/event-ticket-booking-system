@@ -1,4 +1,4 @@
-param([string]$Series='fixed,growing,policy,special',[string]$Prefix='run')
+param([string]$Series='fixed,growing,policy,special',[string]$Prefix='run',[int]$Only=0)
 $ErrorActionPreference='Stop'
 $compose=@('compose','--env-file','infra/scale/.env.local','-f','infra/scale/compose.yaml','-f','benchmarks/scale8/lab.yaml')
 foreach ($group in $Series.Split(',')) {
@@ -10,6 +10,7 @@ foreach ($group in $Series.Split(',')) {
     default {throw 'Unknown series'}
   }
   foreach ($size in $sizes) {
+    if($Only -and $Only -ne $size){continue}
     $env:SCALE_REPLICAS="$size"
     $env:LAB_CPU=if($group -eq 'growing'){'1'}else{[string](2/$size)}
     $env:LAB_MEM=if($group -eq 'growing'){'384'}else{[string](3072/$size)}
@@ -19,6 +20,8 @@ foreach ($group in $Series.Split(',')) {
     Write-Output "Starting $out"
     docker @compose up -d --wait --wait-timeout 90 2>&1 | Out-Null
     if($LASTEXITCODE){throw 'Local compose startup failed'}
+    docker @compose up -d --force-recreate --no-deps --wait gateway 2>&1 | Out-Null
+    if($LASTEXITCODE){throw 'Gateway restart failed'}
     $rev=git rev-parse HEAD
     @{kind='config';commit=$rev;group=$group;size=$size;cpu=$env:LAB_CPU;memoryMiB=$env:LAB_MEM;start=[datetime]::UtcNow.ToString('o')} | ConvertTo-Json -Compress | Set-Content -Encoding utf8NoBOM $out
     docker @compose exec -T driver node lab/driver.mjs $size $group | ForEach-Object {

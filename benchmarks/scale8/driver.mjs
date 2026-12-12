@@ -6,7 +6,7 @@ import {lookup} from 'node:dns/promises'
 import assert from 'node:assert/strict'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {accessTokens} from '../src/auth/access-tokens.ts'
-import {summary,round,stop,fairness,reconcile} from './metrics.mjs'
+import {summary,round,stop,fairness,reconcile,discovered} from './metrics.mjs'
 
 assert.equal(process.env.LAB_ONLY,'house-list-scale')
 export const db=new pg.Client({host:'pg',database:'ticket_scale',user:'postgres',connectionTimeoutMillis:3000})
@@ -21,21 +21,20 @@ export const emit=row=>console.log(JSON.stringify(row))
 let endpoints=[]
 const probe=action=>Promise.all(endpoints.map(async ip=>(await fetch('http://'+ip+':9777/'+action,{signal:AbortSignal.timeout(4000)})).json()))
 export async function setup(n){
-  for(let i=0;i<50;i++){
+  let consecutive=0,meta
+  for(let i=0;i<120 && consecutive<3;i++){
     endpoints=[...new Set((await lookup('api',{all:true,family:4})).map(a=>a.address))]
-    if(endpoints.length===n){
-      const seen=new Set()
-      for(let j=0;j<8;j++){
-        const replies=await Promise.all(Array.from({length:2*n},()=>fetch('http://gateway:8080/readyz',{headers:{Connection:'close'}}).catch(()=>null)))
-        for(const response of replies) if(response?.ok)seen.add(response.headers.get('x-instance-id'))
-        if(seen.size===n)break
-      }
-      if(seen.size===n)break
-    }
-    await sleep(150)
+    if(endpoints.length!==n){consecutive=0;await sleep(250);continue}
+    meta=await probe('check')
+    const seen=await Promise.all(Array.from({length:4*n},async()=>{
+      const response=await fetch('http://gateway:8080/readyz',{headers:{Connection:'close'}}).catch(()=>null)
+      await response?.text()
+      return response?.ok?response.headers.get('x-instance-id'):null
+    }))
+    consecutive=discovered(meta.map(m=>m.name),seen)?consecutive+1:0
+    await sleep(250)
   }
-  assert.equal(endpoints.length,n)
-  const meta=await probe('check')
+  assert.equal(consecutive,3,'Gateway did not reach the exact set of current workers')
   assert.ok(meta.every(x=>x.quota>0 && x.limit>0))
   emit({kind:'workers',meta})
   await sql(`INSERT INTO users(id,email) SELECT ('80000000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,

@@ -51,3 +51,5 @@ Run from the repository root.
     ℹ end of coverage report
 
 [Phase 5 production browser, component and backend test reports](PHASE5-RELEASE.md)
+
+[Phase 6 regression verification](PHASE6-REVIEW.md)

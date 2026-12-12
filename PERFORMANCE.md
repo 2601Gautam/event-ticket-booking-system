@@ -87,3 +87,7 @@ The Docker rerun reproduced 192 protected and control trials and 25,200 requests
 The Docker campaign measured 123 trials and 146,459 requests with zero unexpected failures and zero inventory discrepancies. Single-process mixed traffic sustained 787.7 requests/s at 250 VUs within the documented thresholds. The 10-connection default remains in place. Higher connection counts at 100 VUs sometimes improved distributed throughput, but lengthened hot-event transactions and increased the backend connection budget. The limited Neon staging campaign stopped after a five-VU trial exceeded its p95 threshold. [Phase 4 methods, graphs and results](PHASE4-STRESS.md)
 
 [Phase 5 browser baseline, release comparison and workload definitions](PHASE5-RELEASE.md). The browser measurements add rendering and network simulation to the earlier backend-only evidence.
+
+[Phase 6 original baseline checkpoint](PHASE6-BASELINE.md)
+
+[Phase 6 engineering review](PHASE6-REVIEW.md)

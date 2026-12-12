@@ -168,3 +168,7 @@ Independent API processes contend on PostgreSQL event rows. All inventory mutati
 React Router owns navigation and shareable filters. TanStack Query owns server projections and cancels superseded reads. Forms own their transient inputs. The session provider resolves identity through the API and clears private query data at logout or expiry. The shared HTTP adapter translates transport errors. Feature modules render results and collect intent. The server checks role, ownership, price and inventory inside the existing application and transaction boundaries. This preserves substitutable repository adapters and keeps database code out of the SPA.
 
 The common sign-in path loads with the shell. Attendee discovery, detail, bookings and administration retain lazy route boundaries. Booking mutations suppress duplicate submissions and reconcile uncertain responses through history. A reload requires another login because tokens live in memory.
+
+## Phase 6 decision record
+
+Retain the existing repository query and transaction boundaries at the measured checkpoint. Evaluate a literal-substring indexing candidate using equivalent plans, timings and write costs before adding a migration. [Evidence and trade-offs](PHASE6-REVIEW.md)

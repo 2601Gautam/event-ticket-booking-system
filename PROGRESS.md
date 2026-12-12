@@ -10,3 +10,5 @@
 Phase 3 merged in `148f54b`. Phase 4 is on `feature/concurrent-booking`. The merge and release tag follow explicit owner approval.
 
 Phase 5 frontend implemented and submitted for review. The release gate is owner approval of the non-squash merge. [Verification](PHASE5-RELEASE.md)
+
+Phase 6 baseline checkpoint is ready for review. The optimization comparison and release acceptance remain open. [Review](PHASE6-REVIEW.md)

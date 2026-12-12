@@ -22,11 +22,29 @@ function upstashHost(value: string | undefined): URL | undefined {
   return url
 }
 
+function postgresUrl(value: string | undefined): URL | undefined {
+  const url = value && URL.canParse(value) ? new URL(value) : undefined
+  return url && ['postgres:', 'postgresql:'].includes(url.protocol) && url.pathname.length > 1 && !url.hash ? url : undefined
+}
+
+function requireStagingDatabase(env: NodeJS.ProcessEnv) {
+  const runtime = postgresUrl(env.DATABASE_URL)
+  if (runtime && ['127.0.0.1', '[::1]'].includes(runtime.hostname) && runtime.port && !runtime.search) return
+  const staging = postgresUrl(env.STAGING_DATABASE_URL)
+  if (!runtime || !staging || !/^ep-[a-z0-9-]+(?:\.[a-z0-9-]+)+\.neon\.tech$/.test(runtime.hostname) ||
+      runtime.host !== staging.host || runtime.pathname !== staging.pathname ||
+      [...runtime.searchParams.keys()].some(key => key !== 'sslmode' && key !== 'channel_binding') ||
+      !['require', 'verify-full'].includes(runtime.searchParams.get('sslmode') ?? '')) {
+    throw new Error('Event cache requires the declared staging PostgreSQL database or an explicit loopback database')
+  }
+}
+
 export function readEventCacheConfig(env: NodeJS.ProcessEnv = process.env): EventCacheConfig | undefined {
   const enabled = env.EVENT_CACHE_ENABLED
   if (enabled === undefined || enabled === 'false') return
   if (enabled !== 'true') throw new Error('Invalid EVENT_CACHE_ENABLED')
   if (env.APP_ENV !== 'staging') throw new Error('Event caching is restricted to staging')
+  requireStagingDatabase(env)
 
   const namespace = env.EVENT_CACHE_NAMESPACE ?? 'staging:house-list'
   if (!/^staging:[a-z0-9-]{1,48}$/.test(namespace)) throw new Error('Invalid EVENT_CACHE_NAMESPACE')

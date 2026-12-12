@@ -1,3 +1,4 @@
+import { requireStagingDatabase } from './event-cache-config.ts'
 import { createHmac, randomUUID } from 'node:crypto'
 import { isIP } from 'node:net'
 import { Redis } from '@upstash/redis'
@@ -10,8 +11,8 @@ local function increment(key, seconds)
   if count == 1 then redis.call('EXPIRE', key, seconds) end
   return count
 end
-if increment(KEYS[1], 60) > 60 then return redis.call('TTL', KEYS[1]) end
-if increment(KEYS[2], 900) > tonumber(ARGV[1]) then return redis.call('TTL', KEYS[2]) end
+if increment(KEYS[1], 60) > 60 then return math.max(1, redis.call('TTL', KEYS[1])) end
+if increment(KEYS[2], 900) > tonumber(ARGV[1]) then return math.max(1, redis.call('TTL', KEYS[2])) end
 return 0`
 
 export function sharedAuthCounter(env: NodeJS.ProcessEnv, key: Uint8Array) {
@@ -23,6 +24,7 @@ export function sharedAuthCounter(env: NodeJS.ProcessEnv, key: Uint8Array) {
   if (mode !== 'redis') throw Error('Invalid AUTH_LIMIT_MODE')
   const stage = env.APP_ENV
   if (stage !== 'local' && stage !== 'staging') throw Error('Shared limits require local or staging configuration')
+  if (stage === 'staging') requireStagingDatabase(env)
   const url = env[stage === 'local' ? 'LOCAL_LIMIT_URL' : 'STAGING_UPSTASH_REDIS_REST_URL'] ?? ''
   const token = env[stage === 'local' ? 'LOCAL_LIMIT_TOKEN' : 'STAGING_UPSTASH_REDIS_REST_TOKEN']
   if (!token || (stage === 'local' ? url !== 'http://redis-http:80' :

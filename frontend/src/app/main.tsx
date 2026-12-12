@@ -1,10 +1,10 @@
-import { StrictMode, Suspense, lazy, useEffect } from 'react'
+import { StrictMode, Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { LogOut, Ticket } from 'lucide-react'
 import { SessionProvider, useSession } from './session'
-import { Empty, Loading } from '../shared/ui'
+import { Empty, ErrorNotice, Loading } from '../shared/ui'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-600.css'
 import '@fontsource/instrument-serif/latin-400.css'
@@ -18,7 +18,16 @@ const Admin=lazy(()=>import('../features/admin'))
 const cache=new QueryClient({defaultOptions:{queries:{retry:false,staleTime:15000},mutations:{retry:false}}})
 
 function Layout() {
-  const {user,logout}=useSession()
+  const {user,logout,restore,retryRestore}=useSession()
+  const [loggingOut,setLoggingOut]=useState(false)
+  const [logoutError,setLogoutError]=useState<unknown>(null)
+  async function endSession() {
+    setLoggingOut(true)
+    setLogoutError(null)
+    try { await logout() }
+    catch(error) { setLogoutError(error) }
+    finally { setLoggingOut(false) }
+  }
   const location=useLocation()
   useEffect(()=>{
     window.scrollTo(0,0)
@@ -31,10 +40,15 @@ function Layout() {
       {user&&<nav aria-label="Main navigation">
         <NavLink to="/events">Explore</NavLink><NavLink to="/bookings">My bookings</NavLink>
         {user.actor.role==='ADMIN'&&<NavLink to="/admin/events">Manage events</NavLink>}
-        <button className="quiet" onClick={logout}><LogOut aria-hidden size={16}/> Log out</button>
+        <button className="quiet" disabled={loggingOut} onClick={()=>void endSession()}><LogOut aria-hidden size={16}/> {loggingOut?'Logging out…':'Log out'}</button>
       </nav>}
     </div></header>
-    <main id="main" tabIndex={-1} className="shell main"><Suspense fallback={<Loading/>}><Outlet/></Suspense></main>
+    <main id="main" tabIndex={-1} className="shell main">
+      {logoutError!=null&&<ErrorNotice error={logoutError}/>}
+      {restore.status==='checking'?<Loading/>:restore.status==='failed'?
+        <><ErrorNotice error={restore.error}/><button type="button" className="button" onClick={retryRestore}>Try again</button></>:
+        <Suspense fallback={<Loading/>}><Outlet/></Suspense>}
+    </main>
   </>
 }
 

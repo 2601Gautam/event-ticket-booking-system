@@ -4,6 +4,7 @@ import type { RequestHandler } from 'express'
 import { HttpError } from './http-error.ts'
 
 const methods = ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+const sessionPaths = new Set(['/api/auth/login', '/api/auth/session', '/api/auth/logout'])
 
 function allowOrigins(origins: readonly string[]): RequestHandler {
   return (request, response, next) => {
@@ -12,6 +13,7 @@ function allowOrigins(origins: readonly string[]): RequestHandler {
     if (!origin) return next()
     if (!origins.includes(origin)) throw new HttpError(403, 'ORIGIN_FORBIDDEN', 'Origin is not allowed')
     response.set('Access-Control-Allow-Origin', origin)
+    if (sessionPaths.has(request.path)) response.set('Access-Control-Allow-Credentials', 'true')
     if (request.method !== 'OPTIONS' || !request.get('Access-Control-Request-Method')) return next()
     response.set('Access-Control-Allow-Methods', methods.join(', '))
     response.set('Access-Control-Allow-Headers', 'Authorization, Content-Type')

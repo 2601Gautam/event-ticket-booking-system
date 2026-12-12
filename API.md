@@ -76,7 +76,11 @@ Booking POST requests are independent purchases and have no idempotency key. If 
 - `GET /api/bookings/me?include=event` adds an owner-scoped event projection with `name`, `startsAt`, and `archived`. The existing response remains the default.
 - Booking requests may supply the displayed integer `expectedUnitPrice`. The server compares it while holding the event lock and returns `409 PRICE_CHANGED` before any write if it differs.
 
-The SPA uses bearer authorization with credential-free cross-origin fetch. Grant only the exact deployed frontend HTTPS origin in CORS_ORIGINS. A rejected authenticated request clears the session. An ambiguous purchase requires checking My bookings before initiating another purchase.
+The SPA uses bearer authorization for protected application requests. It opts into a browser session with persistSession set to true on POST /api/auth/login. The optional, host-only HttpOnly cookie is scoped to /api/auth. The browser sends it on the JSON POST requests /api/auth/session and /api/auth/logout. Session restore returns the currently verified actor, the existing bearer token and its remaining lifetime. Logout clears the cookie. Existing login clients that omit persistSession receive the same bearer response without a cookie.
+
+Allow only the exact deployed frontend HTTPS origin in CORS_ORIGINS. Credentialed CORS is enabled only for login, restore and logout on allowed origins. Render uses a Secure, partitioned cookie for cross-site deployments. Hosting the frontend and API on the same site can improve compatibility with browsers that block cross-site cookies.
+
+A rejected protected request clears the in-memory session and query cache. An ambiguous purchase requires checking My bookings before initiating another purchase.
 
 [Phase 6 compatibility review](PHASE6-REVIEW.md). Collection paging retains the existing limit, offset, nextOffset and stable timestamp-plus-ID ordering.
 

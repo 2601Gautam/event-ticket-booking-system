@@ -17,6 +17,7 @@ interface AuthenticatedOptions {
   clock?: () => number
   origins?: readonly string[]
   authAttemptLimit?: number
+  secureSessionCookie?: boolean
 }
 
 export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions) {
@@ -30,7 +31,7 @@ export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions
     bookingContext: (response, window) => store.bookingHistory(currentActor(response).id, window),
     logError: logUnexpected,
     security: {
-      authRoutes: authRoutes(authentication), authenticate: requireAuthentication(authentication),
+      authRoutes: authRoutes(authentication, options.secureSessionCookie), authenticate: requireAuthentication(authentication),
       beforeJson: securityMiddleware(options.origins ?? [], options.authAttemptLimit),
     },
   })

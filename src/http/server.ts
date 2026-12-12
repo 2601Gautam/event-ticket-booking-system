@@ -10,7 +10,7 @@ const pool = createPool()
 pool.on('error', error => logUnexpected(error))
 
 try {
-  const app = createAuthenticatedApi(pool, config)
+  const app = createAuthenticatedApi(pool, { ...config, secureSessionCookie: config.host === '0.0.0.0' })
   const server = createServer({ requestTimeout: 30000, headersTimeout: 10000 }, app)
   server.listen(config.port, config.host)
   await once(server, 'listening')

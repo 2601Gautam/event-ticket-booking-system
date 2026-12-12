@@ -8,7 +8,7 @@ test('the JWT adapter keeps the configured key stable when the input buffer chan
   const tokens = accessTokens(key, () => 0)
   const { accessToken } = await tokens.issue(id)
   key.fill(1)
-  assert.equal(await tokens.verify(accessToken), id)
+  assert.deepEqual(await tokens.verify(accessToken), { id, expiresIn: 900 })
   const next = await tokens.issue(id)
   assert.equal(next.accessToken, accessToken)
 })

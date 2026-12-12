@@ -15,15 +15,15 @@ const messages: Record<string,string> = {
 }
 export const eventImageContentType = 'application/vnd.house-list.event-with-image+json'
 
-export async function api<T>(path:string, {token,method='GET',body,signal,contentType='application/json',responseType}:{
-  token?:string;method?:string;body?:unknown;signal?:AbortSignal;contentType?:string;responseType?:'blob'
+export async function api<T>(path:string, {token,method='GET',body,signal,contentType='application/json',responseType,credentials='omit'}:{
+  token?:string;method?:string;body?:unknown;signal?:AbortSignal;contentType?:string;responseType?:'blob';credentials?:'omit'|'include'
 } = {}): Promise<T> {
   let response:Response
   try {
     response=await fetch(base+'/api'+path,{method,signal,headers:{
       ...(token?{Authorization:'Bearer '+token}:{}),
       ...(body!==undefined?{'Content-Type':contentType}:{}),
-    },body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error'})
+    },body:body===undefined?undefined:JSON.stringify(body),credentials,cache:'no-store',redirect:'error'})
   } catch(error) {
     if(signal?.aborted) throw error
     throw new ApiError(0,'NETWORK',messages.NETWORK)

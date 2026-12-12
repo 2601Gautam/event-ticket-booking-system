@@ -71,3 +71,35 @@ test('aggregate pool budget is divided across replicas and rejects infeasible bu
   }
   assert.throws(()=>createPool({DATABASE_URL:'postgresql://localhost/test',REPLICA_COUNT:'8',PG_TOTAL_BUDGET:'4'}))
 })
+
+test('shared counters require explicit isolation and refuse memory-only multi-instance startup',async()=>{
+  const {sharedAuthCounter}=await import('../../src/infrastructure/redis/auth-counter.ts')
+  const key=Buffer.alloc(32,45)
+  const staging={AUTH_LIMIT_MODE:'redis',APP_ENV:'staging',
+    STAGING_UPSTASH_REDIS_REST_URL:'https://stage.upstash.io',STAGING_UPSTASH_REDIS_REST_TOKEN:'fixture',
+    DATABASE_URL:'postgresql://ep-live-pooler.test.neon.tech/ticket?sslmode=require',
+    STAGING_DATABASE_URL:'postgresql://ep-stage-pooler.test.neon.tech/ticket?sslmode=require'}
+  assert.throws(()=>sharedAuthCounter({REPLICA_COUNT:'2'},key))
+  assert.throws(()=>sharedAuthCounter({...staging,APP_ENV:'production'},key))
+  assert.throws(()=>sharedAuthCounter(staging,key))
+  const isolated={...staging,DATABASE_URL:staging.STAGING_DATABASE_URL}
+  assert.ok(sharedAuthCounter(isolated,key))
+  assert.throws(()=>sharedAuthCounter({...isolated,PRODUCTION_UPSTASH_REDIS_REST_URL:isolated.STAGING_UPSTASH_REDIS_REST_URL},key))
+})
+
+test('bounded admission rejects overload and releases slots after completion',async()=>{
+  const edge=edgeRuntime({instance:'test',probe:async()=>{},maxActive:1,log:()=>{}})
+  const entered=Promise.withResolvers(),finish=Promise.withResolvers()
+  const app=express().use(edge.middleware).get('/slow',async(_req,res)=>{
+    entered.resolve()
+    await finish.promise
+    res.sendStatus(204)
+  })
+  const pending=request(app).get('/slow').expect(204).then(()=>{})
+  await entered.promise
+  try {
+    await request(app).get('/readyz').expect('Retry-After','1').expect(503)
+    await request(app).get('/livez').expect(200)
+  } finally {finish.resolve();await pending}
+  await request(app).get('/readyz').expect(200)
+})

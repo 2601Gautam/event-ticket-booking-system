@@ -59,3 +59,15 @@ test('warm catalog reads preserve public artwork metadata',async()=>{
   const page={offset:0,limit:4}
   assert.deepEqual(await catalog.upcoming({},page),await catalog.upcoming({},page))
 })
+
+test('aggregate pool budget is divided across replicas and rejects infeasible budgets',async()=>{
+  const {createPool}=await import('../../src/infrastructure/postgres/pool.ts')
+  for(const n of [1,2,4,8]){
+    const env={DATABASE_URL:'postgresql://localhost/test',REPLICA_COUNT:String(n),PG_TOTAL_BUDGET:'16'}
+    const pool=createPool(env)
+    assert.equal(pool.options.max,16/n)
+    await pool.end()
+    assert.throws(()=>createPool({...env,PG_POOL_MAX:'17'}))
+  }
+  assert.throws(()=>createPool({DATABASE_URL:'postgresql://localhost/test',REPLICA_COUNT:'8',PG_TOTAL_BUDGET:'4'}))
+})

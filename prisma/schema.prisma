@@ -24,6 +24,7 @@ model Event {
   price     BigInt
   seats     BigInt
   imageUrl  String?   @map("image_url")
+  imageFile Bytes?    @map("image_file")
   deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
   bookings  Booking[]
 

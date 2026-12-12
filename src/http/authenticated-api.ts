@@ -26,6 +26,7 @@ export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions
     events: new TransactionalEvents(store, options.clock),
     bookings: response => new TransactionalBookings(store, currentActor(response).id, options.clock),
     eventDetail: id => store.findEvent(id),
+    eventImage: id => store.findEventImage(id),
     bookingContext: (response, window) => store.bookingHistory(currentActor(response).id, window),
     logError: logUnexpected,
     security: {

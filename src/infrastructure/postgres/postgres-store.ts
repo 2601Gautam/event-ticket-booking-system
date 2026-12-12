@@ -16,15 +16,15 @@ type AsyncRepository<T> = {
 }
 
 type User = Readonly<{ id: string; email: string }>
-type EventRow = Omit<Event, 'startsAt' | 'price' | 'seats' | 'imageUrl'> & {
-  image_url: string | null; starts_at: Date; price: string; seats: string
+type EventRow = Omit<Event, 'startsAt' | 'price' | 'seats' | 'imageUrl' | 'imageUpload' | 'hasImageFile'> & {
+  has_image_file: boolean; image_url: string | null; starts_at: Date; price: string; seats: string
 }
 type BookingRow = {
   id: string; event_id: string; user_id: string; tickets: string
   total_price: string; booked_at: Date; status: Booking['status']
 }
 
-const eventColumns = 'id, code, name, venue, category, starts_at, price, seats, image_url'
+const eventColumns = 'id, code, name, venue, category, starts_at, price, seats, image_url, image_file IS NOT NULL AS has_image_file'
 const bookingColumns = 'id, event_id, user_id, tickets, total_price, booked_at, status'
 
 function safeInteger(value: string): number {
@@ -37,6 +37,7 @@ function eventFromRow(row: EventRow): Event {
   return Object.freeze({
     id: row.id, code: row.code, name: row.name, venue: row.venue, category: row.category,
     ...(row.image_url ? { imageUrl: row.image_url } : {}),
+    ...(row.has_image_file ? { hasImageFile: true } : {}),
     startsAt: row.starts_at.getTime(), price: safeInteger(row.price), seats: safeInteger(row.seats),
   })
 }
@@ -90,6 +91,13 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
   async findEvent(id: string): Promise<Event | undefined> {
     const { rows } = await this.pool.query<EventRow>(`SELECT ${eventColumns} FROM events WHERE id = $1 AND deleted_at IS NULL`, [id])
     return rows[0] && eventFromRow(rows[0])
+  }
+
+  async findEventImage(id: string): Promise<Buffer | undefined> {
+    const { rows } = await this.pool.query<{ image_file: Buffer }>(
+      'SELECT image_file FROM events WHERE id = $1 AND deleted_at IS NULL AND image_file IS NOT NULL', [id],
+    )
+    return rows[0]?.image_file
   }
 
   save(event: Event): Promise<void> {
@@ -229,14 +237,16 @@ async function writeBooking(client: PoolClient, event: Event, booking: Booking):
 async function writeEvent(db: Pool | PoolClient, event: Event, update: boolean): Promise<void> {
   try {
     const result = await db.query(`INSERT INTO events
-      (id, code, code_key, name, venue, category, starts_at, price, seats, image_url)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+      (id, code, code_key, name, venue, category, starts_at, price, seats, image_url, image_file)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
       ${update ? `ON CONFLICT (id) DO UPDATE SET code = excluded.code, code_key = excluded.code_key,
         name = excluded.name, venue = excluded.venue, category = excluded.category,
-        starts_at = excluded.starts_at, price = excluded.price, seats = excluded.seats, image_url = excluded.image_url
+        starts_at = excluded.starts_at, price = excluded.price, seats = excluded.seats, image_url = excluded.image_url,
+        image_file = CASE WHEN $12::boolean THEN excluded.image_file ELSE events.image_file END
       WHERE events.deleted_at IS NULL` : ''}`,
     [event.id, event.code, event.code.trim().toLowerCase(), event.name, event.venue, event.category,
-      new Date(event.startsAt), event.price, event.seats, event.imageUrl ?? null])
+      new Date(event.startsAt), event.price, event.seats, event.imageUrl ?? null, event.imageUpload ?? null,
+      ...(update ? [event.imageUpload !== undefined] : [])])
     if (result.rowCount === 0) throw new EngineError('EVENT_NOT_FOUND', 'Event was deleted')
   } catch (error) {
     if (typeof error === 'object' && error !== null && 'constraint' in error &&

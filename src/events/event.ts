@@ -9,9 +9,10 @@ export interface EventDetails {
   price: number
   seats: number
   imageUrl?: string | null
+  imageUpload?: Uint8Array | null
 }
 
-export type Event = Readonly<EventDetails & { id: string }>
+export type Event = Readonly<EventDetails & { id: string; hasImageFile?: boolean }>
 export type EventChanges = Partial<Omit<EventDetails, 'seats'>>
 
 export function validateEvent(event: Event): Event {

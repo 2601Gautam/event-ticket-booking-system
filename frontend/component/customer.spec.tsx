@@ -57,6 +57,15 @@ describe('discovery',()=>{
     await screen.findByRole('heading',{name:'No upcoming events'})
     expect(call).toHaveBeenCalledTimes(2)
   })
+  it('offers a single reset in empty search results',async()=>{
+    call.mockResolvedValue({data:[],page:{nextOffset:null}})
+    show(<Events/>)
+    await screen.findByText('No upcoming events')
+    fireEvent.change(screen.getByLabelText('Event name'),{target:{value:'absent'}})
+    fireEvent.click(screen.getByRole('button',{name:'Search'}))
+    await screen.findByText('No matching events')
+    expect(screen.getAllByRole('button',{name:'Clear filters'})).toHaveLength(1)
+  })
   it('rejects a reversed price range before sending a search request',async()=>{
     call.mockResolvedValue({data:[],page:{nextOffset:null}})
     show(<Events/>)

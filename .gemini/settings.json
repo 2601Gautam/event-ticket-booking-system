@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "^run_shell_command$",
+        "hooks": [
+          {
+            "name": "impeccable-session",
+            "type": "command",
+            "command": "$hookPath = Join-Path $env:USERPROFILE '.gemini/skills/impeccable/scripts/impeccable.cmd'; if (Test-Path -LiteralPath $hookPath) { & $hookPath hook }",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "name": "impeccable-completion",
+            "type": "command",
+            "command": "$hookPath = Join-Path $env:USERPROFILE '.gemini/skills/impeccable/scripts/impeccable.cmd'; if (Test-Path -LiteralPath $hookPath) { & $hookPath hook }",
+            "timeout": 30000
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { AlertCircle, LoaderCircle } from 'lucide-react'
+import { message } from './api'
+
+export function ErrorNotice({error}:{error:unknown}) {
+  return <p role="alert" className="notice error"><AlertCircle aria-hidden size={18}/>{message(error)}</p>
+}
+export function Loading() {
+  return <p role="status" className="notice"><LoaderCircle aria-hidden size={18} className="spinner"/> Loading…</p>
+}
+export function Empty({title,children}:{title:string;children?:ReactNode}) {
+  return <section className="empty"><h2>{title}</h2>{children}</section>
+}
+export function Dialog({title,close,children}:{title:string;close:()=>void;children:ReactNode}) {
+  const ref=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{
+    const before=document.activeElement
+    const dialog=ref.current!
+    dialog.showModal()
+    return ()=>{
+      dialog.close()
+      if(before instanceof HTMLElement&&before.isConnected) before.focus()
+    }
+  },[])
+  return <dialog ref={ref} aria-label={title} onCancel={event=>{event.preventDefault();close()}}>
+    <h2>{title}</h2>{children}
+  </dialog>
+}
+export function Field({label,children}:{label:string;children:ReactNode}) {
+  return <label className="field"><span>{label}</span>{children}</label>
+}

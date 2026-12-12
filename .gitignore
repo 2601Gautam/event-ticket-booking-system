@@ -14,3 +14,7 @@ dist/
 benchmark-output.json
 .DS_Store
 Thumbs.db
+
+frontend/dist-qa-profile/
+frontend/test-results/
+frontend/playwright-report/

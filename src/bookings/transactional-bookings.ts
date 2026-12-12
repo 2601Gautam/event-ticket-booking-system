@@ -41,12 +41,15 @@ export class TransactionalBookings {
     })
   }
 
-  async book(eventId: string, tickets: number): Promise<Booking> {
+  async book(eventId: string, tickets: number, expectedUnitPrice?: number): Promise<Booking> {
     return this.repository.withBookingTransaction(async transaction => {
       const event = await transaction.lockEvent(eventId)
       if (!event) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
       const bookedAt = this.clock()
       const totalPrice = purchaseTotal(event, tickets, bookedAt)
+      if (expectedUnitPrice !== undefined && event.price !== expectedUnitPrice) {
+        throw new EngineError('PRICE_CHANGED', 'Ticket price changed. Review the new price before booking.')
+      }
       const booking: Booking = Object.freeze({
         id: this.nextId(), eventId, userId: this.userId, tickets, totalPrice, bookedAt, status: 'confirmed',
       })

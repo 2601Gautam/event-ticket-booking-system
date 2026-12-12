@@ -4,6 +4,7 @@ import type { Credentials } from '../auth/authentication.ts'
 import { Router } from 'express'
 import type { Authentication } from '../auth/authentication.ts'
 import { credentials } from '../auth/authentication.ts'
+import { currentActor, requireAuthentication } from './authorize.ts'
 import { body, noQuery } from './validation.ts'
 
 export function authRoutes(authentication: Authentication) {
@@ -12,6 +13,10 @@ export function authRoutes(authentication: Authentication) {
     response.set('Cache-Control', 'no-store')
     noQuery(request.query)
     next()
+  })
+  router.get('/me', requireAuthentication(authentication), (_request, response) => {
+    const { id, email, role } = currentActor(response)
+    response.json({ data: { id, email, role } })
   })
   router.post('/register', async (request, response) => {
     const input = body(request, ['email', 'password'])

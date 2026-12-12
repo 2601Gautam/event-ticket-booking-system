@@ -1,0 +1,410 @@
+[
+  {
+    "device": "desktop",
+    "run": 1,
+    "loginToListingMs": 294.3999999999651,
+    "searchMs": 75.80000000004657,
+    "bookingMs": 79.90000000002328,
+    "jsHeapBytes": 5803428,
+    "listing": {
+      "apiToFrameMs": 89.5,
+      "responseToFrameMs": 49.5
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      },
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 214.56400000000002,
+    "fcp": 214.56400000000002,
+    "cls": 0.0001262469719522517,
+    "tbt": 0,
+    "transfer": 171495,
+    "requests": 7
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "loginToListingMs": 303.0999999999767,
+    "searchMs": 77.59999999997672,
+    "bookingMs": 57.40000000002328,
+    "jsHeapBytes": 5788848,
+    "listing": {
+      "apiToFrameMs": 82.39999999996508,
+      "responseToFrameMs": 46.5
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 208.90370000000001,
+    "fcp": 208.90370000000001,
+    "cls": 0.0001262469719522517,
+    "tbt": 0,
+    "transfer": 171495,
+    "requests": 7
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "loginToListingMs": 252,
+    "searchMs": 71.59999999997672,
+    "bookingMs": 57.40000000002328,
+    "jsHeapBytes": 5784392,
+    "listing": {
+      "apiToFrameMs": 81.09999999997672,
+      "responseToFrameMs": 40.199999999953434
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 32
+      },
+      {
+        "type": "pointerup",
+        "ms": 32
+      },
+      {
+        "type": "click",
+        "ms": 32
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      },
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 16
+      },
+      {
+        "type": "pointerup",
+        "ms": 16
+      },
+      {
+        "type": "click",
+        "ms": 16
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 206.52710000000002,
+    "fcp": 206.52710000000002,
+    "cls": 0.0001262469719522517,
+    "tbt": 0,
+    "transfer": 171495,
+    "requests": 7
+  },
+  {
+    "device": "mobile",
+    "run": 1,
+    "loginToListingMs": 1124.5,
+    "searchMs": 252.5,
+    "bookingMs": 213.20000000001164,
+    "jsHeapBytes": 5870632,
+    "listing": {
+      "apiToFrameMs": 415.5,
+      "responseToFrameMs": 230
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 64
+      },
+      {
+        "type": "pointerup",
+        "ms": 64
+      },
+      {
+        "type": "click",
+        "ms": 64
+      },
+      {
+        "type": "pointerdown",
+        "ms": 48
+      },
+      {
+        "type": "pointerup",
+        "ms": 48
+      },
+      {
+        "type": "click",
+        "ms": 48
+      },
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 32
+      },
+      {
+        "type": "pointerup",
+        "ms": 32
+      },
+      {
+        "type": "click",
+        "ms": 32
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 757.3511000000001,
+    "fcp": 757.3511000000001,
+    "cls": 0.0002392822624366897,
+    "tbt": 7,
+    "transfer": 171495,
+    "requests": 7
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "loginToListingMs": 1141.899999999965,
+    "searchMs": 277.5,
+    "bookingMs": 210.39999999996508,
+    "jsHeapBytes": 5858464,
+    "listing": {
+      "apiToFrameMs": 386.3999999999651,
+      "responseToFrameMs": 188.79999999998836
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 80
+      },
+      {
+        "type": "pointerup",
+        "ms": 80
+      },
+      {
+        "type": "click",
+        "ms": 80
+      },
+      {
+        "type": "pointerdown",
+        "ms": 48
+      },
+      {
+        "type": "pointerup",
+        "ms": 48
+      },
+      {
+        "type": "click",
+        "ms": 48
+      },
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 40
+      },
+      {
+        "type": "pointerup",
+        "ms": 40
+      },
+      {
+        "type": "click",
+        "ms": 40
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 756.9422,
+    "fcp": 756.9422,
+    "cls": 0.0002392822624366897,
+    "tbt": 5,
+    "transfer": 171495,
+    "requests": 7
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "loginToListingMs": 1131.2000000000116,
+    "searchMs": 304.5,
+    "bookingMs": 212.79999999998836,
+    "jsHeapBytes": 5919672,
+    "listing": {
+      "apiToFrameMs": 416.70000000001164,
+      "responseToFrameMs": 227.70000000001164
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "ms": 80
+      },
+      {
+        "type": "pointerup",
+        "ms": 80
+      },
+      {
+        "type": "click",
+        "ms": 80
+      },
+      {
+        "type": "pointerdown",
+        "ms": 64
+      },
+      {
+        "type": "pointerup",
+        "ms": 64
+      },
+      {
+        "type": "click",
+        "ms": 64
+      },
+      {
+        "type": "pointerdown",
+        "ms": 24
+      },
+      {
+        "type": "pointerup",
+        "ms": 24
+      },
+      {
+        "type": "click",
+        "ms": 24
+      },
+      {
+        "type": "pointerdown",
+        "ms": 32
+      },
+      {
+        "type": "pointerup",
+        "ms": 32
+      },
+      {
+        "type": "click",
+        "ms": 32
+      }
+    ],
+    "performance": 100,
+    "accessibility": 100,
+    "lcp": 756.3022000000001,
+    "fcp": 756.3022000000001,
+    "cls": 0.0002392822624366897,
+    "tbt": 4,
+    "transfer": 171495,
+    "requests": 7
+  }
+]

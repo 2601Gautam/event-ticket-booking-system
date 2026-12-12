@@ -49,3 +49,5 @@ Run from the repository root.
     ℹ all files       | 100.00 |   100.00 |  100.00 | 
     ℹ ----------------------------------------------------------------
     ℹ end of coverage report
+
+[Phase 5 production browser, component and backend test reports](PHASE5-RELEASE.md)

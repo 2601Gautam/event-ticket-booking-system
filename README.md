@@ -9,7 +9,7 @@ An event catalog and booking engine with two execution paths. Phase 1 is a singl
 3. Start the development database with `docker compose up -d --wait postgres`. Run `npm run db:migrate`.
 4. Set `JWT_SIGNING_KEY` as described in the [API startup guide](API.md). Run `npm start`, then register a user or provision an administrator.
 
-The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. The frontend remains a later-phase acceptance item. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
+The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. House List is the React, TypeScript and Tailwind frontend. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
 For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
@@ -29,6 +29,9 @@ Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local 
 
 ## My AI Usage
 
+In Phase 5 I used Codex to implement the React flows, write component and browser tests, and measure the production build. Frontend-skill informed the editorial hierarchy, Impeccable informed the visual audit, and the published UI/UX Pro Max guidance informed form labels, contrast and touch targets. Playwright ran the customer and administrator journeys with a real API and disposable PostgreSQL. The test-first review caught an outdated cancellation dialog and duplicate search resets. Inspecting the Lighthouse request chain led to loading the sign-in form with the shell. [Phase 5 conversation](prompts/codex-phase-5.jsonl)
+
+
 For Phase 4 I used OpenAI Codex to write concurrency regressions before changing the HTTP deadlock response, build and run the sustained and flash-sale workloads, compare per-process connection pools, and prepare the engineering review. It exercised guarded Neon staging with temporary permissions, reported the setup failure and recovered the role, and documented the threshold that stopped the cloud run. The pool comparison helped distinguish checkout queueing from time spent waiting on row locks. The results led to keeping the existing booking transaction and pool default. [Phase 4 conversation](prompts/codex-phase-4.txt)
 
 I used OpenAI Codex for the Phase 3 security design, test-first authentication changes, authorization review, staging verification, performance runs, and review preparation. Codex used isolated PostgreSQL for destructive fixtures and a separate Neon endpoint for the cloud smoke and read-only timing probe. It preserved both JWT timing runs and distinguished expected throttling from successful requests. I also used it for assessment review, architecture design, test-first implementation, code review, migration and repository development, REST integration, Neon configuration verification, benchmarking, and release preparation. Codex wrote and ran tests and benchmark scripts and used the measured PostgreSQL and Docker output in the reports.
@@ -36,3 +39,15 @@ I used OpenAI Codex for the Phase 3 security design, test-first authentication c
 The main benefit was the shorter feedback loop between a failing test, a verified fix, and a reviewable commit. Phase 1 event-management work grouped several behaviors into shared red–green cycles. Later work used separate failing-test and fix commits where applicable. Benchmark smoke runs exposed missing instrumentation and were excluded from the baseline after the harness was corrected. I approved the Phase 1 design and requested the follow-up architecture and database work.
 
 The [Phase 1 conversation](prompts/codex-phase-1.txt) and its [continuation through the Phase 2 review preparation](prompts/codex-phase-2.txt) and the [continuation through Phase 3 review preparation](prompts/codex-phase-3.txt) preserve the visible conversation, with permitted local-path and personal-information redactions.
+
+## Phase 5 frontend
+
+House List provides attendee discovery and booking alongside the admin event catalog. See [local development, deployment preparation, and limitations](PHASE5-IMPLEMENTATION.md).
+
+After starting the backend, run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Open the printed URL and register. Administrator accounts use the separate provisioning command in API.md. Build with `npm --prefix frontend run build`.
+
+![Desktop discovery](qa/phase5/screens/1440/discovery.png)
+
+![Mobile ticket selection](qa/phase5/screens/390/detail.png)
+
+[Phase 5 acceptance, accessibility and benchmark results](PHASE5-RELEASE.md) · [Deployment instructions](PHASE5-IMPLEMENTATION.md#deployment-preparation)

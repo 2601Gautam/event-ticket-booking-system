@@ -1,0 +1,37 @@
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1648 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.41 kB │ gzip:  0.30 kB
+dist/assets/instrument-serif-latin-400-normal-BVbkICAY.woff    18.34 kB
+dist/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2   21.03 kB
+dist/assets/inter-latin-400-normal-C38fXH4l.woff2              23.66 kB
+dist/assets/inter-latin-600-normal-LgqL8muc.woff2              24.45 kB
+dist/assets/inter-latin-400-normal-CyCys3Eg.woff               30.70 kB
+dist/assets/inter-latin-600-normal-CiBQ2DWP.woff               31.26 kB
+dist/assets/index-CZYXX1bb.css                                 13.35 kB │ gzip:  3.98 kB
+dist/assets/useQuery-jqLzjddj.js                                0.10 kB │ gzip:  0.11 kB
+dist/assets/useInfiniteQuery-DXGehgdh.js                        1.16 kB │ gzip:  0.50 kB
+dist/assets/bookings-puvYlVr-.js                                2.91 kB │ gzip:  1.29 kB
+dist/assets/detail-BVmhTtHh.js                                  4.01 kB │ gzip:  1.68 kB
+dist/assets/events-DbPGwD-3.js                                  4.92 kB │ gzip:  1.97 kB
+dist/assets/admin-C_JDIHOV.js                                   7.37 kB │ gzip:  2.68 kB
+dist/assets/useBaseQuery-DDAbqeLi.js                            7.96 kB │ gzip:  2.92 kB
+dist/assets/index-B2UCCEGJ.js                                 300.45 kB │ gzip: 95.79 kB
+✓ built in 4.82s
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\competition.spec.ts:27:1 › two buyers race for the last seat and two owner sessions cancel the winner once (3.6s)
+  ok  2 tests\competition.spec.ts:59:1 › customer deep links enforce role and a rejected session returns to sign in (1.4s)
+  ok  3 tests\competition.spec.ts:70:1 › double submit with a lost booking response cannot repeat the purchase (1.6s)
+  ok  4 tests\competition.spec.ts:97:36 › search recovery and keyboard at 390 (3.8s)
+  ok  5 tests\competition.spec.ts:97:36 › search recovery and keyboard at 768 (3.1s)
+  ok  6 tests\competition.spec.ts:97:36 › search recovery and keyboard at 1440 (3.4s)
+  ok  7 tests\entry.spec.ts:2:1 › sign-in is ready without a serial route script on a cold production navigation (663ms)
+  ok  8 tests\flows.spec.ts:14:36 › real booking and admin flow at 390 (13.6s)
+  ok  9 tests\flows.spec.ts:14:36 › real booking and admin flow at 768 (15.4s)
+  ok 10 tests\flows.spec.ts:14:36 › real booking and admin flow at 1440 (15.4s)
+
+  10 passed (1.2m)

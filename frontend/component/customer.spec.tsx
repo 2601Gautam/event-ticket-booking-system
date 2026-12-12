@@ -1,0 +1,92 @@
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
+import {cleanup,render,screen,fireEvent,waitFor,within} from '@testing-library/react'
+import {QueryClient,QueryClientProvider} from '@tanstack/react-query'
+import {MemoryRouter} from 'react-router-dom'
+import {useApi,useSession} from '../src/app/session'
+import {ApiError} from '../src/shared/api'
+import Auth from '../src/features/auth'
+import Events from '../src/features/events'
+import Bookings from '../src/features/bookings'
+
+vi.mock('../src/app/session',()=>({useApi:vi.fn(),useSession:vi.fn()}))
+const call=vi.fn()
+function show(view:React.ReactNode){
+  return render(<MemoryRouter><QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}>{view}</QueryClientProvider></MemoryRouter>)
+}
+beforeEach(()=>{
+  vi.resetAllMocks()
+  vi.mocked(useApi).mockReturnValue(call)
+  vi.mocked(useSession).mockReturnValue({user:null,expired:false,signIn:vi.fn(),logout:vi.fn(),expire:vi.fn()})
+  HTMLDialogElement.prototype.showModal=function(){this.open=true}
+  HTMLDialogElement.prototype.close=function(){this.open=false}
+})
+afterEach(cleanup)
+describe('account form',()=>{
+  it('rejects invalid email and short passwords, and allows password inspection',()=>{
+    show(<Auth register/>)
+    const email=screen.getByLabelText('Email') as HTMLInputElement
+    fireEvent.change(email,{target:{value:'invalid'}})
+    expect(email.validity.typeMismatch).toBe(true)
+    const password=screen.getByLabelText('Password') as HTMLInputElement
+    expect(password.minLength).toBe(12)
+    fireEvent.click(screen.getByRole('button',{name:'Show password'}))
+    expect(password.type).toBe('text')
+    fireEvent.click(screen.getByRole('button',{name:'Hide password'}))
+    expect(password.type).toBe('password')
+  })
+  it('keeps the form usable after a rejected login',async()=>{
+    const session=useSession()
+    vi.mocked(session.signIn).mockRejectedValue(new Error('Invalid credentials'))
+    show(<Auth/>)
+    fireEvent.change(screen.getByLabelText('Email'),{target:{value:'a@example.test'}})
+    fireEvent.change(screen.getByLabelText('Password'),{target:{value:'fictional'}})
+    fireEvent.click(screen.getByRole('button',{name:'Sign in'}))
+    expect((await screen.findByRole('alert')).textContent).toContain('Invalid credentials')
+    expect((screen.getByRole('button',{name:'Sign in'}) as HTMLButtonElement).disabled).toBe(false)
+  })
+})
+describe('discovery',()=>{
+  it('announces loading, offers retry after a network failure, then shows the empty collection',async()=>{
+    let reject!:(reason:Error)=>void
+    call.mockImplementationOnce(()=>new Promise((_,r)=>{reject=r})).mockResolvedValue({data:[],page:{nextOffset:null}})
+    show(<Events/>)
+    expect(screen.getByRole('status').textContent).toMatch(/Loading/)
+    reject(new Error('Connection interrupted'))
+    expect((await screen.findByRole('alert')).textContent).toContain('Connection interrupted')
+    fireEvent.click(screen.getByRole('button',{name:'Try again'}))
+    await screen.findByRole('heading',{name:'No upcoming events'})
+    expect(call).toHaveBeenCalledTimes(2)
+  })
+  it('offers a single reset in empty search results',async()=>{
+    call.mockResolvedValue({data:[],page:{nextOffset:null}})
+    show(<Events/>)
+    await screen.findByText('No upcoming events')
+    fireEvent.change(screen.getByLabelText('Event name'),{target:{value:'absent'}})
+    fireEvent.click(screen.getByRole('button',{name:'Search'}))
+    await screen.findByText('No matching events')
+    expect(screen.getAllByRole('button',{name:'Clear filters'})).toHaveLength(1)
+  })
+  it('rejects a reversed price range before sending a search request',async()=>{
+    call.mockResolvedValue({data:[],page:{nextOffset:null}})
+    show(<Events/>)
+    await screen.findByText('No upcoming events')
+    fireEvent.click(screen.getByRole('button',{name:'Filters'}))
+    fireEvent.change(screen.getByLabelText('Minimum price'),{target:{value:'25'}})
+    fireEvent.change(screen.getByLabelText('Maximum price'),{target:{value:'12'}})
+    fireEvent.click(screen.getByRole('button',{name:'Search'}))
+    expect(screen.getByRole('alert').textContent).toContain('Maximum price')
+    expect(call).toHaveBeenCalledTimes(1)
+  })
+})
+it('dismisses a stale confirmation and reports a cancellation already completed in another session',async()=>{
+  const booking={id:'booking',eventId:'event',bookedAt:'2026-01-01T00:00:00Z',tickets:1,totalPrice:1000,event:{name:'Jazz',archived:false,startsAt:'2040-01-01T00:00:00Z'}}
+  const page=(status:string)=>({data:[{...booking,status}],page:{nextOffset:null}})
+  call.mockResolvedValueOnce(page('confirmed')).mockRejectedValueOnce(new ApiError(409,'BOOKING_CANCELLED','Booking already cancelled')).mockResolvedValue(page('cancelled'))
+  show(<Bookings/>)
+  fireEvent.click(await screen.findByRole('button',{name:'Cancel booking'}))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:'Cancel booking'}))
+  await screen.findByText('cancelled',{exact:true})
+  await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull())
+  expect(screen.getByRole('status').textContent).toContain('already cancelled')
+  expect(screen.queryByRole('button',{name:'Cancel booking'})).toBeNull()
+})

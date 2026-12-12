@@ -1,0 +1,37 @@
+{
+  "name": "house-list",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test src/shared/*.test.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@tailwindcss/vite": "^4",
+    "@tanstack/react-query": "^5",
+    "lucide-react": "^0.468",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7",
+    "tailwindcss": "^4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "@vitest/coverage-v8": "^3.2.7",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.2.0",
+    "lighthouse": "^13.8.0",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^3.2.7"
+  }
+}

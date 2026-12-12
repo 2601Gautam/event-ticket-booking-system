@@ -117,3 +117,6 @@ dialog::backdrop { background:#19191966; }
 .lead img { filter:saturate(.78); }
 .catalog-table td:last-child a,.catalog-mobile a { display:inline-flex; align-items:center; min-height:44px; }
 @media (max-width:650px) { .section-head {align-items:flex-start;} }
+.editor-group { min-width:0; margin:0; padding:14px 0 8px; border:0; border-top:1px solid var(--color-line); }
+.editor-group legend { padding-inline-end:12px; font-weight:600; }
+.editor-group .muted { font-size:.875rem; }

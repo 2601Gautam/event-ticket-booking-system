@@ -41,3 +41,24 @@ export function searchQuery(filters: Filters) {
   if (result.has('minPrice')&&result.has('maxPrice')&&Number(result.get('minPrice'))>Number(result.get('maxPrice'))) throw new Error('Maximum price must be at least the minimum.')
   return result.toString()
 }
+
+export function localEventFields(value: string) {
+  const instant = new Date(value)
+  const pad = (part: number) => String(part).padStart(2, '0')
+  return {
+    day: instant.getFullYear() + '-' + pad(instant.getMonth() + 1) + '-' + pad(instant.getDate()),
+    time: [instant.getHours(), instant.getMinutes(), instant.getSeconds()].map(pad).join(':'),
+  }
+}
+
+export function eventStart(day: string, time: string, original?: string) {
+  if (!day || !time) throw new Error('Choose an event date and time.')
+  const seconds = time.length === 5 ? time + ':00' : time
+  const initial = original ? localEventFields(original) : undefined
+  if (initial?.day === day && initial.time === seconds) return original!
+  const instant = new Date(day + 'T' + seconds)
+  if (!Number.isFinite(instant.getTime())) throw new Error('Choose a valid event date and time.')
+  const local = localEventFields(instant.toISOString())
+  if (local.day !== day || local.time !== seconds) throw new Error('Choose a valid date and time in your timezone.')
+  return instant.toISOString()
+}

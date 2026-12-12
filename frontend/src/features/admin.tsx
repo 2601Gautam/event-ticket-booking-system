@@ -4,7 +4,7 @@ import { useInfiniteQuery,useQuery,useQueryClient } from '@tanstack/react-query'
 import { Plus } from 'lucide-react'
 import { useApi } from '../app/session'
 import { ambiguous,type EventRecord,type Page } from '../shared/api'
-import { date,minorUnits,money,quantity } from '../shared/format'
+import { date,eventStart,localEventFields,minorUnits,money,quantity } from '../shared/format'
 import { Dialog,Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 export default function Admin(){
@@ -69,8 +69,7 @@ function EventForm({event}:{event?:EventRecord}){
     const input=new FormData(form.currentTarget)
     void run(async()=>{
       const value=(name:string)=>String(input.get(name)??'').trim()
-      const startsAt=value('startsAt')
-      if(!/\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(startsAt)||!Number.isFinite(Date.parse(startsAt))) throw new Error('Enter a valid date and time with an explicit UTC offset.')
+      const startsAt=eventStart(value('eventDate'),value('eventTime'),event?.startsAt)
       const body={code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
         ...(!event?{seats:minorSeats(value('seats'))}:{})}
       await call('/events'+(event?'/'+event.id:''),{method:event?'PUT':'POST',body})
@@ -79,14 +78,23 @@ function EventForm({event}:{event?:EventRecord}){
     },setError)
   }
   function minorSeats(raw:string){return raw==='0'?0:quantity(raw)}
+  const schedule=event?localEventFields(event.startsAt):undefined
+  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone
   return <><form className="form editor" onSubmit={save}>
-    <div className="fields">
+    <fieldset className="editor-group"><legend>Event details</legend><div className="fields">
       {(['name','code','venue','category'] as const).map(key=><Field key={key} label={{name:'Event name',code:'Event code',venue:'Venue',category:'Category'}[key]}><input name={key} maxLength={200} required defaultValue={event?.[key]}/></Field>)}
-      <Field label="Start time with timezone"><input name="startsAt" required defaultValue={event?.startsAt} placeholder="2030-12-04T19:30:00+05:30" aria-describedby="time-hint"/></Field>
-      <Field label="Ticket price"><input name="price" inputMode="decimal" required defaultValue={event?(event.price/100).toFixed(2):undefined}/></Field>
-      {!event&&<Field label="Initial seats"><input name="seats" type="number" min="0" step="1" required/></Field>}
-    </div>
-    <p id="time-hint" className="muted">Include seconds and a UTC offset, for example 2030-12-04T19:30:00+05:30.</p>
+    </div></fieldset>
+    <fieldset className="editor-group"><legend>Schedule</legend>
+      <div className="fields">
+        <Field label="Event date"><input name="eventDate" type="date" required defaultValue={schedule?.day} aria-describedby="time-hint"/></Field>
+        <Field label="Start time"><input name="eventTime" type="time" step={event ? 1 : 60} required defaultValue={schedule?.time} aria-describedby="time-hint"/></Field>
+      </div>
+      <p id="time-hint" className="muted">Date and time use this device’s timezone ({timezone}).</p>
+    </fieldset>
+    <fieldset className="editor-group"><legend>Tickets</legend><div className="fields">
+      <Field label="Ticket price"><input name="price" inputMode="decimal" placeholder="0.00" required defaultValue={event?(event.price/100).toFixed(2):undefined}/></Field>
+      {!event&&<Field label="Initial seats"><input name="seats" type="number" min="0" step="1" placeholder="0" required/></Field>}
+    </div></fieldset>
     {error!=null&&<ErrorNotice error={error}/>}
     <div className="actions"><Link className="button" to="/admin/events">Back to catalog</Link><button className="button primary" disabled={pending||uncertain}>{pending?'Please wait…':'Save event'}</button></div>
     </form>

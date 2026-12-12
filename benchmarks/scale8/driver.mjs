@@ -154,6 +154,18 @@ async function trial(workload,vu,trialNo,duration=0){
 async function main(){
   const [n,mode]=process.argv.slice(2)
   await setup(Number(n))
+  if(mode==='validation'){
+    // Only for growing-budget configurations that passed the 10-client sustained screen.
+    await trial('balanced',10,0)
+    for(const vu of [50,100]){
+      for(let i=1;i<=3;i++){
+        const row=await trial('sustained',vu,i,15000)
+        if(row.stop.length){await reset();return}
+      }
+    }
+    await reset()
+    return
+  }
   const workloads=mode==='special'?['read','distributed','hot','race','duplicate','flash']:
     mode==='policy'?['balanced']:['balanced','sustained']
   let tenPassed=false

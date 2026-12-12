@@ -5,6 +5,7 @@ foreach ($group in $Series.Split(',')) {
   $sizes=switch ($group) {
     'fixed' {1,2,4,8}
     'growing' {1,2,4,8}
+    'validation' {4,8}
     'policy' {2,4,8}
     'special' {4}
     default {throw 'Unknown series'}
@@ -12,8 +13,8 @@ foreach ($group in $Series.Split(',')) {
   foreach ($size in $sizes) {
     if($Only -and $Only -ne $size){continue}
     $env:SCALE_REPLICAS="$size"
-    $env:LAB_CPU=if($group -eq 'growing'){'1'}else{[string](2/$size)}
-    $env:LAB_MEM=if($group -eq 'growing'){'384'}else{[string](3072/$size)}
+    $env:LAB_CPU=if($group -in 'growing','validation'){'1'}else{[string](2/$size)}
+    $env:LAB_MEM=if($group -in 'growing','validation'){'384'}else{[string](3072/$size)}
     $env:BALANCER_DIRECTIVE=if($group -eq 'policy'){'least_conn;'}else{''}
     $out="benchmarks/scale8/raw/$Prefix-$group-$size.jsonl"
     if(Test-Path $out){throw "Results already exist $out"}

@@ -177,13 +177,55 @@ async function reliability(cookie) {
   } finally {docker(['start',victim])}
 }
 
+// Hold the insert after deduction, locate its actual worker, and send SIGTERM
+// while PostgreSQL confirms that the transaction is in flight.
+async function drainDuringInsert() {
+  const workers=docker([...compose,'ps','-q','api']).split(/\s+/)
+  const addresses=new Map(workers.map(worker=>[
+    docker(['inspect','-f','{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}',worker]),worker]))
+  assert.equal(addresses.size,2)
+  const key={'Idempotency-Key':randomUUID()}
+  const fixture='delay_'+run.replaceAll('-','')
+  sql(`CREATE FUNCTION ${fixture}() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN PERFORM pg_sleep(3); RETURN NEW; END; $$;
+    CREATE TRIGGER ${fixture} BEFORE INSERT ON bookings FOR EACH ROW
+    WHEN (NEW.event_id='${eventId}') EXECUTE FUNCTION ${fixture}()`)
+  const purchase=send(reserve,{tickets:1},key).catch(()=>({status:0}))
+  let victim
+  try {
+    for(let i=0;i<6 && !victim;i++){
+      await pause(100) // let fetch dispatch before the synchronous observation
+      const ip=sql("SELECT host(client_addr) FROM pg_stat_activity WHERE usename='ticket_runtime' AND wait_event='PgSleep' AND query LIKE 'INSERT INTO bookings%'")
+      victim=addresses.get(ip)
+    }
+    assert.ok(victim,'No sleeping insert observed on a replica')
+    docker(['kill','--signal=TERM',victim])
+    const stillWaiting=sql("SELECT count(*) FROM pg_stat_activity WHERE usename='ticket_runtime' AND wait_event='PgSleep'")
+    assert.equal(stillWaiting,'1','Signal arrived after insert completed')
+    const reply=await purchase
+    assert.equal(reply.status,201)
+    assert.equal(docker(['wait',victim]),'0')
+    await pause(3500)
+    const replay=await expect(reserve,{tickets:1},201,key)
+    assert.notEqual(reply.instance,replay.instance)
+    assert.equal(reply.data.id,replay.data.id)
+    save({kind:'drain',replicas:2,signal:'SIGTERM',duringInsert:true,exitCode:0,replayedOnPeer:true,
+      inventory:reconcile(200,1)})
+  } finally {
+    await purchase
+    sql(`DROP TRIGGER ${fixture} ON bookings; DROP FUNCTION ${fixture}()`)
+    if(victim) docker(['start',victim])
+  }
+}
+
 async function main(){
+  const drainOnly=process.argv[3]==='--drain'
   const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
   assert.equal(docker([...compose,'exec','-T','redis','redis-cli','DBSIZE']),'0','Require a fresh local Redis fixture')
   const pgMax=Number(sql("SHOW max_connections"))
-  writeFileSync(output,JSON.stringify({kind:'config',commit,pgMax,apiBudget:16,users:16,node:process.version,
+  writeFileSync(output,JSON.stringify({kind:'config',commit,pgMax,apiBudget:16,users:drainOnly?1:16,node:process.version,
     started:new Date().toISOString(),database:'local Compose PostgreSQL',redis:'local Redis 7'})+'\n',{flag:'wx'})
-  await start(1,'round_robin')
+  await start(drainOnly?2:1,'round_robin')
   actor=(await expect('/api/auth/register',account,201)).data.id
   assert.match(actor,/^[0-9a-f-]{36}$/)
   const login=await expect('/api/auth/login',{...account,persistSession:true})
@@ -193,6 +235,7 @@ async function main(){
   sql(`INSERT INTO events (id,name,code,code_key,venue,category,starts_at,price,seats)
     VALUES ('${eventId}','Scale test','${run}','${run}','Test Hall','Music',now()+interval '1 day',100,200)`)
   try {
+    if(drainOnly) return await drainDuringInsert()
     for(const replicas of [1,2,4,8]){
       for(const strategy of replicas===1?['round_robin']:['round_robin','least_conn']){
         if(replicas>1) await start(replicas,strategy)

@@ -1,0 +1,5 @@
+{"kind":"config","commit":"0c30839aa72544d00cc72861e83a911dc01203c2","pgMax":100,"apiBudget":16,"users":16,"node":"v24.16.0","started":"2026-12-12T16:14:21.045Z","database":"local Compose PostgreSQL","redis":"local Redis 7"}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":1,"requests":160,"elapsedMs":536.1269000000002,"rps":298,"p50":25.59,"p95":216.79,"p99":266.67,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":2,"requests":160,"elapsedMs":444.21619999999984,"rps":360,"p50":21.07,"p95":191.57,"p99":213.58,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":3,"requests":160,"elapsedMs":488.6309999999994,"rps":327,"p50":20.58,"p95":219.34,"p99":245.1,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"cleanup","removed":true}

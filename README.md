@@ -2,6 +2,8 @@
 
 An event catalog and booking engine with two execution paths. Phase 1 is a single-user TypeScript engine with in-memory storage. Phase 2 added Express and PostgreSQL persistence. Phase 3 protects the REST API with Argon2id passwords, short-lived JWTs, and role-based access. Phase 4 verifies PostgreSQL concurrency across independent API processes and reports overload behavior. Both execution paths use the same pricing, ownership, timing, and inventory rules.
 
+[Phase 8 local scaling experiment](PHASE8-SCALING.md) runs one to eight API replicas behind Nginx with a fixed aggregate PostgreSQL budget. Redis coordinates registration and login attempts. Catalog caching remains off by default. The experiment uses disposable local data and leaves the regular single-server startup unchanged.
+
 ## Run the backend locally
 
 1. Install Node.js 24 or later and Docker with Compose. Run `npm ci`.
@@ -25,9 +27,11 @@ The Phase 1 in-memory benchmark covered 699,300 timed operations per version. Th
 
 See [cumulative results](PERFORMANCE.md), the [Phase 2 comparison, charts, and reproduction instructions](PHASE2-PERFORMANCE.md), and the [raw Docker runs](phase2-benchmark-docker.json). The [Phase 3 report](PHASE3-PERFORMANCE.md) compares matched control and authenticated workloads and keeps the read-only Neon measurements separate.
 
-Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local Docker during three 15-second trials. The 10-connection default was retained. Separate staging measurements stopped at five virtual users after a trial exceeded its latency threshold. Booking and cancellation are atomic, and repeated cancellation restores inventory only once. Booking POSTs do not implement idempotency keys, so reconcile history before retrying an ambiguous purchase. [Concurrency and performance report](PHASE4-STRESS.md)
+Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local Docker during three 15-second trials. The 10-connection default was retained. Separate staging measurements stopped at five virtual users after a trial exceeded its latency threshold. Booking and cancellation are atomic, and repeated cancellation restores inventory only once. Phase 8 adds an optional [booking replay key](API.md). Reconcile history before retrying a purchase made without a key. [Concurrency and performance report](PHASE4-STRESS.md)
 
 ## My AI Usage
+
+In Phase 8 I used Codex to trace per-process state, implement and test shared authentication limits, configure Nginx, verify PostgreSQL-backed booking retries, and measure local replica behavior. Early checks exposed delayed Redis recovery and a pool timeout returning HTTP 500. The owner chose local Redis only. No managed counter verification was performed.
 
 I used Codex to implement the staging-only Upstash adapter, instrument matched Neon workloads, run the regression suites and report both gains and regressions. [Managed experiment results](PHASE7-MANAGED-RESULTS.md)
 

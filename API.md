@@ -1,8 +1,8 @@
-# Phase 3 REST API
+# REST API
 
 ## Run locally
 
-Follow [PostgreSQL setup](POSTGRESQL.md). Apply both Prisma migrations with `npm run db:migrate`. Set `JWT_SIGNING_KEY` to a cryptographically random base64url value of at least 32 decoded bytes. Generate it in your local secret store. Keep it out of Git, command arguments, reports, and application logs. Start the loopback server with `npm start` and optionally set `API_PORT` or a comma-separated `CORS_ORIGINS` allowlist.
+Follow [PostgreSQL setup](POSTGRESQL.md). Apply the Prisma migrations with `npm run db:migrate`. Set `JWT_SIGNING_KEY` to a cryptographically random base64url value of at least 32 decoded bytes. Generate it in your local secret store. Keep it out of Git, command arguments, reports, and application logs. Start the loopback server with `npm start` and optionally set `API_PORT` or a comma-separated `CORS_ORIGINS` allowlist.
 
 Use `POST /api/auth/register` for a customer account. For an administrator, run `npm run auth:provision-admin` with `DIRECT_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` supplied through the operator environment. It creates a new account and refuses an existing email. Clear the provisioning password from that environment after use. Never supply the operator URL or provisioning password to the runtime service. Phase 2 fixture users keep booking history and cannot log in without credential enrollment.
 
@@ -19,7 +19,9 @@ Send access tokens via `Authorization: Bearer <token>` over HTTPS outside loopba
 
 Every event and booking route requires authentication. Both roles can browse, search, book and access their own booking history. Only ADMIN can create, edit, archive and add seats. Only the original owner can cancel a booking, including when the caller is ADMIN. `401` denotes missing or invalid authentication and `403` denotes insufficient privileges or an ownership failure.
 
-The server sends security headers and allows only configured cross-origin clients. Registration and login share a limit of 10 requests per source IP per 15 minutes and 60 total per process per minute. Login also limits failed attempts to five per normalized account per 15 minutes. Excess attempts return `429` with `Retry-After`. Forwarded IP headers are ignored. Behind a shared proxy, clients share the proxy's bucket until a trusted-proxy policy is configured. These local limits reset on restart and are per process.
+The server sends security headers and allows only configured cross-origin clients. Registration and login share a limit of 10 requests per source IP per 15 minutes and 60 total per minute. Login also limits failed attempts to five per normalized account per 15 minutes. Excess attempts return `429` with `Retry-After`. By default counters are process-local and reset on restart. In shared mode these limits span all replicas. A failed counter check returns 503 on registration or login. Ordinary protected endpoints still verify JWTs and database roles. Forwarded addresses are ignored by default. Only configure `TRUSTED_PROXY_IP` for a single ingress that replaces client forwarding headers. See the [replica configuration](PHASE8-SCALING.md).
+
+The running server adds `X-Request-Id` and `X-Instance-Id`. Public `GET /livez` tests process liveness. `GET /readyz` checks admission and a PostgreSQL probe. A draining or saturated worker returns 503 with `Retry-After: 1` for new work. Pool checkout deadlines return 503 with `DATABASE_BUSY`.
 
 ## Endpoints
 
@@ -67,7 +69,7 @@ Run `npm run test:postgres` against a dedicated PostgreSQL test instance. The su
 
 Run the complete Docker-isolated suite before changing a route contract. The [test report](PHASE2-TEST-REPORT.md) covers all nine routes, inventory and rollback, ownership, pagination, request limits, database outages and timeouts, and persistence across API restarts. Compare workload performance with the separate [Phase 2 benchmark](PHASE2-PERFORMANCE.md). Those reports describe the Phase 2 checkpoints. Phase 3 exercises the authenticated runtime separately. For its results, see the [test report](PHASE3-TEST-REPORT.md) and [staging smoke procedure](STAGING.md).
 
-Booking POST requests are independent purchases and have no idempotency key. If the outcome is unknown after a dropped response, reconcile the actor's booking history before retrying. Duplicate cancellation cannot restore seats twice.
+For `POST /api/events/:id/book`, send an optional `Idempotency-Key` of 1 to 128 ASCII letters, digits, underscores or hyphens. Generate a fresh random UUID per purchase intent and reuse it only for the same actor, event and payload. A successful retry returns 201 and the existing booking with its current status, even if later cancelled. Changing the quantity or supplying a different expected price returns 409 `IDEMPOTENCY_CONFLICT`. A rolled-back attempt consumes no key. Without a key, requests are independent purchases. After an ambiguous unkeyed response, reconcile booking history before retrying. Duplicate cancellation cannot restore seats twice.
 
 ## Phase 5 frontend contracts
 

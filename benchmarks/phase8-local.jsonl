@@ -1,0 +1,8 @@
+{"kind":"config","commit":"0c30839aa72544d00cc72861e83a911dc01203c2","pgMax":100,"apiBudget":16,"users":16,"node":"v24.16.0","started":"2026-12-12T16:15:35.615Z","database":"local Compose PostgreSQL","redis":"local Redis 7"}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":1,"requests":160,"elapsedMs":349.16560000000027,"rps":458,"p50":14.73,"p95":143.88,"p99":170.92,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":2,"requests":160,"elapsedMs":289.35449999999946,"rps":553,"p50":12.76,"p95":105.45,"p99":143.91,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":1,"strategy":"round_robin","trial":3,"requests":160,"elapsedMs":306.7417000000005,"rps":522,"p50":12.56,"p95":98.68,"p99":147.86,"sessions":16,"distribution":[160],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":2,"strategy":"round_robin","trial":1,"requests":160,"elapsedMs":232.57430000000022,"rps":688,"p50":14.24,"p95":69.83,"p99":88.85,"sessions":16,"distribution":[80,80],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":2,"strategy":"round_robin","trial":2,"requests":160,"elapsedMs":232.78529999999955,"rps":687,"p50":10.35,"p95":87.19,"p99":97.33,"sessions":16,"distribution":[80,80],"inventory":{"available":160,"confirmed":40}}
+{"kind":"mixed","replicas":2,"strategy":"round_robin","trial":3,"requests":160,"elapsedMs":196.3267999999989,"rps":815,"p50":11.06,"p95":65.85,"p99":82.86,"sessions":16,"distribution":[80,80],"inventory":{"available":160,"confirmed":40}}
+{"kind":"cleanup","removed":true}

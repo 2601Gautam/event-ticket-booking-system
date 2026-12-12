@@ -103,3 +103,7 @@ The Docker campaign measured 123 trials and 146,459 requests with zero unexpecte
 ## Managed catalog cache experiment
 
 Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+
+## Phase 8 local replica experiment
+
+With sixteen concurrent clients and a sixteen-connection aggregate budget, median throughput ranged from 541 requests/s on one replica to 888 on four with least connections. Eight with least connections yielded 770 requests/s. These short runs do not establish sustained capacity. [Trial ranges, tail latency, separate native smoke comparison and limitations](PHASE8-SCALING.md)

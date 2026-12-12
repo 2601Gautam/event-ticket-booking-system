@@ -188,3 +188,16 @@ flowchart LR
 ## Managed catalog cache experiment
 
 Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+
+## Phase 8 replica boundary
+
+```mermaid
+flowchart LR
+  Client --> Gateway[Nginx on loopback]
+  Gateway --> Workers[1 to 8 interchangeable Express workers]
+  Workers -->|JWT role, catalog, inventory and replay| DB[(PostgreSQL)]
+  Workers -->|Register and login limits| Bridge[Local Redis HTTP bridge]
+  Bridge --> Redis[(Redis)]
+```
+
+The server composition root owns health, admission, proxy trust, shared counter injection and drain. Application services own booking replay under the existing event lock. The booking primary key is the durable receipt. The domain has no dependency on the gateway or Redis. See the [decisions and limitations](PHASE8-SCALING.md).

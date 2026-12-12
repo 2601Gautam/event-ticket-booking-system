@@ -30,7 +30,9 @@ export default function Detail(){
     setError(null)
     try{
       const tickets=quantity(raw,event.seats)
-      const result=await call<{data:Booking}>('/events/'+event.id+'/book',{method:'POST',body:{tickets,expectedUnitPrice:event.price}})
+      const result=await call<{data:Booking}>('/events/'+event.id+'/book',{
+        method:'POST',idempotencyKey:crypto.randomUUID(),body:{tickets,expectedUnitPrice:event.price},
+      })
       setBooking(result.data)
     } catch(failure){
       setError(failure)

@@ -15,13 +15,14 @@ const messages: Record<string,string> = {
 }
 export const eventImageContentType = 'application/vnd.house-list.event-with-image+json'
 
-export async function api<T>(path:string, {token,method='GET',body,signal,contentType='application/json',responseType,credentials='omit'}:{
-  token?:string;method?:string;body?:unknown;signal?:AbortSignal;contentType?:string;responseType?:'blob';credentials?:'omit'|'include'
+export async function api<T>(path:string, {token,method='GET',body,signal,idempotencyKey,contentType='application/json',responseType,credentials='omit'}:{
+  token?:string;method?:string;body?:unknown;signal?:AbortSignal;idempotencyKey?:string;contentType?:string;responseType?:'blob';credentials?:'omit'|'include'
 } = {}): Promise<T> {
   let response:Response
   try {
     response=await fetch(base+'/api'+path,{method,signal,headers:{
       ...(token?{Authorization:'Bearer '+token}:{}),
+      ...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{}),
       ...(body!==undefined?{'Content-Type':contentType}:{}),
     },body:body===undefined?undefined:JSON.stringify(body),credentials,cache:'no-store',redirect:'error'})
   } catch(error) {

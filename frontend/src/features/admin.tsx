@@ -3,9 +3,10 @@ import { Link,Route,Routes,useNavigate,useParams } from 'react-router-dom'
 import { useInfiniteQuery,useQuery,useQueryClient } from '@tanstack/react-query'
 import { Plus } from 'lucide-react'
 import { useApi } from '../app/session'
-import { ambiguous,type EventRecord,type Page } from '../shared/api'
+import { ambiguous,eventImageContentType,type EventRecord,type Page } from '../shared/api'
 import { date,eventStart,localEventFields,minorUnits,money,quantity } from '../shared/format'
-import { EventArt,imageLink } from '../shared/event-art'
+import { imageLink } from '../shared/event-art'
+import { EventImageField,type ImageSelection } from './event-image-field'
 import { Dialog,Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 export default function Admin(){
@@ -47,10 +48,11 @@ function EventForm({event}:{event?:EventRecord}){
   const [action,setAction]=useState<'seats'|'archive'|null>(null)
   const [error,setError]=useState<unknown>(null),[dialogError,setDialogError]=useState<unknown>(null)
   const [notice,setNotice]=useState(''),[pending,setPending]=useState(false),[uncertain,setUncertain]=useState(false)
-  const [image,setImage]=useState(event?.imageUrl??'')
+  const [image,setImage]=useState<ImageSelection>({mode:'keep'})
+  const [preparingImage,setPreparingImage]=useState(false)
   const lock=useRef(false)
   async function refresh(){
-    await Promise.all(['admin-events','events','event','bookings'].map(key=>cache.invalidateQueries({queryKey:[key]})))
+    await Promise.all(['admin-events','events','event','bookings','event-image'].map(key=>cache.invalidateQueries({queryKey:[key]})))
   }
   async function run(operation:()=>Promise<void>,report:(error:unknown)=>void){
     if(lock.current||uncertain) return
@@ -68,15 +70,18 @@ function EventForm({event}:{event?:EventRecord}){
   }
   function save(form:FormEvent<HTMLFormElement>){
     form.preventDefault()
+    if(preparingImage) return
     const input=new FormData(form.currentTarget)
     void run(async()=>{
       const value=(name:string)=>String(input.get(name)??'').trim()
       const startsAt=eventStart(value('eventDate'),value('eventTime'),event?.startsAt)
-      const imageUrl=value('imageUrl')
+      const imageUrl=image.mode==='link'?image.url.trim():''
       if(imageUrl&&!imageLink(imageUrl)) throw new Error('Enter an HTTPS image URL.')
-      const body={imageUrl:imageUrl||null,code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
+      const artwork=image.mode==='file'?{imageUpload:image.base64}:image.mode==='link'?{imageUrl:imageUrl||null}:{}
+      const body={...artwork,code:value('code'),name:value('name'),venue:value('venue'),category:value('category'),startsAt,price:minorUnits(value('price')),
         ...(!event?{seats:minorSeats(value('seats'))}:{})}
-      await call('/events'+(event?'/'+event.id:''),{method:event?'PUT':'POST',body})
+      await call('/events'+(event?'/'+event.id:''),{method:event?'PUT':'POST',body,
+        ...(image.mode==='file'?{contentType:eventImageContentType}:{})})
       await refresh()
       nav('/admin/events')
     },setError)
@@ -101,12 +106,8 @@ function EventForm({event}:{event?:EventRecord}){
       {!event&&<Field label="Initial seats"><input name="seats" type="number" min="0" step="1" placeholder="0" required/></Field>}
     </div></fieldset>
     {error!=null&&<ErrorNotice error={error}/>}
-    <fieldset className="editor-group"><legend>Event image</legend>
-      <Field label="Image URL (optional)"><input name="imageUrl" type="url" maxLength={2048} placeholder="https://" value={image} onChange={e=>setImage(e.target.value)} aria-describedby="image-hint"/></Field>
-      <p id="image-hint" className="muted">Paste a public HTTPS link to a photo you have permission to use. A landscape image works best.</p>
-      {imageLink(image.trim())&&<EventArt key={image.trim()} url={image.trim()} preview/>}
-    </fieldset>
-    <div className="actions"><Link className="button" to="/admin/events">Back to catalog</Link><button className="button primary" disabled={pending||uncertain}>{pending?'Please wait…':'Save event'}</button></div>
+    <EventImageField event={event} selection={image} onChange={setImage} onBusy={setPreparingImage} disabled={pending||uncertain}/>
+    <div className="actions"><Link className="button" to="/admin/events">Back to catalog</Link><button className="button primary" disabled={pending||uncertain||preparingImage}>{pending?'Please wait…':'Save event'}</button></div>
     </form>
     {event&&<section className="admin-inventory"><h2>Inventory</h2><p>{event.seats} seats available</p>
       {notice&&<p className="notice success" role="status">{notice}</p>}

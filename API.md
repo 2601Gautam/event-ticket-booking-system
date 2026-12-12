@@ -83,3 +83,9 @@ The SPA uses bearer authorization with credential-free cross-origin fetch. Grant
 ### Optional event artwork
 
 Administrators may supply imageUrl on event creation and updates. Use a public HTTPS image URL without embedded credentials. Omit it on an update to retain the current image, or send null to remove it. Older events can continue without artwork. The browser loads images directly and shows a placeholder when an event has no usable artwork.
+
+### Image file uploads
+
+The admin form accepts one JPEG, PNG, or WebP file up to 10 MB. The browser resizes and re-encodes the file to a JPEG of at most 256 KiB. An admin client can submit that JPEG as Base64 in imageUpload with Content-Type application/vnd.house-list.event-with-image+json on event create or edit. Omit imageUpload and imageUrl to preserve the current image. Send imageUrl as null to clear it. A supplied imageUrl replaces a file.
+
+Event responses include hasImageFile when an uploaded image exists. Authenticated clients can retrieve the JPEG at GET /api/events/:id/image for an active event. Event lists and details do not embed the file bytes.

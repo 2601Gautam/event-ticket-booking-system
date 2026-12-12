@@ -1,5 +1,5 @@
 export type Actor = {id:string;email:string;role:'USER'|'ADMIN'}
-export type EventRecord = {id:string;code:string;name:string;venue:string;category:string;startsAt:string;price:number;seats:number;imageUrl?:string}
+export type EventRecord = {id:string;code:string;name:string;venue:string;category:string;startsAt:string;price:number;seats:number;imageUrl?:string;hasImageFile?:boolean}
 export type Booking = {id:string;eventId:string;tickets:number;totalPrice:number;bookedAt:string;status:'confirmed'|'cancelled';event?:{name:string;startsAt:string;archived:boolean}}
 export type Page<T> = {data:T[];page:{nextOffset:number|null}}
 
@@ -13,20 +13,23 @@ const messages: Record<string,string> = {
   DATABASE_BUSY:'The service is busy. Check your booking history before trying a purchase again.',
   AUTH_RATE_LIMITED:'Too many attempts. Please wait before trying again.',
 }
-export async function api<T>(path:string, {token,method='GET',body,signal}:{
-  token?:string;method?:string;body?:unknown;signal?:AbortSignal
+export const eventImageContentType = 'application/vnd.house-list.event-with-image+json'
+
+export async function api<T>(path:string, {token,method='GET',body,signal,contentType='application/json',responseType}:{
+  token?:string;method?:string;body?:unknown;signal?:AbortSignal;contentType?:string;responseType?:'blob'
 } = {}): Promise<T> {
   let response:Response
   try {
     response=await fetch(base+'/api'+path,{method,signal,headers:{
       ...(token?{Authorization:'Bearer '+token}:{}),
-      ...(body!==undefined?{'Content-Type':'application/json'}:{}),
+      ...(body!==undefined?{'Content-Type':contentType}:{}),
     },body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error'})
   } catch(error) {
     if(signal?.aborted) throw error
     throw new ApiError(0,'NETWORK',messages.NETWORK)
   }
   if(response.status===204) return undefined as T
+  if(response.ok&&responseType==='blob') return await response.blob() as T
   const result=await response.json().catch(()=>null)
   if(!response.ok || !result) {
     const code=result?.error?.code ?? 'UNEXPECTED_RESPONSE'

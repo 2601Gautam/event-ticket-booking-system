@@ -5,7 +5,7 @@ import { ArrowLeft,MapPin,CalendarDays } from 'lucide-react'
 import { useApi } from '../app/session'
 import { ambiguous,type Booking,type EventRecord } from '../shared/api'
 import { date,money,quantity } from '../shared/format'
-import { EventArt } from '../shared/event-art'
+import { EventArt,UploadedEventArt } from '../shared/event-art'
 import { ErrorNotice,Field,Loading } from '../shared/ui'
 
 export default function Detail(){
@@ -46,7 +46,7 @@ export default function Detail(){
       <div><p className="label">{event.category}</p><h1>{event.name}</h1>
         <p className="icon-line"><CalendarDays size={18} aria-hidden/>{date(event.startsAt)}</p>
         <p className="icon-line"><MapPin size={18} aria-hidden/>{event.venue}</p>
-        {event.imageUrl&&<EventArt key={event.imageUrl} url={event.imageUrl}/>}
+        {event.hasImageFile?<UploadedEventArt id={event.id}/>:event.imageUrl&&<EventArt key={event.imageUrl} url={event.imageUrl}/>}
       </div>
       <section className="purchase" aria-label="Ticket booking">
         {booking ? <div role="status"><p className="success">Booking confirmed</p><h2>Your tickets</h2><p>{booking.tickets} × ticket · {money(booking.totalPrice)}</p><p className="reference">Reference {booking.id}</p><Link className="button primary" to="/bookings">My bookings</Link></div>

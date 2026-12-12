@@ -140,3 +140,13 @@ dialog::backdrop { background:#19191966; }
   @keyframes event-enter { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
 }
 @media (max-width:650px) { .event-row-info .event-art { width:50px; } }
+
+.image-drop { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px; margin-bottom:14px;
+  border:1px dashed #8b8278; background:#fff; }
+.image-drop>svg { color:#9c2b20; flex:none; }
+.image-drop>div { flex:1 1 150px; }
+.image-drop p { margin:0; }
+.image-drop .drop-title { font-weight:600; }
+.image-drop[data-active=true] { border-color:var(--color-ember); background:#f8ede8; }
+.image-filename { overflow-wrap:anywhere; font-size:.9rem; }
+.image-remove { margin:4px 0 12px; text-decoration:underline; }

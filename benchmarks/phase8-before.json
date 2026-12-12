@@ -1,0 +1,2190 @@
+{
+  "mode": "smoke",
+  "commit": "8fbf2df5ae9c72cbc2ec08d1f0b95eb49d094b5e",
+  "node": "v24.16.0",
+  "os": "win32",
+  "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics",
+  "logicalCpu": 16,
+  "ramBytes": 16539348992,
+  "database": {
+    "version": "PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35225, 64-bit",
+    "max_connections": 100,
+    "shared_buffers": "128MB"
+  },
+  "levels": [
+    1,
+    10
+  ],
+  "limits": {
+    "p95Ms": 500,
+    "p99Ms": 1000,
+    "unexpectedRate": 0.01
+  },
+  "source": "closed loop, deterministic operation schedule; flash uses a simultaneous one-request burst",
+  "results": [
+    {
+      "workload": "hot",
+      "users": 1,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.023517900000000737,
+      "requests": 2,
+      "throughput": 85.04160660602933,
+      "booked": 2,
+      "bookingsPerSecond": 85.04160660602933,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 11.72059999999965,
+        "p50": 11.599899999999252,
+        "p95": 11.841300000000047,
+        "p99": 11.841300000000047,
+        "max": 11.841300000000047
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 11.72059999999965,
+          "p50": 11.599899999999252,
+          "p95": 11.841300000000047,
+          "p99": 11.841300000000047,
+          "max": 11.841300000000047
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.0961250000000291,
+        "p50": 0.0887000000000171,
+        "p95": 0.10820000000012442,
+        "p99": 0.10820000000012442,
+        "max": 0.10820000000012442
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 4.609450000000038,
+        "p50": 4.497900000000072,
+        "p95": 4.721000000000004,
+        "p99": 4.721000000000004,
+        "max": 4.721000000000004
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 1.192299999999932,
+        "p50": 0.9598999999998341,
+        "p95": 1.4247000000000298,
+        "p99": 1.4247000000000298,
+        "max": 1.4247000000000298
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 68.03328528482348,
+      "appRssBytes": [
+        96034816
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "hot",
+      "users": 1,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.020311800000000404,
+      "requests": 2,
+      "throughput": 98.4649317145679,
+      "booked": 2,
+      "bookingsPerSecond": 98.4649317145679,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 10.133350000000519,
+        "p50": 10.095100000000457,
+        "p95": 10.17160000000058,
+        "p99": 10.17160000000058,
+        "max": 10.17160000000058
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 10.133350000000519,
+          "p50": 10.095100000000457,
+          "p95": 10.17160000000058,
+          "p99": 10.17160000000058,
+          "max": 10.17160000000058
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.09635000000002947,
+        "p50": 0.0964000000001306,
+        "p95": 0.10770000000002256,
+        "p99": 0.10770000000002256,
+        "max": 0.10770000000002256
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 3.4982000000001108,
+        "p50": 3.110200000000077,
+        "p95": 3.8862000000001444,
+        "p99": 3.8862000000001444,
+        "max": 3.8862000000001444
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 0.7835000000000036,
+        "p50": 0.5975000000000819,
+        "p95": 0.9694999999999254,
+        "p99": 0.9694999999999254,
+        "max": 0.9694999999999254
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        96387072
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "hot",
+      "users": 1,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.015328799999999318,
+      "requests": 2,
+      "throughput": 130.47335734043688,
+      "booked": 2,
+      "bookingsPerSecond": 130.47335734043688,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 7.636500000000069,
+        "p50": 6.047700000000077,
+        "p95": 9.225300000000061,
+        "p99": 9.225300000000061,
+        "max": 9.225300000000061
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 7.636500000000069,
+          "p50": 6.047700000000077,
+          "p95": 9.225300000000061,
+          "p99": 9.225300000000061,
+          "max": 9.225300000000061
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.06862499999994043,
+        "p50": 0.07129999999983738,
+        "p95": 0.08179999999993015,
+        "p99": 0.08179999999993015,
+        "max": 0.08179999999993015
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 2.7272500000000264,
+        "p50": 2.0036999999999807,
+        "p95": 3.450800000000072,
+        "p99": 3.450800000000072,
+        "max": 3.450800000000072
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 0.7664500000000771,
+        "p50": 0.5351000000000568,
+        "p95": 0.9978000000000975,
+        "p99": 0.9978000000000975,
+        "max": 0.9978000000000975
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        96776192
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "hot",
+      "users": 10,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.09322329999999965,
+      "requests": 20,
+      "throughput": 214.53864001810788,
+      "booked": 20,
+      "bookingsPerSecond": 214.53864001810788,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 33.234005000000025,
+        "p50": 23.564499999999498,
+        "p95": 66.51210000000083,
+        "p99": 70.50849999999991,
+        "max": 70.50849999999991
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 33.234005000000025,
+          "p50": 23.564499999999498,
+          "p95": 66.51210000000083,
+          "p99": 70.50849999999991,
+          "max": 70.50849999999991
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        6
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.04974249999999643,
+        "p50": 0.04359999999996944,
+        "p95": 0.09789999999998145,
+        "p99": 0.1251999999999498,
+        "max": 0.1251999999999498
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 23.376924999999993,
+        "p50": 15.135099999999966,
+        "p95": 52.58580000000006,
+        "p99": 55.23940000000016,
+        "max": 55.23940000000016
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 18.477520000000027,
+        "p50": 11.01150000000007,
+        "p95": 49.564099999999826,
+        "p99": 50.32730000000015,
+        "max": 50.32730000000015
+      },
+      "lockWaiterSamples": {
+        "n": 1,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 83.67006960706206,
+      "appRssBytes": [
+        100188160
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "hot",
+      "users": 10,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.0781307999999999,
+      "requests": 20,
+      "throughput": 255.98099597085945,
+      "booked": 20,
+      "bookingsPerSecond": 255.98099597085945,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 30.495685000000048,
+        "p50": 21.151200000000244,
+        "p95": 62.46970000000056,
+        "p99": 65.57629999999972,
+        "max": 65.57629999999972
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 30.495685000000048,
+          "p50": 21.151200000000244,
+          "p95": 62.46970000000056,
+          "p99": 65.57629999999972,
+          "max": 65.57629999999972
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        8
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.042267499999996974,
+        "p50": 0.035000000000081855,
+        "p95": 0.07380000000011933,
+        "p99": 0.15610000000015134,
+        "max": 0.15610000000015134
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 21.61994000000002,
+        "p50": 11.70860000000016,
+        "p95": 49.702999999999975,
+        "p99": 52.24800000000005,
+        "max": 52.24800000000005
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 17.44638500000001,
+        "p50": 9.008899999999812,
+        "p95": 45.184799999999996,
+        "p99": 47.419599999999946,
+        "max": 47.419599999999946
+      },
+      "lockWaiterSamples": {
+        "n": 1,
+        "mean": 5,
+        "p50": 5,
+        "p95": 5,
+        "p99": 5,
+        "max": 5
+      },
+      "sampledLockWaiterSeconds": 0.25,
+      "appCpuCorePercent": 80.63401373082073,
+      "appRssBytes": [
+        101900288
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "hot",
+      "users": 10,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.07695490000000063,
+      "requests": 20,
+      "throughput": 259.8924824799959,
+      "booked": 20,
+      "bookingsPerSecond": 259.8924824799959,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 26.001635000000125,
+        "p50": 20.61040000000048,
+        "p95": 48.78229999999985,
+        "p99": 69.66979999999967,
+        "max": 69.66979999999967
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 26.001635000000125,
+          "p50": 20.61040000000048,
+          "p95": 48.78229999999985,
+          "p99": 69.66979999999967,
+          "max": 69.66979999999967
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        5
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.03183000000000789,
+        "p50": 0.02779999999984284,
+        "p95": 0.04580000000009932,
+        "p99": 0.0827999999999065,
+        "max": 0.0827999999999065
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 19.17093500000002,
+        "p50": 13.218400000000202,
+        "p95": 38.869699999999966,
+        "p99": 59.96300000000019,
+        "max": 59.96300000000019
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 15.501710000000003,
+        "p50": 10.274499999999989,
+        "p95": 34.143100000000004,
+        "p99": 56.95410000000015,
+        "max": 56.95410000000015
+      },
+      "lockWaiterSamples": {
+        "n": 1,
+        "mean": 3,
+        "p50": 3,
+        "p95": 3,
+        "p99": 3,
+        "max": 3
+      },
+      "sampledLockWaiterSeconds": 0.15000000000000002,
+      "appCpuCorePercent": 80.56666956879873,
+      "appRssBytes": [
+        104566784
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 1,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.00859190000000035,
+      "requests": 2,
+      "throughput": 232.7773833494243,
+      "booked": 2,
+      "bookingsPerSecond": 232.7773833494243,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 4.278199999999742,
+        "p50": 4.148400000000038,
+        "p95": 4.407999999999447,
+        "p99": 4.407999999999447,
+        "max": 4.407999999999447
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 4.278199999999742,
+          "p50": 4.148400000000038,
+          "p95": 4.407999999999447,
+          "p99": 4.407999999999447,
+          "max": 4.407999999999447
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.03129999999998745,
+        "p50": 0.028699999999844295,
+        "p95": 0.03520000000003165,
+        "p99": 0.03520000000003165,
+        "max": 0.03520000000003165
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 1.6741499999999405,
+        "p50": 1.634900000000016,
+        "p95": 1.713399999999865,
+        "p99": 1.713399999999865,
+        "max": 1.713399999999865
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 0.4262499999999818,
+        "p50": 0.40859999999997854,
+        "p95": 0.4438999999999851,
+        "p99": 0.4438999999999851,
+        "max": 0.4438999999999851
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104574976
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 1,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.009994399999999586,
+      "requests": 2,
+      "throughput": 200.11206275515116,
+      "booked": 2,
+      "bookingsPerSecond": 200.11206275515116,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 4.976700000000164,
+        "p50": 4.7590000000000146,
+        "p95": 5.194400000000314,
+        "p99": 5.194400000000314,
+        "max": 5.194400000000314
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 4.976700000000164,
+          "p50": 4.7590000000000146,
+          "p95": 5.194400000000314,
+          "p99": 5.194400000000314,
+          "max": 5.194400000000314
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.03732499999995298,
+        "p50": 0.0362999999999829,
+        "p95": 0.047499999999899956,
+        "p99": 0.047499999999899956,
+        "max": 0.047499999999899956
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 1.9656499999999824,
+        "p50": 1.9468999999999141,
+        "p95": 1.9844000000000506,
+        "p99": 1.9844000000000506,
+        "max": 1.9844000000000506
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 0.5031500000001188,
+        "p50": 0.49460000000021864,
+        "p95": 0.5117000000000189,
+        "p99": 0.5117000000000189,
+        "max": 0.5117000000000189
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104574976
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 1,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.010185999999999694,
+      "requests": 2,
+      "throughput": 196.34792852935993,
+      "booked": 2,
+      "bookingsPerSecond": 196.34792852935993,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 5.062249999999949,
+        "p50": 4.525200000000041,
+        "p95": 5.599299999999857,
+        "p99": 5.599299999999857,
+        "max": 5.599299999999857
+      },
+      "operations": {
+        "book": {
+          "n": 2,
+          "mean": 5.062249999999949,
+          "p50": 4.525200000000041,
+          "p95": 5.599299999999857,
+          "p99": 5.599299999999857,
+          "max": 5.599299999999857
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.033875000000080036,
+        "p50": 0.03160000000002583,
+        "p95": 0.04940000000010514,
+        "p99": 0.04940000000010514,
+        "max": 0.04940000000010514
+      },
+      "transaction": {
+        "n": 2,
+        "mean": 1.8610000000001037,
+        "p50": 1.8184000000001106,
+        "p95": 1.9036000000000968,
+        "p99": 1.9036000000000968,
+        "max": 1.9036000000000968
+      },
+      "lockStatement": {
+        "n": 2,
+        "mean": 0.508350000000064,
+        "p50": 0.5008000000000266,
+        "p95": 0.5159000000001015,
+        "p99": 0.5159000000001015,
+        "max": 0.5159000000001015
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104767488
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 10,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.04232089999999971,
+      "requests": 20,
+      "throughput": 472.5797419242062,
+      "booked": 20,
+      "bookingsPerSecond": 472.5797419242062,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 18.472104999999964,
+        "p50": 18.646099999999933,
+        "p95": 25.34770000000026,
+        "p99": 27.006999999999607,
+        "max": 27.006999999999607
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 18.472104999999964,
+          "p50": 18.646099999999933,
+          "p95": 25.34770000000026,
+          "p99": 27.006999999999607,
+          "max": 27.006999999999607
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.024595000000010712,
+        "p50": 0.02229999999985921,
+        "p95": 0.039900000000216096,
+        "p99": 0.057299999999941065,
+        "max": 0.057299999999941065
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 6.268160000000023,
+        "p50": 6.7034000000001015,
+        "p95": 7.490299999999934,
+        "p99": 7.801300000000083,
+        "max": 7.801300000000083
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 1.328559999999959,
+        "p50": 1.3054999999999382,
+        "p95": 1.8396000000000186,
+        "p99": 1.8637999999998556,
+        "max": 1.8637999999998556
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 146.49971999650393,
+      "appRssBytes": [
+        104984576
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 10,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.03570219999999972,
+      "requests": 20,
+      "throughput": 560.1895681498663,
+      "booked": 20,
+      "bookingsPerSecond": 560.1895681498663,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 15.531865000000062,
+        "p50": 12.498499999999694,
+        "p95": 22.755599999999504,
+        "p99": 23.467200000000048,
+        "max": 23.467200000000048
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 15.531865000000062,
+          "p50": 12.498499999999694,
+          "p95": 22.755599999999504,
+          "p99": 23.467200000000048,
+          "max": 23.467200000000048
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.022125000000005456,
+        "p50": 0.018500000000130967,
+        "p95": 0.035700000000133514,
+        "p99": 0.06179999999994834,
+        "max": 0.06179999999994834
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 7.125534999999957,
+        "p50": 7.9547000000000025,
+        "p95": 8.445899999999938,
+        "p99": 8.639599999999973,
+        "max": 8.639599999999973
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 1.7898900000000253,
+        "p50": 1.8172000000001844,
+        "p95": 2.7754999999999654,
+        "p99": 2.9548999999999523,
+        "max": 2.9548999999999523
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 89.63033090397862,
+      "appRssBytes": [
+        104984576
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "distributed",
+      "users": 10,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.03467560000000049,
+      "requests": 20,
+      "throughput": 576.7744465849104,
+      "booked": 20,
+      "bookingsPerSecond": 576.7744465849104,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 14.729804999999988,
+        "p50": 14.92830000000049,
+        "p95": 19.847999999999956,
+        "p99": 20.71860000000015,
+        "max": 20.71860000000015
+      },
+      "operations": {
+        "book": {
+          "n": 20,
+          "mean": 14.729804999999988,
+          "p50": 14.92830000000049,
+          "p95": 19.847999999999956,
+          "p99": 20.71860000000015,
+          "max": 20.71860000000015
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.02014000000001488,
+        "p50": 0.018700000000080763,
+        "p95": 0.027800000000070213,
+        "p99": 0.04259999999999309,
+        "max": 0.04259999999999309
+      },
+      "transaction": {
+        "n": 20,
+        "mean": 6.660399999999993,
+        "p50": 6.747299999999996,
+        "p95": 7.24980000000005,
+        "p99": 7.516599999999926,
+        "max": 7.516599999999926
+      },
+      "lockStatement": {
+        "n": 20,
+        "mean": 1.4339650000000232,
+        "p50": 1.4910999999999603,
+        "p95": 1.6875,
+        "p99": 1.727200000000039,
+        "max": 1.727200000000039
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 46.14195572679284,
+      "appRssBytes": [
+        104812544
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 1,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.006689300000000003,
+      "requests": 2,
+      "throughput": 298.9849461079633,
+      "booked": 0,
+      "bookingsPerSecond": 0,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 3.330999999999676,
+        "p50": 3.113399999999274,
+        "p95": 3.5486000000000786,
+        "p99": 3.5486000000000786,
+        "max": 3.5486000000000786
+      },
+      "operations": {
+        "list": {
+          "n": 1,
+          "mean": 3.5486000000000786,
+          "p50": 3.5486000000000786,
+          "p95": 3.5486000000000786,
+          "p99": 3.5486000000000786,
+          "max": 3.5486000000000786
+        },
+        "search": {
+          "n": 1,
+          "mean": 3.113399999999274,
+          "p50": 3.113399999999274,
+          "p95": 3.113399999999274,
+          "p99": 3.113399999999274,
+          "max": 3.113399999999274
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.025474999999971715,
+        "p50": 0.02409999999986212,
+        "p95": 0.030300000000124783,
+        "p99": 0.030300000000124783,
+        "max": 0.030300000000124783
+      },
+      "transaction": null,
+      "lockStatement": null,
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104837120
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 1,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.005993800000000192,
+      "requests": 2,
+      "throughput": 333.67813407186355,
+      "booked": 0,
+      "bookingsPerSecond": 0,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 2.984950000000026,
+        "p50": 2.7348000000001775,
+        "p95": 3.235099999999875,
+        "p99": 3.235099999999875,
+        "max": 3.235099999999875
+      },
+      "operations": {
+        "list": {
+          "n": 1,
+          "mean": 3.235099999999875,
+          "p50": 3.235099999999875,
+          "p95": 3.235099999999875,
+          "p99": 3.235099999999875,
+          "max": 3.235099999999875
+        },
+        "search": {
+          "n": 1,
+          "mean": 2.7348000000001775,
+          "p50": 2.7348000000001775,
+          "p95": 2.7348000000001775,
+          "p99": 2.7348000000001775,
+          "max": 2.7348000000001775
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.02654999999992924,
+        "p50": 0.02109999999993306,
+        "p95": 0.040899999999965075,
+        "p99": 0.040899999999965075,
+        "max": 0.040899999999965075
+      },
+      "transaction": null,
+      "lockStatement": null,
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104849408
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 1,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.0049014999999999415,
+      "requests": 2,
+      "throughput": 408.0383556054318,
+      "booked": 0,
+      "bookingsPerSecond": 0,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 2,
+        "mean": 2.4405500000002576,
+        "p50": 2.287100000000464,
+        "p95": 2.594000000000051,
+        "p99": 2.594000000000051,
+        "max": 2.594000000000051
+      },
+      "operations": {
+        "list": {
+          "n": 1,
+          "mean": 2.594000000000051,
+          "p50": 2.594000000000051,
+          "p95": 2.594000000000051,
+          "p99": 2.594000000000051,
+          "max": 2.594000000000051
+        },
+        "search": {
+          "n": 1,
+          "mean": 2.287100000000464,
+          "p50": 2.287100000000464,
+          "p95": 2.287100000000464,
+          "p99": 2.287100000000464,
+          "max": 2.287100000000464
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 4,
+        "mean": 0.02820000000008349,
+        "p50": 0.017299999999977445,
+        "p95": 0.053699999999935244,
+        "p99": 0.053699999999935244,
+        "max": 0.053699999999935244
+      },
+      "transaction": null,
+      "lockStatement": null,
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        104865792
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 10,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.022911399999999957,
+      "requests": 20,
+      "throughput": 872.9278874272213,
+      "booked": 8,
+      "bookingsPerSecond": 349.1711549708885,
+      "cancelled": 2,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 8.40002000000004,
+        "p50": 7.403700000000754,
+        "p95": 12.8117000000002,
+        "p99": 12.974600000000464,
+        "max": 12.974600000000464
+      },
+      "operations": {
+        "list": {
+          "n": 4,
+          "mean": 5.01037499999984,
+          "p50": 4.915199999999459,
+          "p95": 5.402999999999338,
+          "p99": 5.402999999999338,
+          "max": 5.402999999999338
+        },
+        "search": {
+          "n": 4,
+          "mean": 5.847175000000107,
+          "p50": 5.660499999999956,
+          "p95": 6.1141999999999825,
+          "p99": 6.1141999999999825,
+          "max": 6.1141999999999825
+        },
+        "history": {
+          "n": 2,
+          "mean": 7.07090000000062,
+          "p50": 6.738100000000486,
+          "p95": 7.403700000000754,
+          "p99": 7.403700000000754,
+          "max": 7.403700000000754
+        },
+        "book": {
+          "n": 8,
+          "mean": 11.558475000000044,
+          "p50": 11.644499999999425,
+          "p95": 12.974600000000464,
+          "p99": 12.974600000000464,
+          "max": 12.974600000000464
+        },
+        "cancel": {
+          "n": 2,
+          "mean": 8.980299999999716,
+          "p50": 7.802499999999782,
+          "p95": 10.15809999999965,
+          "p99": 10.15809999999965,
+          "max": 10.15809999999965
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.01441250000002583,
+        "p50": 0.012500000000272848,
+        "p95": 0.023500000000240107,
+        "p99": 0.034099999999853026,
+        "max": 0.034099999999853026
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 6.230299999999898,
+        "p50": 6.414299999999912,
+        "p95": 7.155499999999847,
+        "p99": 7.155499999999847,
+        "max": 7.155499999999847
+      },
+      "lockStatement": {
+        "n": 12,
+        "mean": 1.0498250000000553,
+        "p50": 0.8500000000003638,
+        "p95": 1.7710000000001855,
+        "p99": 1.7710000000001855,
+        "max": 1.7710000000001855
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 135.3038225512193,
+      "appRssBytes": [
+        105492480
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 10,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.02274200000000019,
+      "requests": 20,
+      "throughput": 879.4301292762217,
+      "booked": 8,
+      "bookingsPerSecond": 351.77205171048865,
+      "cancelled": 2,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 8.679994999999916,
+        "p50": 6.65519999999924,
+        "p95": 13.411699999999655,
+        "p99": 13.716199999999844,
+        "max": 13.716199999999844
+      },
+      "operations": {
+        "history": {
+          "n": 2,
+          "mean": 5.415199999999459,
+          "p50": 4.175199999999677,
+          "p95": 6.65519999999924,
+          "p99": 6.65519999999924,
+          "max": 6.65519999999924
+        },
+        "search": {
+          "n": 4,
+          "mean": 5.723900000000185,
+          "p50": 5.673899999999776,
+          "p95": 6.031200000000354,
+          "p99": 6.031200000000354,
+          "max": 6.031200000000354
+        },
+        "list": {
+          "n": 4,
+          "mean": 5.227525000000014,
+          "p50": 4.992500000000291,
+          "p95": 6.259399999999914,
+          "p99": 6.259399999999914,
+          "max": 6.259399999999914
+        },
+        "book": {
+          "n": 8,
+          "mean": 12.652624999999944,
+          "p50": 12.587800000000243,
+          "p95": 13.716199999999844,
+          "p99": 13.716199999999844,
+          "max": 13.716199999999844
+        },
+        "cancel": {
+          "n": 2,
+          "mean": 8.87139999999954,
+          "p50": 8.513199999999415,
+          "p95": 9.229599999999664,
+          "p99": 9.229599999999664,
+          "max": 9.229599999999664
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.01509750000002441,
+        "p50": 0.012699999999767897,
+        "p95": 0.025200000000040745,
+        "p99": 0.03209999999990032,
+        "max": 0.03209999999990032
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 6.334180000000015,
+        "p50": 6.508400000000165,
+        "p95": 7.188599999999951,
+        "p99": 7.188599999999951,
+        "max": 7.188599999999951
+      },
+      "lockStatement": {
+        "n": 12,
+        "mean": 1.0277999999999945,
+        "p50": 1.294800000000123,
+        "p95": 1.5468000000000757,
+        "p99": 1.5468000000000757,
+        "max": 1.5468000000000757
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 277.0204907220098,
+      "appRssBytes": [
+        105521152
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "mixed",
+      "users": 10,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.019991299999999684,
+      "requests": 20,
+      "throughput": 1000.4351893073645,
+      "booked": 8,
+      "bookingsPerSecond": 400.1740757229458,
+      "cancelled": 2,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 20,
+        "mean": 7.619839999999795,
+        "p50": 6.09230000000025,
+        "p95": 12.694799999999304,
+        "p99": 12.850399999999354,
+        "max": 12.850399999999354
+      },
+      "operations": {
+        "list": {
+          "n": 4,
+          "mean": 4.442099999999755,
+          "p50": 4.080199999999422,
+          "p95": 5.399199999999837,
+          "p99": 5.399199999999837,
+          "max": 5.399199999999837
+        },
+        "search": {
+          "n": 4,
+          "mean": 5.7811999999996715,
+          "p50": 5.65519999999924,
+          "p95": 6.579499999999825,
+          "p99": 6.579499999999825,
+          "max": 6.579499999999825
+        },
+        "history": {
+          "n": 2,
+          "mean": 4.555449999999837,
+          "p50": 3.8024999999997817,
+          "p95": 5.308399999999892,
+          "p99": 5.308399999999892,
+          "max": 5.308399999999892
+        },
+        "book": {
+          "n": 8,
+          "mean": 11.254599999999755,
+          "p50": 12.143599999999424,
+          "p95": 12.850399999999354,
+          "p99": 12.850399999999354,
+          "max": 12.850399999999354
+        },
+        "cancel": {
+          "n": 2,
+          "mean": 6.177950000000237,
+          "p50": 6.09230000000025,
+          "p95": 6.263600000000224,
+          "p99": 6.263600000000224,
+          "max": 6.263600000000224
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 40,
+        "mean": 0.012297499999965567,
+        "p50": 0.011499999999614374,
+        "p95": 0.015300000000024738,
+        "p99": 0.025599999999940337,
+        "max": 0.025599999999940337
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 5.3264100000001235,
+        "p50": 4.980600000000322,
+        "p95": 6.546100000000024,
+        "p99": 6.546100000000024,
+        "max": 6.546100000000024
+      },
+      "lockStatement": {
+        "n": 12,
+        "mean": 1.011383333333318,
+        "p50": 1.1257000000000517,
+        "p95": 1.3497000000002117,
+        "p99": 1.3497000000002117,
+        "max": 1.3497000000002117
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 235.10226948723067,
+      "appRssBytes": [
+        106344448
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 2
+    },
+    {
+      "workload": "flash",
+      "users": 1,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.003009799999999814,
+      "requests": 1,
+      "throughput": 332.24798989968167,
+      "booked": 1,
+      "bookingsPerSecond": 332.24798989968167,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 1,
+        "mean": 2.995600000000195,
+        "p50": 2.995600000000195,
+        "p95": 2.995600000000195,
+        "p99": 2.995600000000195,
+        "max": 2.995600000000195
+      },
+      "operations": {
+        "book": {
+          "n": 1,
+          "mean": 2.995600000000195,
+          "p50": 2.995600000000195,
+          "p95": 2.995600000000195,
+          "p99": 2.995600000000195,
+          "max": 2.995600000000195
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 2,
+        "mean": 0.019400000000132422,
+        "p50": 0.01650000000017826,
+        "p95": 0.022300000000086584,
+        "p99": 0.022300000000086584,
+        "max": 0.022300000000086584
+      },
+      "transaction": {
+        "n": 1,
+        "mean": 1.2476999999998952,
+        "p50": 1.2476999999998952,
+        "p95": 1.2476999999998952,
+        "p99": 1.2476999999998952,
+        "max": 1.2476999999998952
+      },
+      "lockStatement": {
+        "n": 1,
+        "mean": 0.3162000000002081,
+        "p50": 0.3162000000002081,
+        "p95": 0.3162000000002081,
+        "p99": 0.3162000000002081,
+        "max": 0.3162000000002081
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        106344448
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    },
+    {
+      "workload": "flash",
+      "users": 1,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.002784099999999853,
+      "requests": 1,
+      "throughput": 359.18250062858834,
+      "booked": 1,
+      "bookingsPerSecond": 359.18250062858834,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 1,
+        "mean": 2.76929999999993,
+        "p50": 2.76929999999993,
+        "p95": 2.76929999999993,
+        "p99": 2.76929999999993,
+        "max": 2.76929999999993
+      },
+      "operations": {
+        "book": {
+          "n": 1,
+          "mean": 2.76929999999993,
+          "p50": 2.76929999999993,
+          "p95": 2.76929999999993,
+          "p99": 2.76929999999993,
+          "max": 2.76929999999993
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 2,
+        "mean": 0.017650000000003274,
+        "p50": 0.013699999999971624,
+        "p95": 0.021600000000034925,
+        "p99": 0.021600000000034925,
+        "max": 0.021600000000034925
+      },
+      "transaction": {
+        "n": 1,
+        "mean": 1.0614000000000487,
+        "p50": 1.0614000000000487,
+        "p95": 1.0614000000000487,
+        "p99": 1.0614000000000487,
+        "max": 1.0614000000000487
+      },
+      "lockStatement": {
+        "n": 1,
+        "mean": 0.25779999999986103,
+        "p50": 0.25779999999986103,
+        "p95": 0.25779999999986103,
+        "p99": 0.25779999999986103,
+        "max": 0.25779999999986103
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        106344448
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    },
+    {
+      "workload": "flash",
+      "users": 1,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.0028689999999996873,
+      "requests": 1,
+      "throughput": 348.55350296274275,
+      "booked": 1,
+      "bookingsPerSecond": 348.55350296274275,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 1,
+        "mean": 2.8531000000002678,
+        "p50": 2.8531000000002678,
+        "p95": 2.8531000000002678,
+        "p99": 2.8531000000002678,
+        "max": 2.8531000000002678
+      },
+      "operations": {
+        "book": {
+          "n": 1,
+          "mean": 2.8531000000002678,
+          "p50": 2.8531000000002678,
+          "p95": 2.8531000000002678,
+          "p99": 2.8531000000002678,
+          "max": 2.8531000000002678
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        1
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 2,
+        "mean": 0.018749999999954525,
+        "p50": 0.014799999999922875,
+        "p95": 0.022699999999986176,
+        "p99": 0.022699999999986176,
+        "max": 0.022699999999986176
+      },
+      "transaction": {
+        "n": 1,
+        "mean": 1.0877999999997883,
+        "p50": 1.0877999999997883,
+        "p95": 1.0877999999997883,
+        "p99": 1.0877999999997883,
+        "max": 1.0877999999997883
+      },
+      "lockStatement": {
+        "n": 1,
+        "mean": 0.2613000000001193,
+        "p50": 0.2613000000001193,
+        "p95": 0.2613000000001193,
+        "p99": 0.2613000000001193,
+        "max": 0.2613000000001193
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        106344448
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    },
+    {
+      "workload": "flash",
+      "users": 10,
+      "trial": 1,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.01857800000000043,
+      "requests": 10,
+      "throughput": 538.2710733125077,
+      "booked": 10,
+      "bookingsPerSecond": 538.2710733125077,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 10,
+        "mean": 13.061899999999877,
+        "p50": 12.4954000000007,
+        "p95": 17.438499999999294,
+        "p99": 17.438499999999294,
+        "max": 17.438499999999294
+      },
+      "operations": {
+        "book": {
+          "n": 10,
+          "mean": 13.061899999999877,
+          "p50": 12.4954000000007,
+          "p95": 17.438499999999294,
+          "p99": 17.438499999999294,
+          "max": 17.438499999999294
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 20,
+        "mean": 0.011904999999978827,
+        "p50": 0.010999999999967258,
+        "p95": 0.015900000000328873,
+        "p99": 0.020099999999729334,
+        "max": 0.020099999999729334
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 7.942239999999993,
+        "p50": 7.447900000000118,
+        "p95": 12.346599999999853,
+        "p99": 12.346599999999853,
+        "max": 12.346599999999853
+      },
+      "lockStatement": {
+        "n": 10,
+        "mean": 6.04962000000005,
+        "p50": 5.681599999999889,
+        "p95": 10.861300000000028,
+        "p99": 10.861300000000028,
+        "max": 10.861300000000028
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 0,
+      "appRssBytes": [
+        106569728
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    },
+    {
+      "workload": "flash",
+      "users": 10,
+      "trial": 2,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.019691800000000512,
+      "requests": 10,
+      "throughput": 507.8255923785403,
+      "booked": 10,
+      "bookingsPerSecond": 507.8255923785403,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 10,
+        "mean": 13.763880000000153,
+        "p50": 13.212800000000243,
+        "p95": 18.012299999999414,
+        "p99": 18.012299999999414,
+        "max": 18.012299999999414
+      },
+      "operations": {
+        "book": {
+          "n": 10,
+          "mean": 13.763880000000153,
+          "p50": 13.212800000000243,
+          "p95": 18.012299999999414,
+          "p99": 18.012299999999414,
+          "max": 18.012299999999414
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 20,
+        "mean": 0.01909000000002834,
+        "p50": 0.011599999999816646,
+        "p95": 0.05750000000034561,
+        "p99": 0.07580000000007203,
+        "max": 0.07580000000007203
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 7.61573000000003,
+        "p50": 7.233099999999922,
+        "p95": 11.83789999999999,
+        "p99": 11.83789999999999,
+        "max": 11.83789999999999
+      },
+      "lockStatement": {
+        "n": 10,
+        "mean": 5.697510000000056,
+        "p50": 5.4070999999999,
+        "p95": 10.300600000000031,
+        "p99": 10.300600000000031,
+        "max": 10.300600000000031
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 76.17383885678105,
+      "appRssBytes": [
+        106569728
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    },
+    {
+      "workload": "flash",
+      "users": 10,
+      "trial": 3,
+      "pool": 10,
+      "processes": 1,
+      "seconds": 0.01851710000000003,
+      "requests": 10,
+      "throughput": 540.0413671687243,
+      "booked": 10,
+      "bookingsPerSecond": 540.0413671687243,
+      "cancelled": 0,
+      "rejected": 0,
+      "unexpected": {},
+      "unexpectedRate": 0,
+      "latency": {
+        "n": 10,
+        "mean": 12.919460000000072,
+        "p50": 12.348800000000665,
+        "p95": 17.3170999999993,
+        "p99": 17.3170999999993,
+        "max": 17.3170999999993
+      },
+      "operations": {
+        "book": {
+          "n": 10,
+          "mean": 12.919460000000072,
+          "p50": 12.348800000000665,
+          "p95": 17.3170999999993,
+          "p99": 17.3170999999993,
+          "max": 17.3170999999993
+        }
+      },
+      "oversold": 0,
+      "discrepancies": 0,
+      "duplicateBookingResponses": 0,
+      "duplicateCancellationResponses": 0,
+      "sqlErrors": {},
+      "deadlocks": 0,
+      "retries": 0,
+      "poolPeakBusy": [
+        10
+      ],
+      "poolPeakQueued": [
+        1
+      ],
+      "poolMeanBusy": [
+        null
+      ],
+      "acquisitionFailures": 0,
+      "acquisition": {
+        "n": 20,
+        "mean": 0.011034999999969842,
+        "p50": 0.01040000000011787,
+        "p95": 0.014499999999770807,
+        "p99": 0.017199999999775173,
+        "max": 0.017199999999775173
+      },
+      "transaction": {
+        "n": 10,
+        "mean": 7.197300000000132,
+        "p50": 6.670000000000073,
+        "p95": 11.540300000000116,
+        "p99": 11.540300000000116,
+        "max": 11.540300000000116
+      },
+      "lockStatement": {
+        "n": 10,
+        "mean": 5.403240000000006,
+        "p50": 4.817900000000009,
+        "p95": 10.131399999999758,
+        "p99": 10.131399999999758,
+        "max": 10.131399999999758
+      },
+      "lockWaiterSamples": null,
+      "sampledLockWaiterSeconds": 0,
+      "appCpuCorePercent": 167.41282382230452,
+      "appRssBytes": [
+        106373120
+      ],
+      "databaseCpuCorePercent": null,
+      "databaseMemoryBytes": null,
+      "name": "progression",
+      "durationLimitMs": 200,
+      "requestQuotaPerUser": 1
+    }
+  ],
+  "stops": []
+}

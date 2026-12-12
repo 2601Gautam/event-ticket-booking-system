@@ -53,3 +53,5 @@ Run from the repository root.
 [Phase 5 production browser, component and backend test reports](PHASE5-RELEASE.md)
 
 [Phase 6 regression verification](PHASE6-REVIEW.md)
+
+[Phase 7 regression results](PHASE7-BENCHMARK.md#fresh-regression-verification)

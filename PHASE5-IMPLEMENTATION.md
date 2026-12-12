@@ -34,3 +34,5 @@ The implementation followed frontend-skill's editorial hierarchy and Impeccable'
 The final run passed 83 backend tests with no skips, 3 frontend unit tests, and 3 browser journeys at the required widths. The browser checks also exercised admin archival and price-change rejection with inventory unchanged. Backend type checking and the frontend production build passed.
 
 For staging, set Render DATABASE_URL to the staging runtime pooler URL and JWT_SIGNING_KEY to an independent key. Use a separate migration job with DIRECT_URL and run `npm ci` and `npm run db:migrate`. Configure Vercel with the resulting Render origin, allow the exact staging Vercel origin on Render, then verify sign-in, attendee browsing and an administrator-created synthetic event. Repeat the configuration with distinct production origins and roles after release approval. See [final test and performance results](PHASE5-RELEASE.md).
+
+Phase 7 adds no Redis service or deployment variable. Vercel, Render and Neon setup continues to apply. [Phase 7 review](PHASE7-REVIEW.md)

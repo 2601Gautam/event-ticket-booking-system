@@ -172,3 +172,15 @@ The common sign-in path loads with the shell. Attendee discovery, detail, bookin
 ## Phase 6 decision record
 
 Retain the existing repository query and transaction boundaries at the measured checkpoint. Evaluate a literal-substring indexing candidate using equivalent plans, timings and write costs before adding a migration. [Evidence and trade-offs](PHASE6-REVIEW.md)
+
+## Phase 7 decision record
+
+PostgreSQL remains the inventory authority for all API instances. The dependency flow below is the deployed architecture. [Caching decision](PHASE7-REVIEW.md)
+
+```mermaid
+flowchart LR
+  Browser[Browser query state] --> API[Authenticated Express API]
+  API --> UseCases[Application services]
+  UseCases --> Repo[PostgreSQL adapter]
+  Repo --> PG[(PostgreSQL)]
+```

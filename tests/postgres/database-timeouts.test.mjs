@@ -83,3 +83,23 @@ test('idle transaction termination rolls back and discards the dead connection',
   }), { code: '25P03' })
   assert.equal((await bounded.query("SELECT count(*)::int AS count FROM users WHERE email = 'timeout@example.test'")).rows[0].count, 0)
 })
+
+test('pool queue saturation returns 503 and a later read succeeds after release', { skip: !adminUrl }, async t => {
+  let bounded
+  t.after(() => bounded?.end())
+  const { pool } = await apiFixture(t)
+  bounded = createPool({ DATABASE_URL: pool.options.connectionString, PG_POOL_MAX: '1' })
+  const api = request(createLocalApi(new PostgresStore(bounded), {
+    actor: owner, clock: () => Date.parse('2029-01-01T00:00:00Z'), logError: () => {},
+  }))
+  const held = await bounded.connect()
+  bounded.options.connectionTimeoutMillis = 100
+  try {
+    const response = await api.get('/api/events').expect(503)
+    assert.equal(response.body.error.code, 'DATABASE_BUSY')
+    assert.equal(bounded.waitingCount, 0)
+  } finally {
+    held.release()
+  }
+  await api.get('/api/events').expect(200)
+})

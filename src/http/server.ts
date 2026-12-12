@@ -4,13 +4,23 @@ import { createPool } from '../infrastructure/postgres/pool.ts'
 import { readApiConfig, shutdownServer } from './lifecycle.ts'
 import { createAuthenticatedApi } from './authenticated-api.ts'
 import { logUnexpected } from './http-error.ts'
+import { readEventCacheConfig } from '../infrastructure/redis/event-cache-config.ts'
+import { createUpstashEventCache } from '../infrastructure/redis/upstash-event-cache.ts'
 
 const config = readApiConfig()
 const pool = createPool()
 pool.on('error', error => logUnexpected(error))
 
 try {
-  const app = createAuthenticatedApi(pool, { ...config, secureSessionCookie: config.host === '0.0.0.0' })
+  const cache = readEventCacheConfig()
+  const app = createAuthenticatedApi(pool, {
+    ...config, secureSessionCookie: config.host === '0.0.0.0',
+    catalogCache: cache && {
+      cache: createUpstashEventCache(cache),
+      ttlMs: cache.ttlMs,
+      onFailure: operation => console.warn('Catalog cache operation failed:', operation),
+    },
+  })
   const server = createServer({ requestTimeout: 30000, headersTimeout: 10000 }, app)
   server.listen(config.port, config.host)
   await once(server, 'listening')

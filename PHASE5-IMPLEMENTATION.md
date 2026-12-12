@@ -38,3 +38,5 @@ For staging, set Render DATABASE_URL to the staging runtime pooler URL and JWT_S
 Event artwork uses an optional public HTTPS image link in the admin form. Apply the event image migration with npm run db:migrate against the intended database before restarting the updated API. The migration adds one nullable column and leaves existing event records valid.
 
 Image file uploads require the event_image_file migration in addition to the earlier image_url migration. Uploaded images are bounded JPEG bytes stored in PostgreSQL. Apply the migrations on the intended staging or production branch before starting the updated API. No external media service is required.
+
+The optional staging catalog cache is documented in [the managed experiment](PHASE7-UPSTASH-EXPERIMENT.md).

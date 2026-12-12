@@ -172,3 +172,19 @@ The common sign-in path loads with the shell. Attendee discovery, detail, bookin
 ## Phase 6 decision record
 
 Retain the existing repository query and transaction boundaries at the measured checkpoint. Evaluate a literal-substring indexing candidate using equivalent plans, timings and write costs before adding a migration. [Evidence and trade-offs](PHASE6-REVIEW.md)
+
+## Phase 7 decision record
+
+PostgreSQL remains the inventory authority for all API instances. The dependency flow below is the deployed architecture. [Caching decision](PHASE7-REVIEW.md)
+
+```mermaid
+flowchart LR
+  Browser[Browser query state] --> API[Authenticated Express API]
+  API --> UseCases[Application services]
+  UseCases --> Repo[PostgreSQL adapter]
+  Repo --> PG[(PostgreSQL)]
+```
+
+## Managed catalog cache experiment
+
+Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)

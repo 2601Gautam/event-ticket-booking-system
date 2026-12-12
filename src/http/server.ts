@@ -49,7 +49,7 @@ try {
   }
   process.on('SIGINT', onSignal)
   process.on('SIGTERM', onSignal)
-  console.log(config.host === '127.0.0.1'
+  console.log(!internal && config.host === '127.0.0.1'
     ? 'Local ticket API listening at http://127.0.0.1:' + config.port
     : 'Ticket API listening on port ' + config.port)
 } catch (error) {

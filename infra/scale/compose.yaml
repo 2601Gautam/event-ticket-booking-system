@@ -46,6 +46,7 @@ services:
       JWT_SIGNING_KEY: ${SCALE_SIGNING_KEY:?}
       DATABASE_URL: postgresql://ticket_runtime:${SCALE_RUNTIME_PASSWORD:?}@pg:5432/ticket_scale
       REPLICA_COUNT: ${SCALE_REPLICAS:-1}
+      PG_STATEMENT_TIMEOUT_MS: "5000"
       PG_TOTAL_BUDGET: "16"
     deploy:
       replicas: ${SCALE_REPLICAS:-1}

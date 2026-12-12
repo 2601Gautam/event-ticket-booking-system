@@ -1,0 +1,19 @@
+services:
+  api:
+    cpus: ${LAB_CPU:?}
+    mem_limit: ${LAB_MEM:?}m
+    volumes: ["../../benchmarks/scale8:/app/lab:ro"]
+    environment:
+      NODE_OPTIONS: "--import=/app/lab/probe.mjs"
+  driver:
+    image: house-list-scale-api
+    command: ["node","-e","setInterval(()=>{},3600000)"]
+    volumes: ["../../benchmarks/scale8:/app/lab:ro"]
+    environment:
+      LAB_ONLY: house-list-scale
+      PGPASSWORD: ${SCALE_DB_PASSWORD:?}
+      LOCAL_KEY: ${SCALE_SIGNING_KEY:?}
+    cpus: 2
+    mem_limit: 512m
+    depends_on:
+      pg: {condition: service_healthy}

@@ -125,3 +125,16 @@ for(const width of [390,768,1440]) test('search recovery and keyboard at '+width
   await expect(page.getByRole('heading',{name:'No matching events'})).toBeVisible()
   await inspect(page,'search-empty')
 })
+
+test('reload restores a verified login and logout clears it',async({page,request})=>{
+  await enter(page,'/bookings',await buyer(request))
+  await expect(page.getByRole('heading',{name:'My bookings',exact:true})).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading',{name:'My bookings',exact:true})).toBeVisible({timeout:6000})
+  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0)
+  await page.getByRole('button',{name:'Log out'}).click()
+  await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible()
+  expect((await page.context().cookies()).some(cookie=>cookie.name.startsWith('house-list-session'))).toBe(false)
+})

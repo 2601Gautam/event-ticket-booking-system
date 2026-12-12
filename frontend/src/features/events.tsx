@@ -10,6 +10,15 @@ import { Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 const keys=['name','venue','category','from','to','minPrice','maxPrice'] as const
 
+function EventDate({value}:{value:string}) {
+  const day=new Date(value)
+  return <time className="date-block" dateTime={value}>
+    <span>{day.toLocaleDateString(undefined,{month:'short'})}</span>
+    <strong>{day.toLocaleDateString(undefined,{day:'2-digit'})}</strong>
+    <span>{day.toLocaleDateString(undefined,{weekday:'long'})}</span>
+  </time>
+}
+
 function BookingLink({event}:{event:EventRecord}){
   return event.seats===0 || Date.parse(event.startsAt)<=Date.now()
     ? <button className="button" disabled>Book tickets</button>
@@ -57,13 +66,13 @@ export default function Events(){
     </form>
     {!parseError&&list.isPending&&<Loading/>}
     {list.isError&&<><ErrorNotice error={list.error}/><button className="button" onClick={()=>void list.refetch()}>Try again</button></>}
-    {lead&&<section className="lead" aria-label="Next event">
-      {lead.hasImageFile?<UploadedEventArt id={lead.id} label={lead.category}/>:<EventArt key={lead.imageUrl??lead.id} url={lead.imageUrl} label={lead.category}/>}
-      <div><p className="label">{date(lead.startsAt)}</p><h2>{lead.name}</h2><p>{lead.venue} · {lead.category}</p>
+    {lead&&<section className={lead.hasImageFile||lead.imageUrl?'lead':'lead lead-type'} aria-label="Next event">
+      {lead.hasImageFile?<UploadedEventArt id={lead.id} label={lead.category}/>:lead.imageUrl?<EventArt key={lead.imageUrl} url={lead.imageUrl} label={lead.category}/>:<EventDate value={lead.startsAt}/>}
+      <div><h2><Link to={'/events/'+lead.id}>{lead.name}</Link></h2><p className="lead-date">{date(lead.startsAt)}</p><p>{lead.venue} · {lead.category}</p>
       <p className="lead-price">{lead.seats?money(lead.price):'Sold out'}</p>
       <BookingLink event={lead}/></div>
     </section>}
-    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}/>}
+    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}><p>{filter?'Try a different venue, date or price range.':'Scheduled events will appear here when they are added.'}</p></Empty>}
     {entries.length>(lead?1:0)&&<section aria-label="Event results">
       <h2>{filter?'Search results':'Event listings'}</h2>
       <ul className="ruled">{entries.filter(e=>e!==lead).map(event=><li className="event-row" key={event.id}>

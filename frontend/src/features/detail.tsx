@@ -43,7 +43,7 @@ export default function Detail(){
   }
   return <><Link className="back" to="/events"><ArrowLeft size={16} aria-hidden/> Upcoming events</Link>
     <div className="detail">
-      <div><p className="label">{event.category}</p><h1>{event.name}</h1>
+      <div className="event-brief"><h1>{event.name}</h1><p className="event-category">{event.category}</p>
         <p className="icon-line"><CalendarDays size={18} aria-hidden/>{date(event.startsAt)}</p>
         <p className="icon-line"><MapPin size={18} aria-hidden/>{event.venue}</p>
         {event.hasImageFile?<UploadedEventArt id={event.id}/>:event.imageUrl&&<EventArt key={event.imageUrl} url={event.imageUrl}/>}

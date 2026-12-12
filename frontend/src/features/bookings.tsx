@@ -37,8 +37,9 @@ export default function Bookings(){
     {list.isSuccess&&!rows.length&&<Empty title="You haven’t booked any tickets"><Link className="button" to="/events">Explore events</Link></Empty>}
     <ul className="ruled">{rows.map(booking=><li key={booking.id} className="booking-row">
       <div><h2>{booking.event?.name??'Event '+booking.eventId}</h2>
+      <p className="booking-date">{booking.event&&date(booking.event.startsAt)}</p>
       <p className="muted">{booking.tickets} {booking.tickets===1?'ticket':'tickets'} · {money(booking.totalPrice)} · Booked {date(booking.bookedAt)}</p>
-      <p className="reference">Reference {booking.id}</p></div>
+      <p className="reference">Reference <code>{booking.id}</code></p></div>
       <div><p className={booking.status==='confirmed'?'success status':'status'}>{booking.status}</p>
       {booking.status==='confirmed'&&booking.event&&!booking.event.archived&&Date.parse(booking.event.startsAt)>Date.now()&&
        <button className="button" onClick={()=>{setError(null);setSelected(booking)}}>Cancel booking</button>}</div>

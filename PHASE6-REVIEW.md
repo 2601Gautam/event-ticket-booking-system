@@ -19,3 +19,7 @@ Retain the existing partial upcoming-event index and composite owner-history ind
 Neon staging and production host separation passed the existing guard. The direct staging hostname failed DNS resolution during the read-only probe. Cloud query measurements remain unavailable. The current data are insufficient to justify Redis. They show the work one search performs, while repetition, cache hit rate, database load avoided and tolerable staleness remain unmeasured.
 
 The expanded workload matrix and dataset sizes above 10,000 remain open alongside the optimized run and release acceptance.
+
+## Regression results
+
+All 106 tests passed on the unchanged application. The run included 83 backend tests with zero skips, 3 frontend formatting tests, 10 component tests and 10 production-build Playwright tests. Backend type checking and the frontend production build passed. Backend coverage was 99.60% lines and 93.62% branches. Component coverage was 57.45% lines and 73.33% branches. Browser tests verified that competing purchases produce one last-seat booking and that concurrent cancellation restores that seat once. [Backend log](qa/phase6/backend.txt) · [Browser log](qa/phase6/browser.txt) · [Component coverage](qa/phase6/component-coverage.json)

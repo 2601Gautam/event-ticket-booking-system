@@ -122,3 +122,16 @@ test('a colliding booking primary key rolls back the second deduction', { skip: 
   assert.deepEqual(await store.bookingsFor(owner), [bought])
   assert.equal((await store.findEvent(event.id)).seats, 3)
 })
+
+test('replaying a scoped booking key concurrently deducts once and returns the existing record', {skip:!adminUrl}, async t=>{
+  const {store,bookings,now}=await fixture(t)
+  const second=new TransactionalBookings(store,owner,()=>now)
+  const key=randomUUID()
+  const [a,b]=await Promise.all([bookings.book(event.id,1,undefined,key),second.book(event.id,1,undefined,key)])
+  assert.deepEqual(a,b)
+  await assert.rejects(second.book(event.id,2,undefined,key),{code:'IDEMPOTENCY_CONFLICT'})
+  assert.equal((await store.findEvent(event.id)).seats,3)
+  await bookings.cancel(a.id)
+  assert.equal((await second.book(event.id,1,undefined,key)).status,'cancelled')
+  assert.equal((await store.findEvent(event.id)).seats,4)
+})

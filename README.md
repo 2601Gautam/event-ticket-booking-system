@@ -4,6 +4,12 @@ An event catalog and booking engine with two execution paths. Phase 1 is a singl
 
 [Phase 8 local scaling experiment](PHASE8-SCALING.md) runs one to eight API replicas behind Nginx with a fixed aggregate PostgreSQL budget. Redis coordinates registration and login attempts. Catalog caching remains off by default. The experiment uses disposable local data and leaves the regular single-server startup unchanged.
 
+## Phase 8 review
+
+[Engineering review and decisions](PHASE8-REVIEW.md) · [Deployment checklist](DEPLOYMENT.md) · [Final test results](qa/phase8-final/README.md) · [Scaling measurements](PHASE8-BENCHMARK.md)
+
+On a growing local budget, four workers passed three 15-second trials at 100 virtual users after the gateway fix. The median was 1,115 successful responses/s, with 63 explicit overload responses in 50,052 requests. All measured workload inventories reconciled. Hosting, long-term stability and loads above the documented gates remain unverified. The production target stays single-worker.
+
 ## Run the backend locally
 
 1. Install Node.js 24 or later and Docker with Compose. Run `npm ci`.
@@ -33,6 +39,8 @@ See the [Phase 8 scaling and reliability results](PHASE8-BENCHMARK.md) for the t
 
 ## My AI Usage
 
+I used OpenAI Codex to review the assessment, write failing regression tests, implement shared limits and booking replay, and check the finished product. The review caught a gap between the browser and the API. A double-click test passed even though a duplicate HTTP submission lacked a durable key. Replaying the intercepted request made that gap visible. I also kept the first failed capacity run because a high response rate included thousands of gateway errors. These examples changed the evidence I look for when evaluating generated code. [Original conversation records and pasted requests](prompts/)
+
 I used Codex for the local scaling tests, telemetry, fault injection, regression checks and charts. An isolated gateway test showed that one rejection produced two upstream attempts. Codex revised the Nginx GET policy and repeated the affected workload. The reported results retain rejected requests and failed trials.
 
 In Phase 8 I used Codex to trace per-process state, implement and test shared authentication limits, configure Nginx, verify PostgreSQL-backed booking retries, and measure local replica behavior. Early checks exposed delayed Redis recovery and a pool timeout returning HTTP 500. The owner chose local Redis only. No managed counter verification was performed.
@@ -60,9 +68,9 @@ House List provides attendee discovery and booking alongside the admin event cat
 
 After starting the backend, run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Open the printed URL and register. Administrator accounts use the separate provisioning command in API.md. Build with `npm --prefix frontend run build`.
 
-![Desktop discovery](qa/phase5/screens/1440/discovery.png)
+![Desktop discovery](qa/phase8-final/discovery.png)
 
-![Mobile ticket selection](qa/phase5/screens/390/detail.png)
+![Mobile ticket selection](qa/phase8-final/detail.png)
 
 [Phase 5 acceptance, accessibility and benchmark results](PHASE5-RELEASE.md) · [Deployment instructions](PHASE5-IMPLEMENTATION.md#deployment-preparation)
 

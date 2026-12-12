@@ -18,3 +18,5 @@ Phase 7 is ready for review as a decision to defer distributed caching. [Decisio
 Phase 7 was released at `v0.7.0` with the optional staging catalog adapter. Phase 8 is in progress on `perf/horizontal-scaling`. The [local scaling experiment](PHASE8-SCALING.md) uses shared authentication counters independently of that adapter. No hosted scaling or release is claimed.
 
 Phase 8 local performance and reliability testing recorded [controlled scaling results](PHASE8-BENCHMARK.md) and tightened gateway overload behavior. Hosted verification was excluded by the owner. No merge or release has taken place.
+
+Phase 8 is prepared for owner review. [Acceptance and decision records](PHASE8-REVIEW.md) link the load study, the gateway regression and the browser replay fix. The merge, synchronization and v0.8.0 release remain pending explicit approval.

@@ -201,3 +201,27 @@ flowchart LR
 ```
 
 The server composition root owns health, admission, proxy trust, shared counter injection and drain. Application services own booking replay under the existing event lock. The booking primary key is the durable receipt. The domain has no dependency on the gateway or Redis. See the [decisions and limitations](PHASE8-SCALING.md).
+
+### Purchase and replay across replicas
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant G as Nginx
+  participant A as API worker
+  participant P as PostgreSQL
+  B->>G: Book with bearer token and unique key
+  G->>A: Forward once
+  A->>P: Verify current actor role
+  A->>P: Begin transaction and lock event
+  A->>P: Find receipt for actor, event and key
+  alt Existing matching purchase
+    P-->>A: Return stored booking
+  else New purchase
+    A->>P: Validate inventory, update seats and insert receipt
+  end
+  A->>P: Commit or roll back on failure
+  A-->>B: Return receipt or error through gateway
+```
+
+Every worker follows the same sequence. A transport replay can reach a different worker. The event lock serializes the lookup and the write. Authentication counters stay outside the booking path. [Phase 8 ADRs, boundaries and failure review](PHASE8-REVIEW.md)

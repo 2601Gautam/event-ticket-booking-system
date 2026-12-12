@@ -29,6 +29,9 @@ function databaseUnavailable(error: unknown): boolean {
 }
 
 function databaseBusy(error: unknown): boolean {
+  // pg-pool reports its own checkout deadlines without a SQLSTATE.
+  if (error instanceof Error && (error.message === 'timeout exceeded when trying to connect' ||
+    error.message === 'Connection terminated due to connection timeout')) return true
   return typeof error === 'object' && error !== null && 'code' in error &&
     (error.code === '55P03' || error.code === '57014' || error.code === '25P03' || error.code === '40P01')
 }

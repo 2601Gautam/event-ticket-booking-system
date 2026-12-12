@@ -8,3 +8,5 @@
 | 4. Concurrent booking and high-load handling | Awaiting owner review | PostgreSQL concurrency matrix, multi-process tests, Docker saturation and isolated staging results |
 
 Phase 3 merged in `148f54b`. Phase 4 is on `feature/concurrent-booking`. The merge and release tag follow explicit owner approval.
+
+Phase 5 frontend implemented and submitted for review. The release gate is owner approval of the non-squash merge. [Verification](PHASE5-RELEASE.md)

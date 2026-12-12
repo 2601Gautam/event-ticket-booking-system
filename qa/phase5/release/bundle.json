@@ -1,0 +1,77 @@
+[
+  {
+    "name": "admin-C_JDIHOV.js",
+    "bytes": 7367,
+    "gzipBytes": 2676
+  },
+  {
+    "name": "bookings-puvYlVr-.js",
+    "bytes": 2914,
+    "gzipBytes": 1285
+  },
+  {
+    "name": "detail-BVmhTtHh.js",
+    "bytes": 4013,
+    "gzipBytes": 1681
+  },
+  {
+    "name": "events-DbPGwD-3.js",
+    "bytes": 4920,
+    "gzipBytes": 1973
+  },
+  {
+    "name": "index-B2UCCEGJ.js",
+    "bytes": 300450,
+    "gzipBytes": 95636
+  },
+  {
+    "name": "index-CZYXX1bb.css",
+    "bytes": 13348,
+    "gzipBytes": 3966
+  },
+  {
+    "name": "instrument-serif-latin-400-normal-BVbkICAY.woff",
+    "bytes": 18336,
+    "gzipBytes": 18271
+  },
+  {
+    "name": "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+    "bytes": 21032,
+    "gzipBytes": 21054
+  },
+  {
+    "name": "inter-latin-400-normal-C38fXH4l.woff2",
+    "bytes": 23664,
+    "gzipBytes": 23667
+  },
+  {
+    "name": "inter-latin-400-normal-CyCys3Eg.woff",
+    "bytes": 30696,
+    "gzipBytes": 30584
+  },
+  {
+    "name": "inter-latin-600-normal-CiBQ2DWP.woff",
+    "bytes": 31260,
+    "gzipBytes": 31143
+  },
+  {
+    "name": "inter-latin-600-normal-LgqL8muc.woff2",
+    "bytes": 24452,
+    "gzipBytes": 24443
+  },
+  {
+    "name": "useBaseQuery-DDAbqeLi.js",
+    "bytes": 7959,
+    "gzipBytes": 2916
+  },
+  {
+    "name": "useInfiniteQuery-DXGehgdh.js",
+    "bytes": 1156,
+    "gzipBytes": 495
+  },
+  {
+    "name": "useQuery-jqLzjddj.js",
+    "bytes": 100,
+    "gzipBytes": 111
+  }
+]

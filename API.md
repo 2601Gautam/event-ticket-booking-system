@@ -75,3 +75,5 @@ Booking POST requests are independent purchases and have no idempotency key. If 
 - Protected `GET /api/events/:id` returns an active event by UUID. Archived or unknown IDs return 404. Started events can be read, but cannot be booked.
 - `GET /api/bookings/me?include=event` adds an owner-scoped event projection with `name`, `startsAt`, and `archived`. The existing response remains the default.
 - Booking requests may supply the displayed integer `expectedUnitPrice`. The server compares it while holding the event lock and returns `409 PRICE_CHANGED` before any write if it differs.
+
+The SPA uses bearer authorization with credential-free cross-origin fetch. Grant only the exact deployed frontend HTTPS origin in CORS_ORIGINS. A rejected authenticated request clears the session. An ambiguous purchase requires checking My bookings before initiating another purchase.

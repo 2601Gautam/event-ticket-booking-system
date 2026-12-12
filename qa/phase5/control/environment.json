@@ -1,0 +1,28 @@
+{
+  "commit": "9152538905ddb4c578ba42e1db95e73ab23c386e",
+  "node": "v24.16.0",
+  "os": "10.0.26300",
+  "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+  "logicalCpus": 16,
+  "ramBytes": 16539348992,
+  "browser": "158.0.4370.61",
+  "profiles": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "rtt": 20,
+      "kbps": 10000,
+      "cpu": 1,
+      "dpr": 1
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "rtt": 150,
+      "kbps": 1600,
+      "cpu": 4,
+      "dpr": 2
+    }
+  },
+  "channel": "msedge"
+}

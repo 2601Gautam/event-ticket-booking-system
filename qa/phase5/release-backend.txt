@@ -1,0 +1,138 @@
+✔ books one or multiple tickets and records the purchase (5.059ms)
+✔ rejects invalid quantities and insufficient seats without changing inventory (1.8299ms)
+✔ rejects bookings for past events and at the start instant (0.56ms)
+✔ rejects totals outside the safe integer range without deducting seats (0.3416ms)
+✔ lists only the acting user’s purchases and preserves the booked total (0.7189ms)
+✔ cancels a booking, restores inventory, and keeps the original purchase in history (0.7062ms)
+✔ rejects duplicate cancellations without restoring seats again (0.4188ms)
+✔ rejects cancellation at or after event start without changing the purchase or seats (0.5363ms)
+✔ rejects cancellation by another user and an unknown booking without changing stored state (0.4884ms)
+✔ rejects cancellation when restoring seats would exceed the safe integer range (0.3776ms)
+✔ the composition root shares inventory and injects clock, identity, and IDs (6.4022ms)
+✔ composition rejects an empty user with a stable error code (0.5509ms)
+✔ repeated injected IDs cannot overwrite existing events or purchases (0.6823ms)
+✔ create assigns distinct IDs and rejects duplicate codes (6.1563ms)
+✔ reject invalid details (0.7264ms)
+✔ edit details atomically and preserve identity (0.6998ms)
+✔ delete releases code and rejects missing events (0.5057ms)
+✔ seat additions require positive whole numbers (0.5766ms)
+✔ upcoming excludes the start instant and includes sold-out events (0.6151ms)
+✔ combine text, category, inclusive date and price filters (3.4979ms)
+✔ memory satisfies the shared repository contract (5.3292ms)
+✔ confirmed bookings block event deletion and cancelled history survives deletion (10.2605ms)
+✔ available seats plus confirmed tickets tracks capacity through mixed operations (1.5933ms)
+✔ rejects seat additions that would prevent a future cancellation (0.5667ms)
+✔ search defaults to upcoming events and supports one-sided bounds (0.6108ms)
+✔ rejects non-text event details and a fractional timestamp before saving (0.5568ms)
+✔ changing event codes releases the old code and keeps the new code reserved through bookings (0.532ms)
+✔ operator provisioning creates a new admin and refuses to promote a registered user (11301.1177ms)
+✔ catalog and booking use cases preserve capacity when mutations overlap (13427.7848ms)
+✔ a failure after the booking status write rolls back both changes (12300.6387ms)
+✔ credential hashing uses independent salts and verifies only the matching password (230.2586ms)
+✔ concurrent first registrations produce one account and preserve bound query values (11038.81ms)
+✔ malformed tokens and unauthenticated requests cannot enter any protected route (12167.5588ms)
+API operation failed 42P01
+API operation failed 42P01
+✔ database failures in registration and login never disclose credentials or internals (13606.0911ms)
+✔ failed logins are limited by normalized account before the IP quota (14054.2505ms)
+✔ registration hashes the password and assigns USER; email is unique regardless of case (11286.244ms)
+✔ login issues a bearer token and treats missing accounts and bad passwords alike (12168.0306ms)
+✔ roles protect catalog mutations and verified identity scopes booking ownership (10895.6719ms)
+✔ JWT verification rejects expired, mismatched and unsigned tokens (15235.6185ms)
+✔ booking endpoints enforce actor ownership and preserve price and history (15547.7533ms)
+✔ booking rejects started events and unexpected database errors remain private (11684.8801ms)
+✔ a blocked purchase times out, rolls back and releases its pooled connection (14449.6353ms)
+✔ statement timeout rolls back the deduction and the pool remains usable (11680.0597ms)
+✔ idle transaction termination rolls back and discards the dead connection (10494.117ms)
+✔ event REST lifecycle preserves catalog, filters and seat inventory (11237.385ms)
+✔ REST rejects malformed input, unsupported media and oversize requests consistently (9254.655ms)
+✔ frontend reads verified identity, event details and owner-scoped booking context (9459.5134ms)
+✔ catalog, filtered search and booking history are bounded and page in stable order (9563.3645ms)
+✔ inventory and booking history persist through two fresh API processes (13887.1741ms)
+✔ invalid inventory requests and empty searches never mutate persisted events (8400.4513ms)
+✔ a database connection refusal produces a sanitized 503 (27.9666ms)
+✔ 100 distinct JWT actors share 10 seats across two API instances (9118.177ms)
+ℹ {"attempts":100,"confirmed":10,"rejected":90,"p95Ms":825.1832000000004,"p99Ms":834.1948999999995}
+✔ mixed quantities and independent event rows conserve inventory (8242.4152ms)
+✔ duplicate cancellation and simultaneous purchase restore inventory only once (7219.2832ms)
+✔ booking shares the event lock with seat addition, edits, pricing and deletion (6224.0712ms)
+✔ PostgreSQL chooses one deadlock victim and rolls back the victim write (6349.7733ms)
+API operation failed 40P01
+✔ a deadlock victim returns a sanitized 503 and releases the rolled-back booking (5873.7023ms)
+✔ PostgreSQL satisfies the shared repository contract (8988.1883ms)
+✔ a failed booking insert rolls back the seat change and confirmed bookings block deletion (6775.2829ms)
+✔ a stale purchase cannot overwrite inventory committed by another writer (7195.6434ms)
+✔ migrations are repeatable and enforce PostgreSQL integrity (13729.0628ms)
+✔ security headers, exact CORS allowlist and rate limits protect auth routes (7886.9903ms)
+✔ books atomically and preserves the historical price after an event edit (7716.3648ms)
+✔ invalid, insufficient and started purchases leave the database unchanged (5301.4704ms)
+✔ a booking foreign-key violation rolls back an inventory deduction (6118.4888ms)
+✔ a database exception after deduction rolls back both booking writes (5156.8855ms)
+✔ only the owner can cancel once before the event starts (3528.2377ms)
+✔ a database exception after restoration rolls back both cancellation writes (3727.9593ms)
+✔ a colliding booking primary key rolls back the second deduction (3946.091ms)
+✔ PG_TEST_ADMIN_URL rejects hosted endpoints, redirects, and production mode (4.2281ms)
+✔ PG_BENCH_ADMIN_URL rejects hosted endpoints, redirects, and production mode (0.7313ms)
+✔ Render binds to the platform port only with an exact HTTPS origin (3.4795ms)
+✔ event validation normalizes the code without changing the input (3.1643ms)
+✔ booking policy calculates totals and restores seats without mutating snapshots (2.4407ms)
+✔ domain rejects overflow, invalid quantities and the exact start boundary (1.686ms)
+✔ API config requires a canonical JWT key and validates ports and origins (7.0443ms)
+✔ shutdown drains a pending response and closes database resources exactly once (3167.4714ms)
+✔ the runtime HTTP factory rejects missing authentication wiring (2.836ms)
+✔ the JWT adapter keeps the configured key stable when the input buffer changes (35.3098ms)
+✔ pool config requires a PostgreSQL URL and a positive bounded pool size (3.6179ms)
+✔ transaction pooler mode omits direct-session startup settings (0.6049ms)
+✔ a failed rollback discards the client and preserves the original error (3.875ms)
+✔ staging guard requires separate and internally consistent Neon endpoints (6.2312ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126391.0737
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------------------
+ℹ file                         | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------
+ℹ src                          |        |          |         |
+ℹ  auth                        |        |          |         |
+ℹ   access-tokens.ts           | 100.00 |    80.00 |  100.00 |
+ℹ   authentication.ts          | 100.00 |    90.91 |  100.00 |
+ℹ   passwords.ts               | 100.00 |   100.00 |  100.00 |
+ℹ  bookings                    |        |          |         |
+ℹ   booking-service.ts         | 100.00 |   100.00 |  100.00 |
+ℹ   booking.ts                 | 100.00 |   100.00 |  100.00 |
+ℹ   transactional-bookings.ts  | 100.00 |    91.30 |  100.00 |
+ℹ  events                      |        |          |         |
+ℹ   event-service.ts           | 100.00 |   100.00 |  100.00 |
+ℹ   event.ts                   | 100.00 |   100.00 |  100.00 |
+ℹ   transactional-events.ts    | 100.00 |   100.00 |  100.00 |
+ℹ  http                        |        |          |         |
+ℹ   app.ts                     |  98.55 |    97.37 |  100.00 | 101-102
+ℹ   auth-routes.ts             | 100.00 |   100.00 |  100.00 |
+ℹ   authenticated-api.ts       | 100.00 |   100.00 |  100.00 |
+ℹ   authorize.ts               | 100.00 |    92.86 |  100.00 |
+ℹ   http-error.ts              | 100.00 |    80.00 |  100.00 |
+ℹ   lifecycle.ts               |  94.44 |    90.63 |  100.00 | 19-20
+ℹ   security.ts                | 100.00 |    95.00 |  100.00 |
+ℹ   validation.ts              | 100.00 |    88.89 |  100.00 |
+ℹ  index.ts                    | 100.00 |   100.00 |  100.00 |
+ℹ  infrastructure              |        |          |         |
+ℹ   memory-store.ts            | 100.00 |    95.00 |  100.00 |
+ℹ   postgres                   |        |          |         |
+ℹ    accounts.ts               | 100.00 |   100.00 |  100.00 |
+ℹ    database-target.ts        | 100.00 |   100.00 |  100.00 |
+ℹ    pool.ts                   |  94.29 |    95.00 |  100.00 | 32-33
+ℹ    postgres-store.ts         | 100.00 |    93.67 |  100.00 |
+ℹ    provision-admin.ts        | 100.00 |    50.00 |  100.00 |
+ℹ    staging-target.ts         | 100.00 |    94.12 |  100.00 |
+ℹ    transaction.ts            | 100.00 |    90.91 |  100.00 |
+ℹ  shared                      |        |          |         |
+ℹ   engine-error.ts            | 100.00 |   100.00 |  100.00 |
+ℹ -----------------------------------------------------------------------------
+ℹ all files                    |  99.60 |    93.62 |  100.00 |
+ℹ -----------------------------------------------------------------------------
+ℹ end of coverage report

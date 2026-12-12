@@ -1,0 +1,164 @@
+Perform comprehensive Phase 8 horizontal scaling, performance and reliability benchmarking.
+
+Preserve all previous benchmark reports and the Phase 8 single-instance baseline.
+
+**1. Instance scaling experiments**
+
+Benchmark configurations containing:
+- One API instance.
+- Two API instances.
+- Four API instances.
+- Eight API instances, if practical.
+
+Compare Round Robin and Least Connections where appropriate.
+
+Use two experiment categories:
+- Fixed total CPU, memory and database connection budgets across configurations.
+- Increased application resources as instance count increases.
+
+Report these categories separately so that additional hardware is not confused with architectural efficiency.
+
+**2. Load progression**
+
+Test:
+- 1 virtual user.
+- 10 virtual users.
+- 50 virtual users.
+- 100 virtual users.
+- 250 virtual users.
+- 500 virtual users.
+- 1,000 virtual users.
+- 2,000 virtual users if resources permit.
+
+Increase load gradually.
+
+Stop when documented latency, unexpected error, resource utilization or provider quota thresholds are exceeded.
+
+Do not claim support for a user count merely because a load test was initiated.
+
+**3. Workloads**
+
+Execute:
+- Read-heavy event discovery.
+- Balanced read and write traffic.
+- Distributed event booking.
+- Single-event booking contention.
+- Flash-sale traffic.
+- Sustained mixed traffic.
+- Authentication-heavy traffic.
+- Distributed rate-limiting tests.
+- Simultaneous booking and cancellation.
+- Duplicate requests routed to different instances.
+
+Verify inventory invariants after every applicable workload.
+
+**4. Failure and recovery testing**
+
+During controlled workloads:
+- Terminate one backend instance.
+- Restart an API instance.
+- Simulate slow database responses.
+- Simulate database connection pool exhaustion.
+- Simulate Redis unavailability, if Redis is used.
+- Test graceful shutdown during active booking transactions.
+- Verify load balancer recovery after an instance becomes healthy again.
+
+Measure recovery time, failed requests, interrupted requests and continued service availability.
+
+Ensure no overselling, partial bookings or duplicate side effects occur.
+
+Do not perform destructive failure experiments against production.
+
+**5. Distributed rate-limiting verification**
+
+Where distributed rate limiting is implemented, verify:
+- Requests distributed across multiple instances share the intended rate limit.
+- Switching backend instances does not bypass limits.
+- Concurrent requests cannot incorrectly exceed atomic limits.
+- Expiration works correctly.
+- Redis failures follow the documented security policy.
+- Forwarded IP headers cannot be trivially spoofed.
+
+Measure distributed rate-limiting latency and Redis command consumption.
+
+**6. Performance metrics**
+
+Record:
+- Requests per second.
+- Successful bookings per second.
+- Average, p50, p95 and p99 latency.
+- Unexpected error rate.
+- Expected business rejection rate.
+- Requests handled by each instance.
+- Load distribution fairness.
+- CPU and memory per instance.
+- Aggregate CPU and memory.
+- Database connection utilization.
+- Connection acquisition latency.
+- Transaction lock wait duration.
+- Redis latency and command usage, where applicable.
+- Recovery time after instance failure.
+- Inventory discrepancies.
+- Duplicate booking effects.
+
+Calculate:
+- Throughput improvement relative to one instance.
+- Scaling efficiency.
+- Resource consumption per successful request.
+- Maximum sustainable throughput under documented thresholds.
+
+**7. Cloud verification**
+
+Use existing Neon staging and Upstash staging services where available.
+
+Perform small, controlled cloud-backed multi-instance workloads.
+
+Verify provider quotas before running benchmarks.
+
+Respect the strict ₹0 infrastructure budget.
+
+Do not provision paid resources or exceed free-tier limits.
+
+Use synthetic data, existing staging safeguards and least-privilege credentials.
+
+Report local and cloud-backed results separately.
+
+Clearly identify which components were running locally and which were hosted remotely.
+
+**8. Performance optimization**
+
+Identify the actual bottleneck after increasing instance count.
+
+Evaluate database contention, aggregate connection limits, CPU saturation, network latency, rate-limiting overhead and load distribution.
+
+Implement only justified improvements using TDD.
+
+Repeat equivalent benchmarks after optimization.
+
+Use deterministic datasets, identical workload configurations, warm-up periods and at least three measured runs where practical.
+
+**9. Performance reporting**
+
+Generate comparison tables and graphs for:
+- Instance count versus throughput.
+- Instance count versus p95 and p99 latency.
+- Instance count versus CPU and memory usage.
+- Instance count versus database connection pressure.
+- Concurrent users versus unexpected error rate.
+- Scaling efficiency.
+- Round Robin versus Least Connections, if evaluated.
+- Failure recovery timeline.
+- Distributed rate limiting overhead.
+- Local versus cloud-backed performance.
+
+Save benchmark scripts, raw results, configurations, test reports and performance graphs.
+
+Update the cumulative performance report.
+
+Execute all backend, frontend, security and concurrency regression tests.
+
+Never fabricate benchmark results or hide performance regressions.
+
+Commit all changes with mandatory AI co-authorship.
+
+Do not merge or start Phase 9.

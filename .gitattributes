@@ -1,2 +1,4 @@
 
 infra/scale/*.sh text eol=lf
+prompts/*-request.txt -text
+prompts/codex-assessment-through-phase-8.jsonl -text

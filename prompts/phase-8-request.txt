@@ -1,0 +1,152 @@
+Start Phase 8: Horizontal Scaling, Load Balancing and Multi-Instance Reliability.
+
+Follow the assessment PDF, AGENTS.md, existing architectural decisions and the strict ₹0/month infrastructure policy.
+
+Verify that Phase 7 is completed, merged into main and tagged v0.7.0. Synchronize main and create perf/horizontal-scaling.
+
+Review the actual Phase 7 implementation and benchmark results. Verify whether Redis was retained, disabled or deferred. Do not assume Redis is implemented.
+
+**1. Architecture analysis**
+
+Before making changes, inspect:
+- Process-local application state.
+- Authentication and JWT verification.
+- Rate limiting.
+- Database connection pools.
+- Booking transaction management.
+- Idempotency mechanisms.
+- Redis integration, if available.
+- Graceful shutdown.
+- Health checks.
+- Existing performance bottlenecks.
+
+Identify anything that prevents safe horizontal scaling.
+
+Establish a single-instance performance baseline.
+
+**2. Stateless backend architecture**
+
+Ensure multiple backend instances can serve requests interchangeably.
+
+Verify:
+- Consistent JWT verification across instances.
+- No dependency on process-local user sessions.
+- No process-local inventory locks.
+- Database-backed booking correctness.
+- Consistent authorization.
+- Safe duplicate-request handling.
+- Consistent configuration across instances.
+
+PostgreSQL must remain the authoritative source of ticket inventory.
+
+**3. Load balancing**
+
+Implement Nginx-based load balancing using Docker Compose or an appropriate free alternative.
+
+Support configurations with:
+- One backend instance.
+- Two backend instances.
+- Four backend instances.
+- Eight backend instances, if available resources permit.
+
+Evaluate Round Robin and Least Connections load balancing.
+
+Compare strategies only when workloads justify the experiment.
+
+Implement appropriate upstream timeouts, connection reuse and failure handling.
+
+Do not automatically retry non-idempotent booking requests unless existing idempotency guarantees make the retry safe.
+
+Do not introduce sticky sessions unless a demonstrated requirement exists.
+
+**4. Distributed rate limiting**
+
+Inspect the existing authentication and API rate-limiting implementation.
+
+If rate limiting depends on process-local state, evaluate managed Upstash Redis for distributed rate limiting.
+
+Implement it where justified using:
+- Atomic distributed counters or an appropriate rate-limiting algorithm.
+- Consistent limits across backend instances.
+- Appropriate user and IP-based keys.
+- Automatic key expiration.
+- Correct HTTP 429 responses.
+- Retry-After headers.
+- Trusted proxy configuration.
+- Protection against spoofed forwarding headers.
+- Bounded Redis timeouts.
+- Explicit failure behavior for security-sensitive and ordinary endpoints.
+
+Do not enable unrestricted fail-open behavior for authentication endpoints.
+
+If Redis caching was rejected in Phase 7, evaluate distributed rate limiting independently. Redis may still be useful for coordination even when caching is not beneficial.
+
+Use managed Upstash Free for cloud verification if supported by the available quotas.
+
+If credentials are required, provide exact setup instructions.
+
+**5. Database connection management**
+
+Ensure that increasing backend replicas does not exhaust PostgreSQL connections.
+
+Evaluate:
+- Per-instance connection pool size.
+- Aggregate connection budget across replicas.
+- Neon transaction pooling.
+- Connection acquisition timeouts.
+- Transaction duration.
+- Backpressure.
+- Graceful connection cleanup.
+
+Do not simply multiply the existing connection pool size by the number of replicas.
+
+Document the total connection budget and its relationship to database capacity.
+
+**6. Reliability**
+
+Implement or improve:
+- Liveness endpoints.
+- Readiness endpoints.
+- Graceful shutdown.
+- Request draining.
+- Request correlation IDs.
+- Structured logging with instance identifiers.
+- Load balancer failure detection.
+- Resource limits and overload protection.
+
+Ensure terminating one backend instance does not corrupt inventory or produce duplicate booking effects.
+
+**7. Infrastructure cost policy**
+
+Use only free services and open-source software.
+
+Prefer:
+- Neon Free for managed PostgreSQL.
+- Upstash Free for distributed coordination where justified.
+- Nginx OSS for load balancing.
+- Docker for controlled multi-instance experiments.
+- Existing free backend and frontend hosting.
+
+Verify current provider quotas using official documentation.
+
+Do not provision paid instances, enable billing or use paid trials.
+
+If multiple hosted backend instances are unavailable for free, use local containers with managed staging dependencies where practical.
+
+Clearly distinguish local multi-instance experiments from actual cloud deployments.
+
+**8. Development workflow**
+
+Follow SOLID principles, existing modular boundaries and genuine Red-Green-Refactor TDD.
+
+Avoid microservices, Kubernetes and unnecessary abstractions.
+
+Write meaningful tests before implementing new behavior.
+
+Create incremental Git commits with mandatory AI co-authorship.
+
+Document architectural decisions, rejected alternatives and infrastructure limitations.
+
+Run relevant tests and report actual results.
+
+Do not merge or start Phase 9.

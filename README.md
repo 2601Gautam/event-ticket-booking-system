@@ -29,6 +29,8 @@ Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local 
 
 ## My AI Usage
 
+I used Codex to implement the staging-only Upstash adapter, instrument matched Neon workloads, run the regression suites and report both gains and regressions. [Managed experiment results](PHASE7-MANAGED-RESULTS.md)
+
 For Phase 7 I used Codex to analyze the preserved PostgreSQL baseline, generate comparable tables from raw results, and rerun the regression suites. The review showed that a fixed-query benchmark measures request cost but cannot establish realistic cross-user cache reuse. That distinction informed the decision to defer Redis. [Phase 7 conversation](prompts/codex-phase-7.jsonl)
 
 For Phase 6 I used Codex to run and interpret the v0.5.0 baseline, examine PostgreSQL execution plans, rerun the regression suites and record the limits of the comparison. The exercise separated evidence of an expensive search plan from evidence needed to justify a new index or cache. [Phase 6 conversation](prompts/codex-phase-6.jsonl)

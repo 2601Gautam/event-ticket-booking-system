@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { rateLimit } from 'express-rate-limit'
 import type { Credentials } from '../auth/authentication.ts'
 import { Router } from 'express'
-import type { CookieOptions, Request } from 'express'
+import type { CookieOptions, Request, RequestHandler } from 'express'
 import { HttpError } from './http-error.ts'
 import type { Authentication } from '../auth/authentication.ts'
 import { credentials } from '../auth/authentication.ts'
@@ -26,7 +26,9 @@ function browserToken(request: Request, name: string) {
   return token
 }
 
-export function authRoutes(authentication: Authentication, secureDeployment = false) {
+export type ReserveAccount = (email: string) => Promise<{retry: number; release: () => Promise<void>}>
+
+export function authRoutes(authentication: Authentication, secureDeployment = false, reserve?: ReserveAccount) {
   const router = Router({ caseSensitive: true, strict: true })
   router.use((request, response, next) => {
     response.set('Cache-Control', 'no-store')
@@ -54,7 +56,17 @@ export function authRoutes(authentication: Authentication, secureDeployment = fa
     const input = body(request, ['email', 'password'])
     response.status(201).json({ data: await authentication.register(credentials(input.email, input.password)) })
   })
-  const accountAttempts = rateLimit({
+  const accountAttempts: RequestHandler = reserve ? async (_req,res,next) => {
+    let attempt
+    try { attempt = await reserve(res.locals.login.email) }
+    catch { throw new HttpError(503,'AUTH_LIMIT_UNAVAILABLE','Sign-in temporarily unavailable') }
+    if (attempt.retry) {
+      res.set('Retry-After',String(attempt.retry))
+      throw new HttpError(429,'AUTH_RATE_LIMITED','Too many authentication requests')
+    }
+    res.locals.releaseAttempt = attempt.release
+    next()
+  } : rateLimit({
     windowMs: 15 * 60 * 1000, limit: 5, skipSuccessfulRequests: true,
     standardHeaders: 'draft-7', legacyHeaders: false,
     keyGenerator: (_request, response) => {
@@ -77,6 +89,8 @@ export function authRoutes(authentication: Authentication, secureDeployment = fa
     const input: Credentials = response.locals.login
     delete response.locals.login
     const data = await authentication.login(input)
+    // A lost release counts conservatively until expiration.
+    await response.locals.releaseAttempt?.().catch(()=>{})
     if (response.locals.persistSession) {
       const { name, options } = sessionCookie(request, secureDeployment)
       response.cookie(name, data.accessToken, { ...options, maxAge: data.expiresIn * 1000 })

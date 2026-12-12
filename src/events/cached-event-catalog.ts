@@ -36,7 +36,11 @@ function decode(value: string | undefined, key: string, generation: string, limi
     return data.events.map((row: Event) => {
       const { id, code, name, venue, category, startsAt, price, seats } = row
       if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id) || startsAt <= now) throw new Error('Invalid cached event')
-      return validateEvent({ id, code, name, venue, category, startsAt, price, seats })
+      if (row.hasImageFile !== undefined && typeof row.hasImageFile !== 'boolean') throw Error('Invalid image metadata')
+      return validateEvent({ id, code, name, venue, category, startsAt, price, seats,
+        ...(row.imageUrl != null ? {imageUrl:row.imageUrl} : {}),
+        ...(row.hasImageFile !== undefined ? {hasImageFile:row.hasImageFile} : {}),
+      })
     })
   } catch {
     return

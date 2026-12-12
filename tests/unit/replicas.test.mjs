@@ -36,3 +36,26 @@ test('both replicas enforce a shared authentication decision and fail closed on 
   await request(a).post('/api/auth/login').expect(503)
   await request(b).get('/api/events').expect(204)
 })
+
+test('login reserves a shared account attempt and releases successful attempts',async()=>{
+  const {authRoutes}=await import('../../src/http/auth-routes.ts')
+  let released=0
+  const accounts=async mail=>{
+    assert.equal(mail,'buyer@example.test')
+    return {retry:0,release:async()=>{released++}}
+  }
+  const app=express().use(express.json(),authRoutes({login:async()=>({accessToken:'fixture'})},false,accounts))
+  await request(app).post('/login').send({email:'buyer@example.test',password:'a valid passphrase'}).expect(200)
+  assert.equal(released,1)
+})
+
+test('warm catalog reads preserve public artwork metadata',async()=>{
+  const {CachedEventCatalog}=await import('../../src/events/cached-event-catalog.ts')
+  let value
+  const cache={read:async()=>({generation:'one',value}),write:async(_k,_g,v)=>{value=v}}
+  const event={id:'cca23456-1234-1234-1234-123456789012',code:'T',name:'Ticket',venue:'Hall',category:'Music',
+    price:10,seats:3,startsAt:Date.now()+60000,hasImageFile:true}
+  const catalog=new CachedEventCatalog(cache,async()=>[event],{ttlMs:5000})
+  const page={offset:0,limit:4}
+  assert.deepEqual(await catalog.upcoming({},page),await catalog.upcoming({},page))
+})

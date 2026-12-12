@@ -21,9 +21,25 @@ function allowOrigins(origins: readonly string[]): RequestHandler {
   }
 }
 
-export function securityMiddleware(origins: readonly string[], authAttemptLimit = 10): RequestHandler[] {
+export type AuthCounter = (ip: string, limit: number) => Promise<number>
+
+export function securityMiddleware(origins: readonly string[], authAttemptLimit = 10, shared?: AuthCounter): RequestHandler[] {
   const handler: RequestHandler = (_request, response) => {
     response.status(429).json({ error: { code: 'AUTH_RATE_LIMITED', message: 'Too many authentication requests' } })
+  }
+  const isAuth = (path: string) => path === '/api/auth/register' || path === '/api/auth/login'
+  if (shared) {
+    const guard: RequestHandler = async (req,res,next) => {
+      if (req.method !== 'POST' || !isAuth(req.path)) return next()
+      res.set('Cache-Control','no-store')
+      let retry
+      try { retry = await shared(req.ip ?? '',authAttemptLimit) }
+      catch { throw new HttpError(503,'AUTH_LIMIT_UNAVAILABLE','Sign-in temporarily unavailable') }
+      if (!retry) return next()
+      res.set('Retry-After',String(retry))
+      handler(req,res,next)
+    }
+    return [helmet(),allowOrigins(origins),guard]
   }
   const perIp = rateLimit({
     windowMs: 15 * 60 * 1000, limit: authAttemptLimit, standardHeaders: 'draft-7', legacyHeaders: false,
@@ -33,7 +49,6 @@ export function securityMiddleware(origins: readonly string[], authAttemptLimit 
     windowMs: 60 * 1000, limit: 60, keyGenerator: () => 'authentication',
     standardHeaders: false, legacyHeaders: false, handler,
   })
-  const isAuth = (path: string) => path === '/api/auth/register' || path === '/api/auth/login'
   const rateGuard: RequestHandler = (request, response, next) => {
     if (request.method !== 'POST' || !isAuth(request.path)) return next()
     response.set('Cache-Control', 'no-store')

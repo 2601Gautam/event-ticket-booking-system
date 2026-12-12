@@ -1,0 +1,15 @@
+
+> test
+> node --test src/shared/*.test.mjs
+
+✔ money parses without binary rounding or unsafe amounts (2.1356ms)
+✔ quantity is a positive safe integer within availability (0.5664ms)
+✔ internal navigation and filter encoding preserve safe semantics (0.5085ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.3807

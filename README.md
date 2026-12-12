@@ -29,6 +29,8 @@ Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local 
 
 ## My AI Usage
 
+For Phase 7 I used Codex to analyze the preserved PostgreSQL baseline, generate comparable tables from raw results, and rerun the regression suites. The review showed that a fixed-query benchmark measures request cost but cannot establish realistic cross-user cache reuse. That distinction informed the decision to defer Redis. [Phase 7 conversation](prompts/codex-phase-7.jsonl)
+
 For Phase 6 I used Codex to run and interpret the v0.5.0 baseline, examine PostgreSQL execution plans, rerun the regression suites and record the limits of the comparison. The exercise separated evidence of an expensive search plan from evidence needed to justify a new index or cache. [Phase 6 conversation](prompts/codex-phase-6.jsonl)
 
 In Phase 5 I used Codex to implement the React flows, write component and browser tests, and measure the production build. Frontend-skill informed the editorial hierarchy, Impeccable informed the visual audit, and the published UI/UX Pro Max guidance informed form labels, contrast and touch targets. Playwright ran the customer and administrator journeys with a real API and disposable PostgreSQL. The test-first review caught an outdated cancellation dialog and duplicate search resets. Inspecting the Lighthouse request chain led to loading the sign-in form with the shell. [Phase 5 conversation](prompts/codex-phase-5.jsonl)
@@ -55,3 +57,5 @@ After starting the backend, run `npm --prefix frontend ci` and `npm --prefix fro
 [Phase 5 acceptance, accessibility and benchmark results](PHASE5-RELEASE.md) · [Deployment instructions](PHASE5-IMPLEMENTATION.md#deployment-preparation)
 
 [Phase 6 database and API performance review](PHASE6-REVIEW.md)
+
+[Phase 7 caching decision and verification](PHASE7-REVIEW.md)

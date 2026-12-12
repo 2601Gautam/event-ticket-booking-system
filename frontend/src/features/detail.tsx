@@ -50,6 +50,7 @@ export default function Detail(){
         {booking ? <div role="status"><p className="success">Booking confirmed</p><h2>Your tickets</h2><p>{booking.tickets} × ticket · {money(booking.totalPrice)}</p><p className="reference">Reference {booking.id}</p><Link className="button primary" to="/bookings">My bookings</Link></div>
         : unknown ? <><h2>Booking status unknown</h2><p>Check My bookings before trying again.</p><Link className="button" to="/bookings">My bookings</Link></>
         : <><h2>Tickets</h2><p>{started?'Event has started':event.seats===0?'Sold out':event.seats+' tickets available'}</p>
+        {(started||event.seats===0)&&<button className="button primary" disabled>Book tickets</button>}
         {!started&&event.seats>0&&<form className="form" onSubmit={submit}>
           <Field label="Ticket quantity"><input type="number" min="1" max={event.seats} value={raw} required onChange={e=>setRaw(e.target.value)}/></Field>
           <dl className="totals"><div><dt>Price per ticket</dt><dd>{money(event.price)}</dd></div><div><dt>Total</dt><dd>{Number.isSafeInteger(total)&&total>=0?money(total):'—'}</dd></div></dl>

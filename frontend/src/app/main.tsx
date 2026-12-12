@@ -10,7 +10,7 @@ import '@fontsource/inter/latin-600.css'
 import '@fontsource/instrument-serif/latin-400.css'
 import '../shared/styles.css'
 
-const Auth=lazy(()=>import('../features/auth'))
+import Auth from '../features/auth'
 const Events=lazy(()=>import('../features/events'))
 const Detail=lazy(()=>import('../features/detail'))
 const Bookings=lazy(()=>import('../features/bookings'))

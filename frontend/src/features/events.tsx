@@ -9,6 +9,12 @@ import { Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 const keys=['name','venue','category','from','to','minPrice','maxPrice'] as const
 
+function BookingLink({event}:{event:EventRecord}){
+  return event.seats===0 || Date.parse(event.startsAt)<=Date.now()
+    ? <button className="button" disabled>Book tickets</button>
+    : <Link className="button" to={'/events/'+event.id}>Book tickets <ArrowUpRight size={16} aria-hidden/></Link>
+}
+
 export default function Events(){
   const [params,setParams]=useSearchParams()
   const [filterError,setFilterError]=useState<unknown>(null)
@@ -54,14 +60,14 @@ export default function Events(){
       <picture><source srcSet="/images/venue-640.webp 640w, /images/venue-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 55vw"/><img width="1280" height="720" src="/images/venue-1280.webp" alt=""/></picture>
       <div><p className="label">{date(lead.startsAt)}</p><h2>{lead.name}</h2><p>{lead.venue} · {lead.category}</p>
       <p className="lead-price">{lead.seats?money(lead.price):'Sold out'}</p>
-      <Link className="button" to={'/events/'+lead.id}>Event details <ArrowUpRight size={16} aria-hidden/></Link></div>
+      <BookingLink event={lead}/></div>
     </section>}
-    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}>{filter&&<button className="button" onClick={()=>setParams({})}>Clear filters</button>}</Empty>}
+    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}/>}
     {entries.length>(lead?1:0)&&<section aria-label="Event results">
       <h2>{filter?'Search results':'Event listings'}</h2>
       <ul className="ruled">{entries.filter(e=>e!==lead).map(event=><li className="event-row" key={event.id}>
         <time dateTime={event.startsAt}>{date(event.startsAt)}</time><div><Link className="row-title" to={'/events/'+event.id}>{event.name}</Link><div className="muted">{event.venue} · {event.category}</div></div>
-        <span>{event.seats?money(event.price):'Sold out'}</span>
+        <div>{event.seats?money(event.price):'Sold out'} <BookingLink event={event}/></div>
       </li>)}</ul>
       {list.hasNextPage&&<button className="button" disabled={list.isFetchingNextPage} onClick={()=>void list.fetchNextPage()}>{list.isFetchingNextPage?'Loading…':'Load more'}</button>}
     </section>}

@@ -26,7 +26,8 @@ server {
         proxy_pass http://booking_api;
     }
     location @read {
-        proxy_next_upstream error timeout http_502 http_503 http_504;
+        # An explicit 503 is backpressure. Preserve Retry-After without adding peer load.
+        proxy_next_upstream error timeout http_502 http_504;
         proxy_next_upstream_tries 2;
         proxy_pass http://booking_api;
     }

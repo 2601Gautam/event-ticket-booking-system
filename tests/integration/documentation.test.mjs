@@ -17,3 +17,11 @@ test('README and guide links resolve after reorganizing reports', () => {
   }
   assert.deepEqual(missing, [])
 })
+
+test('repository landing page leads with phase charts and keeps source in modules', () => {
+  const readme = readFileSync('README.md', 'utf8')
+  const chart = readme.indexOf('(docs/figures/phases-1-4.svg)')
+  assert.ok(chart >= 0 && chart < readme.indexOf('(qa/phase8-final/discovery.png)'))
+  const wrappers = ['benchmark.mjs', 'events.ts', 'bookings.ts', 'memory-store.ts']
+  assert.deepEqual(wrappers.filter(file => existsSync(file)), [])
+})

@@ -81,9 +81,9 @@ export default function Bookings() {
         </Empty>
       )}
       <ul className="ruled">
-        {rows.map((booking,index) => (
-          <li key={booking.id} className={index===0?'booking-row featured-booking':'booking-row'}>
-            <EventPoster id={booking.eventId} event={booking.event} featured={index===0}/>
+        {rows.map((booking) => (
+          <li key={booking.id} className="booking-row">
+            <EventPoster id={booking.eventId} event={booking.event} />
             <div>
               <h2>{booking.event?.name ?? 'Event ' + booking.eventId}</h2>
               <p className="booking-date">{booking.event && date(booking.event.startsAt)}</p>

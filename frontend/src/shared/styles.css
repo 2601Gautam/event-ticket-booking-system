@@ -1555,11 +1555,9 @@ dialog::backdrop {
 }
 .event-row-info > div:last-child, .booking-row > div { min-width:0; overflow-wrap:anywhere; }
 .booking-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; }
-.featured-booking { grid-template-columns:42% minmax(0,1fr) auto; }
 @media(max-width:900px) {
   .booking-row { grid-template-columns:auto minmax(0,1fr); }
   .booking-row > div:last-child { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; }
-  .featured-booking { grid-template-columns:minmax(0,1fr); }
   .event-poster:not(.featured-poster) { width:104px; }
 }
 @media(max-width:480px) {

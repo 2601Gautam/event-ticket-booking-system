@@ -18,7 +18,7 @@ const domainStatuses: Record<EngineErrorCode, number> = {
   BOOKING_FORBIDDEN: 403,
   EVENT_NOT_FOUND: 404, BOOKING_NOT_FOUND: 404,
   BOOKING_CANCELLED: 409, EVENT_STARTED: 409, INSUFFICIENT_SEATS: 409,
-  PRICE_CHANGED: 409, STALE_INVENTORY: 409, CAPACITY_OUT_OF_RANGE: 409, EVENT_HAS_BOOKINGS: 409,
+  PRICE_CHANGED: 409, IDEMPOTENCY_CONFLICT: 409, STALE_INVENTORY: 409, CAPACITY_OUT_OF_RANGE: 409, EVENT_HAS_BOOKINGS: 409,
   DUPLICATE_EVENT_CODE: 409, DUPLICATE_ID: 409,
 }
 
@@ -29,6 +29,9 @@ function databaseUnavailable(error: unknown): boolean {
 }
 
 function databaseBusy(error: unknown): boolean {
+  // pg-pool reports its own checkout deadlines without a SQLSTATE.
+  if (error instanceof Error && (error.message === 'timeout exceeded when trying to connect' ||
+    error.message === 'Connection terminated due to connection timeout')) return true
   return typeof error === 'object' && error !== null && 'code' in error &&
     (error.code === '55P03' || error.code === '57014' || error.code === '25P03' || error.code === '40P01')
 }

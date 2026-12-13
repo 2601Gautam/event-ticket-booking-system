@@ -55,3 +55,7 @@ Run from the repository root.
 [Phase 6 regression verification](PHASE6-REVIEW.md)
 
 [Phase 7 regression results](PHASE7-BENCHMARK.md#fresh-regression-verification)
+
+## Phase 8
+
+[Final verification and first-run exceptions](qa/phase8-final/README.md) · [Performance and fault injection](PHASE8-BENCHMARK.md)

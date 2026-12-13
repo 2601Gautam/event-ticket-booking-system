@@ -167,7 +167,7 @@ Independent API processes contend on PostgreSQL event rows. All inventory mutati
 
 React Router owns navigation and shareable filters. TanStack Query owns server projections and cancels superseded reads. Forms own their transient inputs. The session provider resolves identity through the API and clears private query data at logout or expiry. The shared HTTP adapter translates transport errors. Feature modules render results and collect intent. The server checks role, ownership, price and inventory inside the existing application and transaction boundaries. This preserves substitutable repository adapters and keeps database code out of the SPA.
 
-The common sign-in path loads with the shell. Attendee discovery, detail, bookings and administration retain lazy route boundaries. Booking mutations suppress duplicate submissions and reconcile uncertain responses through history. A reload requires another login because tokens live in memory.
+The common sign-in path loads with the shell. Attendee discovery, detail, bookings and administration retain lazy route boundaries. Booking mutations suppress duplicate submissions and reconcile uncertain responses through history. After reload, protected screens wait for the server to verify the HttpOnly session cookie and return the current role. The frontend then uses the restored short-lived bearer token in memory. Session restore does not renew the JWT.
 
 ## Phase 6 decision record
 
@@ -188,3 +188,40 @@ flowchart LR
 ## Managed catalog cache experiment
 
 Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+
+## Phase 8 replica boundary
+
+```mermaid
+flowchart LR
+  Client --> Gateway[Nginx on loopback]
+  Gateway --> Workers[1 to 8 interchangeable Express workers]
+  Workers -->|JWT role, catalog, inventory and replay| DB[(PostgreSQL)]
+  Workers -->|Register and login limits| Bridge[Local Redis HTTP bridge]
+  Bridge --> Redis[(Redis)]
+```
+
+The server composition root owns health, admission, proxy trust, shared counter injection and drain. Application services own booking replay under the existing event lock. The booking primary key is the durable receipt. The domain has no dependency on the gateway or Redis. See the [decisions and limitations](PHASE8-SCALING.md).
+
+### Purchase and replay across replicas
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant G as Nginx
+  participant A as API worker
+  participant P as PostgreSQL
+  B->>G: Book with bearer token and unique key
+  G->>A: Forward once
+  A->>P: Verify current actor role
+  A->>P: Begin transaction and lock event
+  A->>P: Find receipt for actor, event and key
+  alt Existing matching purchase
+    P-->>A: Return stored booking
+  else New purchase
+    A->>P: Validate inventory, update seats and insert receipt
+  end
+  A->>P: Commit or roll back on failure
+  A-->>B: Return receipt or error through gateway
+```
+
+Every worker follows the same sequence. A transport replay can reach a different worker. The event lock serializes the lookup and the write. Authentication counters stay outside the booking path. [Phase 8 ADRs, boundaries and failure review](PHASE8-REVIEW.md)

@@ -20,7 +20,7 @@ export interface Passwords {
 
 export interface AccessTokens {
   issue(id: string): Promise<Login>
-  verify(value: string): Promise<string>
+  verify(value: string): Promise<{ id: string; expiresIn: number }>
 }
 
 export function credentials(email: unknown, password: unknown): Credentials {
@@ -60,9 +60,13 @@ export class Authentication {
   }
 
   async authenticate(token: string): Promise<Account> {
-    const id = await this.tokens.verify(token)
+    return (await this.session(token)).actor
+  }
+
+  async session(token: string): Promise<{ actor: Account; expiresIn: number }> {
+    const { id, expiresIn } = await this.tokens.verify(token)
     const actor = await this.accounts.actor(id)
     if (!actor) throw new EngineError('UNAUTHENTICATED', 'Authentication required')
-    return actor
+    return { actor, expiresIn }
   }
 }

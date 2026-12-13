@@ -1,0 +1,76 @@
+name: house-list-scale
+services:
+  pg:
+    image: postgres:18.3
+    environment:
+      POSTGRES_DB: ticket_scale
+      POSTGRES_PASSWORD: ${SCALE_DB_PASSWORD:?}
+      LOCAL_API_PASSWORD: ${SCALE_RUNTIME_PASSWORD:?}
+    volumes:
+      - ../../prisma/migrations:/migrations:ro
+      - ./init.sh:/docker-entrypoint-initdb.d/10-scale.sh:ro
+    tmpfs: [/var/lib/postgresql]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -d ticket_scale -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --maxmemory, 32mb, --maxmemory-policy, noeviction, --save, ""]
+    mem_limit: 64m
+  redis-http:
+    image: hiett/serverless-redis-http:0.0.10
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: ${SCALE_REDIS_TOKEN:?}
+      SRH_CONNECTION_STRING: redis://redis:6379
+    depends_on: [redis]
+    mem_limit: 64m
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/scale/Dockerfile
+    init: true
+    stop_grace_period: 35s
+    mem_limit: 192m
+    cpus: 1
+    environment:
+      APP_ENV: local
+      INTERNAL_CONTAINER: "true"
+      AUTH_LIMIT_MODE: redis
+      LOCAL_LIMIT_URL: http://redis-http:80
+      LOCAL_LIMIT_TOKEN: ${SCALE_REDIS_TOKEN:?}
+      TRUSTED_PROXY_IP: 172.29.84.2
+      JWT_SIGNING_KEY: ${SCALE_SIGNING_KEY:?}
+      DATABASE_URL: postgresql://ticket_runtime:${SCALE_RUNTIME_PASSWORD:?}@pg:5432/ticket_scale
+      REPLICA_COUNT: ${SCALE_REPLICAS:-1}
+      PG_STATEMENT_TIMEOUT_MS: "5000"
+      PG_TOTAL_BUDGET: "16"
+    deploy:
+      replicas: ${SCALE_REPLICAS:-1}
+    depends_on:
+      pg: {condition: service_healthy}
+      redis-http: {condition: service_started}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+  gateway:
+    image: nginx:stable-alpine
+    ports: ["127.0.0.1:18088:8080"]
+    volumes: ["./default.conf.template:/etc/nginx/templates/default.conf.template:ro"]
+    environment:
+      NGINX_ENVSUBST_FILTER: "^BALANCER_DIRECTIVE$"
+      BALANCER_DIRECTIVE: ${BALANCER_DIRECTIVE:-}
+    depends_on:
+      api: {condition: service_healthy}
+    mem_limit: 96m
+    networks:
+      default: {ipv4_address: 172.29.84.2}
+networks:
+  default:
+    ipam:
+      config: [{subnet: 172.29.84.0/24, ip_range: 172.29.84.128/25}]

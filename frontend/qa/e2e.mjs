@@ -3,7 +3,7 @@ import {once} from 'node:events'
 import {build} from 'vite'
 import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
-process.env.LOCAL_API_TARGET='http://127.0.0.1:3019'
+process.env.LOCAL_API_TARGET='http://127.0.0.1:'+(process.env.PLAYWRIGHT_API_PORT ?? 3019)
 process.env.VITE_API_URL=''
 const child=fork('tests/api-server.mjs',[],{stdio:['ignore','inherit','inherit','ipc']})
 try{

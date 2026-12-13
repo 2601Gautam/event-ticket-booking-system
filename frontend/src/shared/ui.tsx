@@ -1,12 +1,13 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { AlertCircle, LoaderCircle } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { message } from './api'
 
 export function ErrorNotice({error}:{error:unknown}) {
   return <p role="alert" className="notice error"><AlertCircle aria-hidden size={18}/>{message(error)}</p>
 }
 export function Loading() {
-  return <p role="status" className="notice"><LoaderCircle aria-hidden size={18} className="spinner"/> Loading…</p>
+  return <div className="loading-state" role="status"><span>Loading…</span><div aria-hidden="true" className="skeleton-lines"><i/><i/><i/></div></div>
 }
 export function Empty({title,children}:{title:string;children?:ReactNode}) {
   return <section className="empty"><h2>{title}</h2>{children}</section>
@@ -28,4 +29,11 @@ export function Dialog({title,close,children}:{title:string;close:()=>void;child
 }
 export function Field({label,children}:{label:string;children:ReactNode}) {
   return <label className="field"><span>{label}</span>{children}</label>
+}
+
+export function MissingPage({admin=false}:{admin?:boolean}) {
+  return <section className="route-message"><h1>Page not found</h1>
+    <p>This address doesn�t lead to a page on House List.</p>
+    <Link className="button primary" to={admin?'/admin/events':'/events'}>{admin?'Manage events':'Explore events'}</Link>
+  </section>
 }

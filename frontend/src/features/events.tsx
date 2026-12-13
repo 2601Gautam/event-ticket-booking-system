@@ -5,9 +5,19 @@ import { ArrowUpRight, SlidersHorizontal } from 'lucide-react'
 import { useApi } from '../app/session'
 import type { EventRecord,Page } from '../shared/api'
 import { date,money,searchQuery,type Filters } from '../shared/format'
+import { EventArt,UploadedEventArt } from '../shared/event-art'
 import { Empty,ErrorNotice,Field,Loading } from '../shared/ui'
 
 const keys=['name','venue','category','from','to','minPrice','maxPrice'] as const
+
+function EventDate({value}:{value:string}) {
+  const day=new Date(value)
+  return <time className="date-block" dateTime={value}>
+    <span>{day.toLocaleDateString(undefined,{month:'short'})}</span>
+    <strong>{day.toLocaleDateString(undefined,{day:'2-digit'})}</strong>
+    <span>{day.toLocaleDateString(undefined,{weekday:'long'})}</span>
+  </time>
+}
 
 function BookingLink({event}:{event:EventRecord}){
   return event.seats===0 || Date.parse(event.startsAt)<=Date.now()
@@ -56,17 +66,17 @@ export default function Events(){
     </form>
     {!parseError&&list.isPending&&<Loading/>}
     {list.isError&&<><ErrorNotice error={list.error}/><button className="button" onClick={()=>void list.refetch()}>Try again</button></>}
-    {lead&&<section className="lead" aria-label="Next event">
-      <picture><source srcSet="/images/venue-640.webp 640w, /images/venue-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 55vw"/><img width="1280" height="720" src="/images/venue-1280.webp" alt=""/></picture>
-      <div><p className="label">{date(lead.startsAt)}</p><h2>{lead.name}</h2><p>{lead.venue} · {lead.category}</p>
+    {lead&&<section className={lead.hasImageFile||lead.imageUrl?'lead':'lead lead-type'} aria-label="Next event">
+      {lead.hasImageFile?<UploadedEventArt id={lead.id} label={lead.category}/>:lead.imageUrl?<EventArt key={lead.imageUrl} url={lead.imageUrl} label={lead.category}/>:<EventDate value={lead.startsAt}/>}
+      <div><h2><Link to={'/events/'+lead.id}>{lead.name}</Link></h2><p className="lead-date">{date(lead.startsAt)}</p><p>{lead.venue} · {lead.category}</p>
       <p className="lead-price">{lead.seats?money(lead.price):'Sold out'}</p>
       <BookingLink event={lead}/></div>
     </section>}
-    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}/>}
+    {list.isSuccess&&entries.length===0&&<Empty title={filter?'No matching events':'No upcoming events'}><p>{filter?'Try a different venue, date or price range.':'Scheduled events will appear here when they are added.'}</p></Empty>}
     {entries.length>(lead?1:0)&&<section aria-label="Event results">
       <h2>{filter?'Search results':'Event listings'}</h2>
       <ul className="ruled">{entries.filter(e=>e!==lead).map(event=><li className="event-row" key={event.id}>
-        <time dateTime={event.startsAt}>{date(event.startsAt)}</time><div><Link className="row-title" to={'/events/'+event.id}>{event.name}</Link><div className="muted">{event.venue} · {event.category}</div></div>
+        <time dateTime={event.startsAt}>{date(event.startsAt)}</time><div className="event-row-info">{event.hasImageFile?<UploadedEventArt id={event.id}/>:event.imageUrl&&<EventArt key={event.imageUrl} url={event.imageUrl} lazy/>}<div><Link className="row-title" to={'/events/'+event.id}>{event.name}</Link><div className="muted">{event.venue} · {event.category}</div></div></div>
         <div>{event.seats?money(event.price):'Sold out'} <BookingLink event={event}/></div>
       </li>)}</ul>
       {list.hasNextPage&&<button className="button" disabled={list.isFetchingNextPage} onClick={()=>void list.fetchNextPage()}>{list.isFetchingNextPage?'Loading…':'Load more'}</button>}

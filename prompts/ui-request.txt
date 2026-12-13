@@ -1,0 +1,160 @@
+Act as a senior UI/UX designer and frontend engineer with experience building premium, production-grade digital products.
+
+Your task is to completely enhance the existing frontend across every page of this project. The final product should look like it was designed by an experienced human designer, not generated using an AI tool or a generic UI template.
+
+## 1. Audit the existing frontend
+
+Before making changes:
+
+- Explore the entire frontend codebase, routes, layouts, components, and styling.
+- Identify all pages, including authenticated pages, public pages, dashboards, forms, modals, and error pages.
+- Identify inconsistent styling, poor spacing, alignment issues, responsiveness problems, and unnecessary UI elements.
+- Understand the product's purpose, target audience, and existing functionality.
+- Create an internal improvement plan and execute it systematically.
+
+## 2. Design direction
+
+Create a premium, modern, minimal, and visually distinctive design.
+
+- Establish a consistent visual identity throughout the application.
+- Use a carefully selected colour palette with restrained accent colours.
+- Use professional typography with proper font weights, letter spacing, and visual hierarchy.
+- Maintain generous but purposeful whitespace.
+- Use subtle borders, shadows, and surface variations to establish depth.
+- Make every component feel intentionally designed.
+- Take design inspiration from the refinement of products such as Linear, Stripe, Airbnb, and Vercel without directly copying their designs.
+- Adapt the visual identity to the actual product domain.
+
+## 3. Strictly avoid AI-generated design patterns
+
+Do not use:
+
+- Excessive gradients or purple-blue gradient backgrounds.
+- Unnecessary glassmorphism or glowing effects.
+- Excessively rounded cards and buttons.
+- Generic hero sections with oversized text and meaningless taglines.
+- Unnecessary badges, pills, and decorative icons.
+- Repetitive grids of identical cards.
+- Excessive animations or floating decorative elements.
+- Random emojis.
+- Generic marketing copy or AI-style buzzwords.
+- Excessive empty space without functional purpose.
+- Nested cards when a clean layout would work better.
+
+The interface should feel authentic, mature, purposeful, and professionally crafted.
+
+## 4. Improve every page
+
+Do not focus only on the landing page.
+
+Review and enhance every existing route, including wherever applicable:
+
+- Landing and home pages
+- Login and registration
+- Search and discovery
+- Listing and detail pages
+- User dashboards
+- Admin dashboards
+- Profile and settings
+- Booking and checkout flows
+- Transaction and order history
+- Confirmation pages
+- Navigation bars and sidebars
+- Modals and dropdowns
+- Error and not-found pages
+
+Each page should have a clear purpose, appropriate visual hierarchy, and consistent styling. Avoid forcing every page into the same card-based layout.
+
+## 5. Build a consistent design system
+
+Create or improve reusable design tokens and shared components for:
+
+- Colours and backgrounds
+- Typography
+- Spacing
+- Border radius
+- Shadows
+- Buttons and inputs
+- Cards and tables
+- Navigation
+- Dialogs and dropdowns
+- Status indicators
+- Tooltips and notifications
+
+Avoid duplicated styling and unnecessary hardcoded values. Reuse existing components and libraries wherever appropriate.
+
+## 6. Enhance user experience
+
+- Improve navigation and information architecture.
+- Make primary actions immediately recognizable.
+- Add meaningful hover, focus, active, and disabled states.
+- Improve form validation and error messages.
+- Implement appropriate skeleton loading states.
+- Design thoughtful empty, loading, error, and success states.
+- Prevent layout shifts and unnecessary re-rendering.
+- Use subtle, natural transitions only where they improve usability.
+- Ensure destructive actions have appropriate confirmation mechanisms.
+
+## 7. Responsive design and accessibility
+
+Ensure every page works properly across desktop, tablet, and mobile devices.
+
+Test representative screen widths of 360px, 390px, 768px, 1024px, 1440px, and 1920px.
+
+Ensure:
+
+- No horizontal overflow.
+- Proper mobile navigation.
+- Readable typography.
+- Responsive tables and forms.
+- Accessible colour contrast.
+- Keyboard navigation.
+- Visible focus indicators.
+- Semantic HTML and appropriate ARIA attributes.
+- Proper touch target sizes.
+- Support for reduced-motion preferences.
+
+## 8. Engineering constraints
+
+- Preserve all existing business logic and functionality.
+- Do not unnecessarily modify backend APIs, database schemas, authentication, authorization, or routing contracts.
+- Do not replace real backend data with mock data.
+- Do not remove existing features simply to simplify the interface.
+- Do not introduce unnecessary dependencies.
+- Follow the existing frontend framework and architectural conventions.
+- Keep components modular, maintainable, and production-ready.
+- Optimize assets, images, rendering, and bundle size where appropriate.
+- Do not introduce security vulnerabilities or expose sensitive information.
+
+## 9. Visual verification and testing
+
+After implementing the improvements:
+
+- Run the application locally.
+- Use available browser automation tools to visit every route.
+- Capture and inspect screenshots at desktop and mobile resolutions.
+- Check authenticated and unauthenticated flows wherever test access is available.
+- Verify buttons, forms, navigation, filters, searches, and existing user interactions.
+- Check browser console errors and failed network requests.
+- Run linting, type checking, existing tests, and production builds.
+- Fix visual and functional regressions.
+- Perform another visual review after the fixes.
+
+Do not claim a page or interaction has been verified unless it has actually been tested.
+
+## 10. Execution expectations
+
+Do not stop after providing recommendations or a design proposal. Implement the improvements directly in the codebase.
+
+Make reasonable design decisions independently. Prioritize design quality, usability, consistency, performance, and maintainability.
+
+At completion, provide:
+
+- Page-wise improvements.
+- Design system changes.
+- New or modified reusable components.
+- Files modified.
+- Testing and build results.
+- Remaining issues or limitations.
+
+The final result should look like a polished, commercially launched product built by an experienced frontend engineering and design team — not a hackathon project, generic dashboard template, or AI-generated website.

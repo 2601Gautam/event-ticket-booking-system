@@ -7,7 +7,7 @@ import type { Booking } from '../bookings/booking.ts'
 import type { TransactionalEvents } from '../events/transactional-events.ts'
 import type { Event } from '../events/event.ts'
 import { errorHandler, HttpError } from './http-error.ts'
-import { body, eventChanges, eventDetails, noQuery, pathId, quantity, searchFilter, optionalEmptyBody, readPage } from './validation.ts'
+import { body, eventChanges, eventDetails, eventImageContentType, noQuery, pathId, quantity, searchFilter, optionalEmptyBody, readPage } from './validation.ts'
 
 type BookingOperations = Pick<TransactionalBookings, 'book' | 'mine' | 'cancel'>
 
@@ -15,6 +15,7 @@ interface CatalogServices {
   events: Pick<TransactionalEvents, 'create' | 'upcoming' | 'update' | 'delete' | 'addSeats'>
   bookings: (response: Response) => BookingOperations
   eventDetail?: (id: string) => Promise<Event | undefined>
+  eventImage?: (id: string) => Promise<Buffer | undefined>
   bookingContext?: (response: Response, window: ReadWindow) => Promise<(Booking & {
     event: { name: string; startsAt: string; archived: boolean }
   })[]>
@@ -22,7 +23,13 @@ interface CatalogServices {
 }
 
 function eventJson(event: Event) {
-  return { ...event, startsAt: new Date(event.startsAt).toISOString() }
+  const { imageUpload, hasImageFile, imageUrl, ...details } = event
+  return {
+    ...details,
+    startsAt: new Date(event.startsAt).toISOString(),
+    ...(imageUrl ? { imageUrl } : {}),
+    ...((imageUpload === undefined ? hasImageFile : imageUpload !== null) ? { hasImageFile: true } : {}),
+  }
 }
 
 function bookingJson(booking: Booking) {
@@ -54,9 +61,10 @@ export function createHttpShell(beforeJson: RequestHandler[] = []) {
   return app
 }
 
-export function mountCatalog(app: Express, { events, bookings, eventDetail, bookingContext }: CatalogServices, admin: RequestHandler) {
+export function mountCatalog(app: Express, { events, bookings, eventDetail, eventImage, bookingContext }: CatalogServices, admin: RequestHandler) {
 
-  app.post('/api/events', admin, async (request, response) => {
+  const parseEventImage = express.json({ type: eventImageContentType, limit: '370kb', inflate: false })
+  app.post('/api/events', admin, parseEventImage, async (request, response) => {
     response.status(201).json({ data: eventJson(await events.create(eventDetails(request))) })
   })
   app.get('/api/events', async (request, response) => {
@@ -69,12 +77,17 @@ export function mountCatalog(app: Express, { events, bookings, eventDetail, book
     const records = await events.upcoming(searchFilter(request.query), { ...page, limit: page.limit + 1 })
     response.json(paged(records, page, eventJson))
   })
+  if (eventImage) app.get('/api/events/:id/image', async (request, response) => {
+    const image = await eventImage(pathId(request.params.id))
+    if (!image) throw new HttpError(404, 'IMAGE_NOT_FOUND', 'No event image')
+    response.set('Cache-Control', 'private, no-store').type('image/jpeg').send(image)
+  })
   if (eventDetail) app.get('/api/events/:id', async (request, response) => {
     const event = await eventDetail(pathId(request.params.id))
     if (!event) throw new HttpError(404, 'EVENT_NOT_FOUND', 'Unknown event')
     response.json({ data: eventJson(event) })
   })
-  app.put('/api/events/:id', admin, async (request, response) => {
+  app.put('/api/events/:id', admin, parseEventImage, async (request, response) => {
     response.json({ data: eventJson(await events.update(pathId(request.params.id), eventChanges(request))) })
   })
   app.delete('/api/events/:id', admin, async (request, response) => {
@@ -93,7 +106,7 @@ export function mountCatalog(app: Express, { events, bookings, eventDetail, book
         (price !== undefined && (typeof price !== 'number' || !Number.isSafeInteger(price) || price < 0))) {
       throw new HttpError(400, 'INVALID_INPUT', 'Invalid ticket quantity or expected price')
     }
-    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), tickets, price as number | undefined)) })
+    response.status(201).json({ data: bookingJson(await bookings(response).book(pathId(request.params.id), tickets, price as number | undefined, request.get('Idempotency-Key'))) })
   })
   app.get('/api/bookings/me', async (request, response) => {
     const { include, ...query } = request.query
@@ -126,13 +139,13 @@ interface ApiServices extends CatalogServices {
   security: { authRoutes: RequestHandler; authenticate: RequestHandler; beforeJson?: RequestHandler[] }
 }
 
-export function createApi({ events, bookings, security, logError, eventDetail, bookingContext }: ApiServices) {
+export function createApi({ events, bookings, security, logError, eventDetail, eventImage, bookingContext }: ApiServices) {
   if (!security || typeof security.authenticate !== 'function' || typeof security.authRoutes !== 'function') {
     throw new Error('Authentication wiring is required')
   }
   const app = createHttpShell(security.beforeJson)
   app.use('/api/auth', security.authRoutes)
   app.use(['/api/events', '/api/bookings'], security.authenticate)
-  mountCatalog(app, { events, bookings, eventDetail, bookingContext }, requireAdmin)
+  mountCatalog(app, { events, bookings, eventDetail, eventImage, bookingContext }, requireAdmin)
   return finishHttpShell(app, logError)
 }

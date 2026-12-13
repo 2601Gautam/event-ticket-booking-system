@@ -33,3 +33,32 @@ test('login issues a bearer token and treats missing accounts and bad passwords 
   assert.match(response.body.data.accessToken, /^[\w-]+\.[\w-]+\.[\w-]+$/)
   assert.equal(response.headers['set-cookie'], undefined)
 })
+
+test('browser login restores a verified session across reload without extending JWT expiry', { skip: !adminUrl }, async t => {
+  let now = Date.parse('2029-01-01T00:00:00Z')
+  const origin = 'https://web.example.test'
+  const { api } = await authenticatedFixture(t, { clock: () => now, origins: [origin], secureSessionCookie: true })
+  await api.post('/api/auth/register').send(user).expect(201)
+  const login = await api.post('/api/auth/login').set('Origin', origin)
+    .send({ ...user, persistSession: true }).expect(200).expect('Access-Control-Allow-Credentials', 'true')
+  const cookie = login.headers['set-cookie'][0]
+  assert.match(cookie, /HttpOnly/)
+  assert.match(cookie, /Secure/)
+  assert.match(cookie, /Path=\/api\/auth/)
+  assert.match(cookie, /Max-Age=900/)
+  const session = cookie.split(';')[0]
+  await api.get('/api/events').set('Cookie', session).expect(401)
+  await api.post('/api/auth/session').set('Origin', 'https://evil.example.test').set('Cookie', session).send({}).expect(403)
+  await api.post('/api/auth/session').set('Cookie', session).type('form').send('unused=1').expect(415)
+  now += 60_000
+  const restored = await api.post('/api/auth/session').set('Origin', origin)
+    .set('Cookie', session).send({}).expect('Cache-Control', 'no-store').expect(200)
+  assert.equal(restored.body.data.actor.email, user.email)
+  assert.equal(restored.body.data.accessToken, login.body.data.accessToken)
+  assert.equal(restored.body.data.expiresIn, 840)
+  const logout = await api.post('/api/auth/logout').set('Origin', origin).set('Cookie', session).send({}).expect(204)
+  assert.match(logout.headers['set-cookie'][0], /Expires=Thu, 01 Jan 1970/)
+  now += 840_000
+  await api.post('/api/auth/session').set('Cookie', session).send({}).expect(401)
+  await api.post('/api/auth/session').send({}).expect(401)
+})

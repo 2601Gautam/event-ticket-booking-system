@@ -32,5 +32,5 @@ try {
   await migrate(pool)
   await pool.query("INSERT INTO users(id,email,role,password_hash) VALUES ($1,'admin@example.test','ADMIN',$2)",
     [randomUUID(),await passwords.hash('Browser fixture only')])
-  server=createAuthenticatedApi(pool,{signingKey:randomBytes(32),authAttemptLimit:60}).listen(3019,'127.0.0.1',()=>process.send?.('ready'))
+  server=createAuthenticatedApi(pool,{signingKey:randomBytes(32),authAttemptLimit:60}).listen(Number(process.env.PLAYWRIGHT_API_PORT ?? 3019),'127.0.0.1',()=>process.send?.('ready'))
 } catch(error){await close();throw error}

@@ -3,8 +3,8 @@ import { Authentication } from '../auth/authentication.ts'
 import { accessTokens } from '../auth/access-tokens.ts'
 import { passwords } from '../auth/passwords.ts'
 import { postgresAccounts } from '../infrastructure/postgres/accounts.ts'
-import { authRoutes } from './auth-routes.ts'
-import { securityMiddleware } from './security.ts'
+import { authRoutes, type ReserveAccount } from './auth-routes.ts'
+import { securityMiddleware, type AuthCounter } from './security.ts'
 import { logUnexpected } from './http-error.ts'
 import { createApi } from './app.ts'
 import { currentActor, requireAuthentication } from './authorize.ts'
@@ -18,7 +18,10 @@ interface AuthenticatedOptions {
   signingKey: Uint8Array
   clock?: () => number
   origins?: readonly string[]
+  reserveAccount?: ReserveAccount
+  authCounter?: AuthCounter
   authAttemptLimit?: number
+  secureSessionCookie?: boolean
   catalogCache?: {
     cache: EventReadCache
     ttlMs: number
@@ -52,11 +55,12 @@ export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions
       }
     },
     eventDetail: id => store.findEvent(id),
+    eventImage: id => store.findEventImage(id),
     bookingContext: (response, window) => store.bookingHistory(currentActor(response).id, window),
     logError: logUnexpected,
     security: {
-      authRoutes: authRoutes(authentication), authenticate: requireAuthentication(authentication),
-      beforeJson: securityMiddleware(options.origins ?? [], options.authAttemptLimit),
+      authRoutes: authRoutes(authentication, options.secureSessionCookie,options.reserveAccount), authenticate: requireAuthentication(authentication),
+      beforeJson: securityMiddleware(options.origins ?? [], options.authAttemptLimit, options.authCounter),
     },
   })
 }

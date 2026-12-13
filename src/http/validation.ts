@@ -5,7 +5,9 @@ import type { EventFilter } from '../events/event-repository.ts'
 import { HttpError } from './http-error.ts'
 
 const textFields = ['code', 'name', 'venue', 'category'] as const
-const editFields = [...textFields, 'startsAt', 'price'] as const
+const editFields = [...textFields, 'startsAt', 'price', 'imageUrl', 'imageUpload'] as const
+export const eventImageContentType = 'application/vnd.house-list.event-with-image+json'
+const maxImageBytes = 256 * 1024
 const filterFields = ['name', 'venue', 'category', 'from', 'to', 'minPrice', 'maxPrice'] as const
 const timestampPattern = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/
 
@@ -25,8 +27,8 @@ function keys(object: Record<string, unknown>, allowed: readonly string[]): void
   for (const key of Object.keys(object)) if (!allowed.includes(key)) invalid(key)
 }
 
-export function body(request: Request, allowed: readonly string[]): Record<string, unknown> {
-  if (!request.is('application/json')) {
+export function body(request: Request, allowed: readonly string[], type = 'application/json'): Record<string, unknown> {
+  if (!request.is(type)) {
     throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Expected application/json')
   }
   const value: unknown = request.body
@@ -57,20 +59,48 @@ function timestamp(value: unknown, field: string): number {
   return time
 }
 
+function optionalImage(value: unknown): string | null {
+  if (value === null) return null
+  if (typeof value !== 'string' || !value.trim() || value.length > 2048) invalid('imageUrl')
+  return value.trim()
+}
+
+function eventImage(input: Record<string, unknown>): Pick<EventChanges, 'imageUrl' | 'imageUpload'> {
+  if ('imageUpload' in input && input.imageUpload !== null) {
+    const encoded = input.imageUpload
+    if (input.imageUrl != null || typeof encoded !== 'string' || encoded.length > Math.ceil(maxImageBytes / 3) * 4) invalid('imageUpload')
+    const bytes = Buffer.from(encoded, 'base64')
+    if (bytes.length < 6 || bytes.length > maxImageBytes || bytes.toString('base64') !== encoded ||
+        bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff ||
+        bytes.at(-2) !== 0xff || bytes.at(-1) !== 0xd9) {
+      throw new HttpError(400, 'INVALID_INPUT', 'Choose a valid image within the size limit')
+    }
+    return { imageUpload: bytes, imageUrl: null }
+  }
+  if ('imageUrl' in input) return { imageUrl: optionalImage(input.imageUrl), imageUpload: null }
+  if ('imageUpload' in input) return { imageUpload: null }
+  return {}
+}
+
+function eventBody(request: Request, fields: readonly string[]) {
+  return body(request, fields, request.is(eventImageContentType) ? eventImageContentType : 'application/json')
+}
+
 export function eventDetails(request: Request): EventDetails {
-  const input = body(request, [...editFields, 'seats'])
+  const input = eventBody(request, [...editFields, 'seats'])
   return {
     code: text(input.code, 'code'), name: text(input.name, 'name'),
     venue: text(input.venue, 'venue'), category: text(input.category, 'category'),
     startsAt: timestamp(input.startsAt, 'startsAt'), price: integer(input.price, 'price'),
     seats: integer(input.seats, 'seats'),
+    ...eventImage(input),
   }
 }
 
 export function eventChanges(request: Request): EventChanges {
-  const input = body(request, editFields)
+  const input = eventBody(request, editFields)
   if (!Object.keys(input).length) invalid('body')
-  const changes: EventChanges = {}
+  const changes: EventChanges = eventImage(input)
   for (const field of textFields) if (field in input) changes[field] = text(input[field], field)
   if ('startsAt' in input) changes.startsAt = timestamp(input.startsAt, 'startsAt')
   if ('price' in input) changes.price = integer(input.price, 'price')

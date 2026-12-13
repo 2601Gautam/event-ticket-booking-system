@@ -15,7 +15,7 @@ Protected `GET /api/auth/me` exposes current role and public identity without cr
 
 The booking request may supply `expectedUnitPrice` in minor units. PostgreSQL still arbitrates seats, ownership, time and price. The price check occurs inside the existing event lock and returns `409 PRICE_CHANGED` before any seat write. Old clients may omit the price. Mutations do not retry or update inventory optimistically. Pending submissions are guarded, and ambiguous write responses instruct users to check persisted state before retrying. Booking and seat-addition requests still lack server-side idempotency keys.
 
-Tokens stay in memory. Logout and expiry clear the session and query cache. Browser reload requires sign-in. UI route protection uses verified current identity, and the server independently enforces RBAC and ownership on every applicable request. The admin dashboard deliberately lists upcoming events, because the existing collection contract has that scope. The frontend uses a configurable single, two-decimal ISO currency, default INR, and labels event times in the browser timezone. Admin edits accept explicit ISO 8601 offsets. There is no payment, seat map, analytics dashboard or refresh endpoint.
+The SPA holds its bearer token in memory and restores it on reload through a path-scoped HttpOnly cookie. Restore verifies the JWT and current actor against the API and respects the existing 15-minute JWT lifetime. Logout clears the cookie, and logout and expiry clear the in-memory session and query cache. UI route protection uses verified current identity, and the server independently enforces RBAC and ownership on every applicable request. The admin dashboard deliberately lists upcoming events, because the existing collection contract has that scope. The frontend uses a configurable single, two-decimal ISO currency, default INR, and labels event times in the browser timezone. Admin edits accept explicit ISO 8601 offsets. There is no payment, seat map, analytics dashboard or refresh endpoint.
 
 ## Deployment preparation
 
@@ -35,4 +35,8 @@ The final run passed 83 backend tests with no skips, 3 frontend unit tests, and 
 
 For staging, set Render DATABASE_URL to the staging runtime pooler URL and JWT_SIGNING_KEY to an independent key. Use a separate migration job with DIRECT_URL and run `npm ci` and `npm run db:migrate`. Configure Vercel with the resulting Render origin, allow the exact staging Vercel origin on Render, then verify sign-in, attendee browsing and an administrator-created synthetic event. Repeat the configuration with distinct production origins and roles after release approval. See [final test and performance results](PHASE5-RELEASE.md).
 
-Phase 7 adds no Redis service or deployment variable. Vercel, Render and Neon setup continues to apply. [Phase 7 review](PHASE7-REVIEW.md)
+Event artwork uses an optional public HTTPS image link in the admin form. Apply the event image migration with npm run db:migrate against the intended database before restarting the updated API. The migration adds one nullable column and leaves existing event records valid.
+
+Image file uploads require the event_image_file migration in addition to the earlier image_url migration. Uploaded images are bounded JPEG bytes stored in PostgreSQL. Apply the migrations on the intended staging or production branch before starting the updated API. No external media service is required.
+
+The optional staging catalog cache is documented in [the managed experiment](PHASE7-UPSTASH-EXPERIMENT.md).

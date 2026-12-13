@@ -17,3 +17,14 @@ test('internal navigation and filter encoding preserve safe semantics', () => {
   assert.equal(new URLSearchParams(searchQuery({name:'J & J',minPrice:'12.34'})).get('minPrice'),'1234')
   assert.throws(() => searchQuery({minPrice:'5',maxPrice:'2'}))
 })
+
+test('event scheduling round-trips an existing instant and accepts native picker values', async () => {
+  const { localEventFields, eventStart } = await import('./format.ts')
+  const original = '2040-01-02T14:00:35.123Z'
+  const { day, time } = localEventFields(original)
+  assert.equal(eventStart(day, time, original), original)
+  const changed = eventStart(day, '07:15')
+  assert.deepEqual(localEventFields(changed), { day, time: '07:15:00' })
+  assert.throws(() => eventStart('2040-02-30', '07:15'), /valid/)
+  assert.throws(() => eventStart('', '07:15'), /date and time/)
+})

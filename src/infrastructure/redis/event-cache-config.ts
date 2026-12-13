@@ -27,7 +27,7 @@ function postgresUrl(value: string | undefined): URL | undefined {
   return url && ['postgres:', 'postgresql:'].includes(url.protocol) && url.pathname.length > 1 && !url.hash ? url : undefined
 }
 
-function requireStagingDatabase(env: NodeJS.ProcessEnv) {
+export function requireStagingDatabase(env: NodeJS.ProcessEnv) {
   const runtime = postgresUrl(env.DATABASE_URL)
   if (runtime && ['127.0.0.1', '[::1]'].includes(runtime.hostname) && runtime.port && !runtime.search) return
   const staging = postgresUrl(env.STAGING_DATABASE_URL)
@@ -35,7 +35,7 @@ function requireStagingDatabase(env: NodeJS.ProcessEnv) {
       runtime.host !== staging.host || runtime.pathname !== staging.pathname ||
       [...runtime.searchParams.keys()].some(key => key !== 'sslmode' && key !== 'channel_binding') ||
       !['require', 'verify-full'].includes(runtime.searchParams.get('sslmode') ?? '')) {
-    throw new Error('Event cache requires the declared staging PostgreSQL database or an explicit loopback database')
+    throw new Error('Redis requires the declared staging PostgreSQL database or an explicit loopback database')
   }
 }
 

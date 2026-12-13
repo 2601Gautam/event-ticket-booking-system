@@ -1,0 +1,1190 @@
+[
+  {
+    "screen": "admin-catalog",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "cancelled",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "confirmed",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "create-event",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "detail",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "discovery",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "edit-event",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "history",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "login",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "not-found",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "register",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "restricted",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 1024,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1024
+  },
+  {
+    "screen": "admin-catalog",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "cancelled",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "confirmed",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "create-event",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "detail",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "discovery",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "edit-event",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "history",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "login",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "not-found",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "register",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "restricted",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "search-empty",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 20,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "search-error",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "search-loading",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 1440,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1440
+  },
+  {
+    "screen": "admin-catalog",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "cancelled",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "confirmed",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "create-event",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "detail",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "discovery",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "edit-event",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "history",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "login",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "not-found",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "register",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "restricted",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 1920,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 1920
+  },
+  {
+    "screen": "admin-catalog",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "cancelled",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "confirmed",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "create-event",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "detail",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "discovery",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "edit-event",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "history",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "login",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "not-found",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "register",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "restricted",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 360,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 360
+  },
+  {
+    "screen": "admin-catalog",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "cancelled",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "confirmed",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "create-event",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "detail",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "discovery",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "edit-event",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "history",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "login",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "not-found",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "register",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "restricted",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "search-empty",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 20,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "search-error",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "search-loading",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 390,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 390
+  },
+  {
+    "screen": "admin-catalog",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "archive-dialog",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 13,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "cancel-dialog",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 12,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "cancelled",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "confirmed",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "create-event",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "detail",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "discovery",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "edit-event",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 24,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "history",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 19,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "login",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 21,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "not-found",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 10,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "register",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 22,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "restricted",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 17,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "search-empty",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 20,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "search-error",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "search-loading",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 23,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  },
+  {
+    "screen": "seats-dialog",
+    "width": 768,
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "passes": 15,
+    "incomplete": [],
+    "violations": [],
+    "scrollWidth": 768
+  }
+]

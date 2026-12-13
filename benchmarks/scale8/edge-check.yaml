@@ -1,0 +1,15 @@
+name: house-list-edge-check
+services:
+  api:
+    image: node:24-bookworm-slim
+    command: ["node","/check.mjs","serve"]
+    volumes: ["./edge-check.mjs:/check.mjs:ro"]
+    deploy:
+      replicas: 2
+  gateway:
+    image: nginx:stable-alpine
+    environment:
+      NGINX_ENVSUBST_FILTER: "^BALANCER_DIRECTIVE$"
+      BALANCER_DIRECTIVE: ""
+    volumes: ["../../infra/scale/default.conf.template:/etc/nginx/templates/default.conf.template:ro"]
+    depends_on: [api]

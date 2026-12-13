@@ -1,0 +1,8 @@
+✓ component/session.spec.tsx (2 tests) 251ms
+ ✓ component/detail.spec.tsx (2 tests) 237ms
+ ✓ component/customer.spec.tsx (6 tests) 550ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  21:55:37
+   Duration  28.14s (transform 476ms, setup 0ms, collect 16.04s, tests 1.04s, environment 60.39s, prepare 3.06s)

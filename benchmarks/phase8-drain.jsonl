@@ -1,0 +1,2 @@
+{"kind":"config","commit":"207fa3537275a81b790d14227dc83ffae2ef1f9e","pgMax":100,"apiBudget":16,"users":1,"node":"v24.16.0","started":"2026-12-12T16:24:59.351Z","database":"local Compose PostgreSQL","redis":"local Redis 7"}
+{"kind":"cleanup","removed":true}

@@ -1,0 +1,47 @@
+Running 14 tests using 1 worker
+
+  ok  1 tests\competition.spec.ts:27:1 › two buyers race for the last seat and two owner sessions cancel the winner once (4.9s)
+  ok  2 tests\competition.spec.ts:59:1 › customer deep links enforce role and a rejected session returns to sign in (1.6s)
+  ok  3 tests\competition.spec.ts:70:1 › double submit with a lost booking response cannot repeat the purchase (2.0s)
+  ok  4 tests\competition.spec.ts:97:36 › search recovery and keyboard at 390 (3.7s)
+  ok  5 tests\competition.spec.ts:97:36 › search recovery and keyboard at 768 (3.7s)
+  ok  6 tests\competition.spec.ts:97:36 › search recovery and keyboard at 1440 (3.4s)
+  ok  7 tests\competition.spec.ts:129:1 › reload restores a verified login and logout clears it (2.0s)
+  ok  8 tests\entry.spec.ts:2:1 › sign-in is ready without a serial route script on a cold production navigation (520ms)
+  ok  9 tests\flows.spec.ts:15:50 › real booking and admin flow at 390 (15.8s)
+  ok 10 tests\flows.spec.ts:15:50 › real booking and admin flow at 768 (16.9s)
+  x  11 tests\flows.spec.ts:15:50 › real booking and admin flow at 1440 (13.8m)
+  ok 12 tests\flows.spec.ts:15:50 › real booking and admin flow at 360 (17.9s)
+  ok 13 tests\flows.spec.ts:15:50 › real booking and admin flow at 1024 (15.4s)
+  ok 14 tests\flows.spec.ts:15:50 › real booking and admin flow at 1920 (18.1s)
+
+
+  1) tests\flows.spec.ts:15:50 › real booking and admin flow at 1440 ───────────────────────────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.evaluate: Target page, context or browser has been closed
+
+      106 |   const image=page.locator('.lead img')
+      107 |   await expect(image).toBeVisible()
+    > 108 |   await expect.poll(()=>image.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+          |                               ^
+      109 |   await inspect(page,'discovery')
+      110 |   await page.screenshot({path:'test-results/events-'+width+'.png',fullPage:true})
+      111 |   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        at [repo]\frontend\tests\flows.spec.ts:108:31
+        at [repo]\frontend\tests\flows.spec.ts:108:3
+
+    Error Context: test-results\flows-real-booking-and-admin-flow-at-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\flows-real-booking-and-admin-flow-at-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\flows-real-booking-and-admin-flow-at-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\flows.spec.ts:15:50 › real booking and admin flow at 1440 ────────────────────────────────
+  13 passed (15.8m)

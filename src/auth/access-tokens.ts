@@ -25,12 +25,14 @@ export function accessTokens(key: Uint8Array, clock = Date.now): AccessTokens {
     },
     async verify(token) {
       try {
+        const now = clock()
         const { payload } = await jwtVerify(token, await signingKey(), {
           algorithms: ['HS256'], typ: 'JWT', issuer, audience,
-          requiredClaims: ['sub', 'iat', 'exp'], maxTokenAge: ttl, currentDate: new Date(clock()),
+          requiredClaims: ['sub', 'iat', 'exp'], maxTokenAge: ttl, currentDate: new Date(now),
         })
         if (!payload.sub || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(payload.sub)) throw new Error()
-        return payload.sub
+        if (typeof payload.exp !== 'number') throw new Error()
+        return { id: payload.sub, expiresIn: (payload.exp * 1000 - now) / 1000 }
       } catch {
         throw new EngineError('UNAUTHENTICATED', 'Authentication required')
       }

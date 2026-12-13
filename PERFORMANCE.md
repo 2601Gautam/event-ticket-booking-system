@@ -103,3 +103,13 @@ The Docker campaign measured 123 trials and 146,459 requests with zero unexpecte
 ## Managed catalog cache experiment
 
 Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+
+## Phase 8 local replica experiment
+
+With sixteen concurrent clients and a sixteen-connection aggregate budget, median throughput ranged from 541 requests/s on one replica to 888 on four with least connections. Eight with least connections yielded 770 requests/s. These short runs do not establish sustained capacity. [Trial ranges, tail latency, separate native smoke comparison and limitations](PHASE8-SCALING.md)
+
+## Phase 8 controlled budget comparison
+
+At ten clients in short balanced trials, splitting two CPUs across four workers gave 566 versus 559 requests/s on one, while p95 increased from 26 to 59 ms. Eight workers with one CPU each gave 906 requests/s compared with 377 on one CPU. The latter comparison includes seven additional CPU allowances. The original 100-client sustained test failed on four replicas and passed on eight at 986 requests/s. After removing retries on explicit 503s, four workers passed three 15-second windows at 100 clients with 1,115 successful responses/s and 63 overload responses in 50,052 requests. See the [full report](PHASE8-BENCHMARK.md) for the retry policy check, measured failures, resource costs, stop criteria and local-only scope. The earlier Phase 8 pilot used different inputs and remains separate.
+
+The [Phase 8 release review](PHASE8-REVIEW.md) confirms that the former 1,228 responses/s failure at 100 clients included only 478 successes/s. Report successful responses separately from rejection and failure counts. The controlled benchmarks already used keyed purchases. The frontend now supplies the same header. These measurements remain local API results and do not measure browser or hosted latency.

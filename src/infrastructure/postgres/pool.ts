@@ -5,9 +5,15 @@ export function createPool(env: NodeJS.ProcessEnv = process.env): pg.Pool {
   if (!connectionString || !/^postgres(?:ql)?:\/\//.test(connectionString) || !URL.canParse(connectionString)) {
     throw new Error('DATABASE_URL must be a PostgreSQL connection URL')
   }
-  const size = env.PG_POOL_MAX ?? '10'
+  const scaled = env.REPLICA_COUNT !== undefined || env.PG_TOTAL_BUDGET !== undefined
+  const replicas = Number(env.REPLICA_COUNT)
+  const budget = Number(env.PG_TOTAL_BUDGET)
+  if (scaled && (!Number.isSafeInteger(replicas) || replicas < 1 ||
+      !Number.isSafeInteger(budget) || budget < replicas)) throw Error('Invalid aggregate PostgreSQL connection budget')
+  const share = scaled ? Math.floor(budget / replicas) : 10
+  const size = env.PG_POOL_MAX ?? String(share)
   const max = Number(size)
-  if (!/^\d+$/.test(size) || max < 1 || max > 100) {
+  if (!/^\d+$/.test(size) || max < 1 || max > 100 || (scaled && max > share)) {
     throw new Error('PG_POOL_MAX must be an integer between 1 and 100')
   }
   const mode = env.PG_CONNECTION_MODE ?? 'direct'

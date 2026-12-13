@@ -72,12 +72,19 @@ test('double submit with a lost booking response cannot repeat the purchase',asy
   await enter(page,path,await buyer(request))
   const book=page.getByRole('button',{name:'Book tickets'})
   await expect(book).toBeVisible()
+  let key='',replayStatus=0,receipt='',replayReceipt=''
   let calls=0,release!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve})
   await page.route('**/book',async route=>{
     calls++
     await gate
-    expect((await route.fetch()).status()).toBe(201)
+    key=route.request().headers()['idempotency-key']??''
+    const original=await route.fetch()
+    expect(original.status()).toBe(201)
+    receipt=(await original.json()).data.id
+    const replay=await route.fetch()
+    replayStatus=replay.status()
+    replayReceipt=(await replay.json()).data?.id
     await route.abort('failed')
   })
   await book.evaluate(el=>{
@@ -89,6 +96,9 @@ test('double submit with a lost booking response cannot repeat the purchase',asy
   release()
   await expect(page.getByRole('heading',{name:'Booking status unknown'})).toBeVisible()
   expect(calls).toBe(1)
+  expect(key).toMatch(/^[0-9a-f-]{36}$/)
+  expect(replayStatus).toBe(201)
+  expect(replayReceipt).toBe(receipt)
   expect(await seats()).toBe(0)
   await page.locator('main').getByRole('link',{name:'My bookings'}).click()
   await expect(page.getByText('confirmed',{exact:true})).toHaveCount(1)
@@ -124,4 +134,17 @@ for(const width of [390,768,1440]) test('search recovery and keyboard at '+width
   expect(query.has('from')&&query.has('to')).toBe(true)
   await expect(page.getByRole('heading',{name:'No matching events'})).toBeVisible()
   await inspect(page,'search-empty')
+})
+
+test('reload restores a verified login and logout clears it',async({page,request})=>{
+  await enter(page,'/bookings',await buyer(request))
+  await expect(page.getByRole('heading',{name:'My bookings',exact:true})).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading',{name:'My bookings',exact:true})).toBeVisible({timeout:6000})
+  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0)
+  await page.getByRole('button',{name:'Log out'}).click()
+  await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible()
+  expect((await page.context().cookies()).some(cookie=>cookie.name.startsWith('house-list-session'))).toBe(false)
 })

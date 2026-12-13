@@ -16,7 +16,7 @@ function show(view:React.ReactNode){
 beforeEach(()=>{
   vi.resetAllMocks()
   vi.mocked(useApi).mockReturnValue(call)
-  vi.mocked(useSession).mockReturnValue({user:null,expired:false,signIn:vi.fn(),logout:vi.fn(),expire:vi.fn()})
+  vi.mocked(useSession).mockReturnValue({user:null,expired:false,restore:{status:'ready'},retryRestore:vi.fn(),signIn:vi.fn(),logout:vi.fn(),expire:vi.fn()})
   HTMLDialogElement.prototype.showModal=function(){this.open=true}
   HTMLDialogElement.prototype.close=function(){this.open=false}
 })
@@ -31,6 +31,7 @@ describe('account form',()=>{
     expect(password.minLength).toBe(12)
     fireEvent.click(screen.getByRole('button',{name:'Show password'}))
     expect(password.type).toBe('text')
+    expect(screen.getByRole('button',{name:'Hide password'}).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(screen.getByRole('button',{name:'Hide password'}))
     expect(password.type).toBe('password')
   })

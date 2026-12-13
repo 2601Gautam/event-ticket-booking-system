@@ -1,150 +1,383 @@
-.credential-feedback {
-  display:flex;
-  align-items:flex-start;
-  gap:6px;
-  margin-top:6px;
-  font-size:.8125rem;
-  line-height:1.45;
-  color:var(--color-muted);
+.account-main {
+  outline: none;
 }
-.credential-feedback svg { flex:none; margin-top:2px; }
-.credential-feedback.valid { color:var(--color-good); }
-.credential-feedback.issue { color:#aa3224; }
+
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(460px, 1fr);
+  min-height: 100svh;
+  background: var(--color-paper);
+}
+
+.house-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #12100e;
+  color: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(28px, 4vw, 56px);
+  border-right: 1px solid var(--color-line);
+}
+
+.house-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 13, 16, 0.62) 0%,
+    rgba(11, 13, 16, 0.18) 45%,
+    rgba(11, 13, 16, 0.88) 100%
+  );
+}
+
+.house-photo img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 60%;
+}
+
+.house-photo .wordmark {
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.house-photo .brand-mark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.poster-caption {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.poster-caption-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.poster-caption strong {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.sound-bars {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.sound-bars i {
+  width: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+}
+
+.poster-caption span {
+  font-size: 0.92rem;
+  color: rgba(243, 244, 246, 0.78);
+  letter-spacing: -0.01em;
+}
+
+.account-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 20px clamp(20px, 4vw, 48px) 36px;
+}
+
+.account-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+}
+
+.account {
+  width: min(100%, 428px);
+  margin: auto;
+  padding: 32px clamp(22px, 3vw, 34px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.account h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.account .intro {
+  color: var(--color-muted);
+  margin: 8px 0 0;
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+
+.account .notice {
+  margin-top: 18px;
+}
+
+.account .form {
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.account .field {
+  gap: 7px;
+}
+
+.account-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.account-input > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--color-muted);
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.account .account-input input {
+  padding: 11px 14px 11px 42px;
+  min-height: 46px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.account .account-input input[aria-invalid="true"] {
+  border-color: var(--color-warn);
+}
+
+.account .account-input input[aria-invalid="true"]:focus-visible {
+  border-color: var(--color-warn);
+  box-shadow: 0 0 0 3px var(--color-warn-soft);
+}
+
+.account-input:focus-within > svg {
+  color: var(--color-accent);
+}
+
+.password-control {
+  position: relative;
+}
+
+.account .password-control input {
+  padding-right: 48px;
+}
+
+.reveal {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--color-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.reveal:hover {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+}
+
+.credential-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.credential-feedback svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.credential-feedback.valid {
+  color: var(--color-good);
+}
+
+.credential-feedback.issue {
+  color: var(--color-warn);
+}
+
+.password-meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+
+.password-meter span {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-line);
+  transition: background-color 0.2s ease;
+}
+
+.password-meter span.filled {
+  background: var(--color-good);
+}
 
 .password-rules {
-  display:grid;
-  gap:5px;
-  margin:12px 0 8px;
-  color:var(--color-muted);
-  font-size:.85rem;
+  display: grid;
+  gap: 5px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: 0.83rem;
 }
-.password-rules li { display:flex; align-items:center; gap:8px; }
-.password-rules svg { flex:none; }
-.password-rules .met { color:var(--color-good); }
 
-.account-main { outline:none; }
-.account-layout {
-  display:grid;
-  grid-template-columns: minmax(0,1fr) minmax(455px,1fr);
-  min-height:100svh;
-  background:var(--color-paper);
+.password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.house-photo {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:#381509;
-  color:#fffaf0;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  align-items:flex-start;
-  padding:clamp(30px,4vw,76px);
+
+.password-rules svg {
+  flex: none;
 }
-.house-photo img {
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:58% 60%;
+
+.password-rules .met {
+  color: var(--color-good);
+  font-weight: 500;
 }
-.house-photo .wordmark { font-size:2.65rem; line-height:1; gap:12px; }
-.house-photo .wordmark svg { transform:rotate(-20deg); }
-.poster-caption {
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  width:100%;
-  font:400 clamp(3rem,7.2vw,8rem)/1 var(--font-display);
-  letter-spacing:-.035em;
-}
-.sound-bars { display:flex; gap:4px; align-items:center; }
-.sound-bars i { width:3px; background:currentColor; border-radius:2px; }
-.account {
-  width:min(100% - 88px,410px);
-  margin:auto;
-  padding:44px 0;
-}
-.account h1 {
-  font:400 clamp(3.15rem,4.7vw,4.35rem)/1.04 var(--font-display);
-  letter-spacing:-.035em;
-  margin:0;
-}
-.account h1 span { color:var(--color-ember); }
-.account .intro { color:var(--color-muted); margin:12px 0 0; line-height:1.55; font-size:.97rem; }
-.account .form { margin-top:32px; gap:4px; }
-.account .field { gap:8px; }
-.account-input { position:relative; display:flex; align-items:center; }
-.account-input > svg { position:absolute; left:16px; color:var(--color-muted); pointer-events:none; }
-.account .account-input input {
-  padding:13px 14px 13px 46px;
-  min-height:52px;
-  border:1px solid #928b82;
-  border-radius:8px;
-  background:#fff;
-}
-.account .account-input input[aria-invalid="true"] { border-color:var(--color-ember); }
-.account .account-input input:focus { border-color:var(--color-ink); }
-.account-input:focus-within > svg { color:var(--color-ember); }
-.password-control { position:relative; }
-.account .password-control input { padding-right:50px; }
-.reveal {
-  position:absolute; right:4px; bottom:4px;
-  width:44px; height:44px;
-  display:grid; place-items:center;
-  color:var(--color-muted);
-}
-.reveal:hover { color:var(--color-ink); }
-.credential-feedback { min-height:20px; }
+
 .account .primary {
-  border-radius:8px;
-  min-height:52px;
-  margin-top:4px;
-  gap:12px;
-  font-size:1rem;
+  width: 100%;
+  border-radius: var(--radius-control);
+  min-height: 46px;
+  margin-top: 8px;
+  gap: 10px;
+  font-size: 0.95rem;
 }
-.account-switch { text-align:center; font-size:.92rem; color:var(--color-muted); margin:26px 0 0; }
-.account-switch a { color:#ac2e1f; font-weight:600; text-decoration:none; }
-.account-switch a:hover { text-decoration:underline; }
-@media(max-width:950px) {
-  .sound-bars { display:none; }
-  .account { width:min(100% - 64px,410px); }
-}
-@media(max-width:740px) {
-  .account-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
-  .house-photo { height:clamp(100px,17svh,155px); padding:24px; justify-content:center; }
-  .house-photo img { object-position:50% 59%; }
-  .account .intro { text-wrap:balance; }
-  .house-photo .wordmark { font-size:2.15rem; gap:8px; }
-  .house-photo .wordmark svg { width:30px; }
-  .poster-caption { display:none; }
-  .account { width:min(100% - 44px,420px); padding:32px 0; margin-block:0 auto; }
-  .account h1 { font-size:clamp(2.6rem,11.7vw,3.2rem); }
-  .account .form { margin-top:24px; }
-  .account-switch { margin-top:20px; }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .house-photo img { animation:stage-arrival 1.2s cubic-bezier(.18,.75,.23,1); }
-  .account { animation:form-arrival .46s cubic-bezier(.18,.75,.23,1); }
-  .sound-bars i { animation:sound-wave .68s ease-in-out 3; }
-  .password-rules .met svg { animation:check-in .3s ease-out; }
-  .account .primary svg { transition:transform .2s ease-out; }
-  .account .primary:is(:hover,:focus-visible) svg { transform:translateX(5px); }
-  .account-input input { transition:border-color .18s; }
-  @keyframes stage-arrival { from {transform:scale(1.06)} }
-  @keyframes form-arrival { from {transform:translateY(13px)} }
-  @keyframes sound-wave { 50% {transform:scaleY(.3)} }
-  @keyframes check-in { from {transform:scale(.5)} 65% {transform:scale(1.15)} }
-}
-.password-control input::-ms-reveal { display:none; }
 
-[data-theme="dark"] .account .account-input input {
-  background:var(--color-surface);
-  border-color:#79726a;
-  color:var(--color-ink);
+.account-switch {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-line);
 }
-[data-theme="dark"] .account .account-input input:is(:focus,[aria-invalid="true"]) {
-  border-color:var(--color-ember);
+
+.account-switch a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-switch a:hover {
+  text-decoration: underline;
+}
+
+.password-control input::-ms-reveal {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(400px, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .house-photo {
+    height: clamp(112px, 18svh, 164px);
+    padding: 20px 24px;
+    justify-content: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .house-photo img {
+    object-position: 50% 58%;
+  }
+  .poster-caption {
+    display: none;
+  }
+  .account-stage {
+    min-height: auto;
+    padding: 16px 16px 36px;
+  }
+  .account {
+    width: min(100%, 428px);
+    margin: 10px auto auto;
+    padding: 26px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .house-photo img {
+    animation: stage-arrival 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .account {
+    animation: form-arrival 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sound-bars i {
+    animation: sound-wave 0.68s ease-in-out 3;
+  }
+  .account .primary svg {
+    transition: transform 0.18s ease-out;
+  }
+  .account .primary:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+  @keyframes stage-arrival {
+    from {
+      transform: scale(1.04);
+    }
+  }
+  @keyframes form-arrival {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes sound-wave {
+    50% {
+      transform: scaleY(0.32);
+    }
+  }
 }

@@ -1,4 +1,4 @@
-import { minimumPasswordLength, newPasswordIssue, passwordChecks } from '../../../src/auth/new-password'
+import { minimumPasswordLength, newPasswordIssue, passwordChecks, tooShort } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link,Navigate,useLocation,useNavigate } from 'react-router-dom'
 import { ArrowRight, Mail, LockKeyhole, Ticket, Eye, EyeOff, Circle, CircleCheck, CircleAlert } from 'lucide-react'
@@ -155,7 +155,7 @@ export default function Auth({register=false}:{register?:boolean}) {
               aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button>
           </div>
           {register&&<PasswordChecklist checks={checks}/>}
-          <Feedback id="password-help" issue={passwordError} hint=""
+          <Feedback id="password-help" issue={passwordError===tooShort?undefined:passwordError} hint=""
             success="Password meets the requirements"/>
         </div>
         {error!=null&&<ErrorNotice error={error}/>}

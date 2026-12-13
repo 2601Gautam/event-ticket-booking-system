@@ -58,7 +58,10 @@ describe('account form',()=>{
       fireEvent.change(email,{target:{value:'a'.repeat(245)+'@test.com'}})
       expect(screen.getByText('Valid email format')).toBeTruthy()
       fireEvent.change(password,{target:{value:'hello'}})
-      expect(screen.getByText(/3 more characters/)).toBeTruthy()
+      if(register) {
+        expect(screen.queryByText(/more characters|Outer spaces/)).toBeNull()
+        expect(password.checkValidity()).toBe(false)
+      } else expect(screen.getByText(/3 more characters/)).toBeTruthy()
       fireEvent.click(submit)
       expect(document.activeElement).toBe(password)
       expect(useSession().signIn).not.toHaveBeenCalled()

@@ -1,4 +1,5 @@
 export const minimumPasswordLength = 8
+export const tooShort = `Use at least ${minimumPasswordLength} characters.`
 
 export function passwordChecks(value: string) {
   return {
@@ -21,9 +22,7 @@ export function newPasswordIssue(value: string, email: string): string {
     return 'Password is over the 256-byte limit. Shorten it or use fewer multibyte characters.'
   if (value.includes('\0')) return 'Remove the null character from your password.'
   const { remaining, uppercase, special } = passwordChecks(value)
-  if (remaining > 0)
-    return `Add ${remaining} more character${remaining === 1 ? '' : 's'} to reach ${minimumPasswordLength}. Outer spaces don’t count.`
-
+  if (remaining > 0) return tooShort
   if (!uppercase) return 'Add an uppercase letter.'
   if (!special) return 'Add a special character, such as !, @ or #.'
 

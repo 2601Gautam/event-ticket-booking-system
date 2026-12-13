@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import * as transport from '../../src/infrastructure/brevo.ts'
-const { bookingEmail, accountEmail } = transport
+import { bookingEmail, accountEmail } from '../../src/infrastructure/brevo.ts'
 
 const env = {
   BOOKING_EMAIL_ENABLED: 'true', APP_ENV: 'production',
@@ -71,7 +70,7 @@ test('provider rejection is sanitized and never retried, malformed recipients ar
   })
   await send('bad,other@example.test', receipt)
   assert.equal(calls, 0)
-  await assert.rejects(send(buyer, receipt), { message: 'Booking email rejected (429)' })
+  await assert.rejects(send(buyer, receipt), { message: 'Email rejected (429)' })
   assert.equal(calls, 1)
 })
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { bookingEmail } from '../../src/infrastructure/brevo.ts'
+import * as transport from '../../src/infrastructure/brevo.ts'
+const { bookingEmail, accountEmail } = transport
 
 const env = {
   BOOKING_EMAIL_ENABLED: 'true', APP_ENV: 'production',
@@ -33,7 +34,7 @@ test('non-production delivery is restricted to one matching address, never redir
   assert.deepEqual(recipients, [[{ email: buyer }]])
 })
 
-test('posts a single plain-text confirmation with the purchase snapshot over bounded HTTPS', async () => {
+test('posts a single multipart confirmation with the purchase snapshot over bounded HTTPS', async () => {
   const calls = []
   const send = bookingEmail(env, async (url, init) => {
     calls.push({ url, init })
@@ -55,7 +56,10 @@ test('posts a single plain-text confirmation with the purchase snapshot over bou
   for (const detail of ['Jazz Night', receipt.venue, '2030', '12:30 UTC', 'Tickets: 2', 'INR 230.05', receipt.reference]) {
     assert.ok(message.textContent.includes(detail), detail)
   }
-  assert.equal(message.htmlContent, undefined)
+  assert.match(message.htmlContent, /House List/)
+  for (const detail of ['Jazz Night', receipt.venue, '12:30 UTC', 'INR 230.05', receipt.reference]) {
+    assert.ok(message.htmlContent.includes(detail), detail)
+  }
   assert.ok(!init.body.includes(env.BREVO_API_KEY))
 })
 
@@ -69,4 +73,43 @@ test('provider rejection is sanitized and never retried, malformed recipients ar
   assert.equal(calls, 0)
   await assert.rejects(send(buyer, receipt), { message: 'Booking email rejected (429)' })
   assert.equal(calls, 1)
+})
+
+test('receipt markup escapes event fields, has a text fallback and loads no remote assets', async () => {
+  let payload
+  await bookingEmail(env, async (_, init) => {
+    payload = JSON.parse(init.body)
+    return new Response('{}', { status: 201 })
+  })(buyer, { ...receipt, name: '<img src=x>', venue: 'Hall & <script>' })
+  assert.match(payload.htmlContent, /&lt;img src=x&gt;/)
+  assert.match(payload.htmlContent, /Hall &amp; &lt;script&gt;/)
+  assert.doesNotMatch(payload.htmlContent, /<img|<script|https?:\/\//i)
+  assert.match(payload.textContent, /Hall & <script>/)
+})
+
+test('account mail shares staging restrictions, with the code only in the reset body', async () => {
+  const sent = []
+  const mail = accountEmail({ ...env, APP_ENV: 'staging', BOOKING_EMAIL_TEST_RECIPIENT: buyer }, async (_, init) => {
+    sent.push(JSON.parse(init.body))
+    return new Response('{}', { status: 201 })
+  })
+  assert.equal(accountEmail({}), undefined)
+  assert.equal(mail.accepts('other@example.test'), false)
+  await mail.send('other@example.test', { kind: 'welcome' })
+  await mail.send(buyer, { kind: 'welcome' })
+  await mail.send(buyer, { kind: 'login', at: receipt.startsAt })
+  await mail.send(buyer, { kind: 'reset', code: '001234' })
+  await mail.send(buyer, { kind: 'changed', at: receipt.startsAt })
+  assert.equal(sent.length, 4)
+  for (const [index, item] of sent.entries()) {
+    assert.deepEqual(item.to, [{ email: buyer }])
+    assert.match(item.subject, [/welcome/i, /sign-in/i, /reset/i, /changed/i][index])
+    assert.ok(!item.subject.includes('001234'))
+    for (const content of [item.htmlContent, item.textContent]) {
+      assert.match(content, /House List/)
+      assert.equal(content.includes('001234'), index === 2)
+      if (index === 2) assert.match(content, /10 minutes/)
+      if (index === 1 || index === 3) assert.match(content, /12:30 UTC/)
+    }
+  }
 })

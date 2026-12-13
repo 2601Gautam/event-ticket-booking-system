@@ -1,7 +1,7 @@
 import { minimumPasswordLength, newPasswordIssue, passwordChecks, tooShort } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Minus, Ticket } from 'lucide-react'
+import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Minus } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
 import { ErrorNotice, Field } from '../shared/ui'
@@ -145,7 +145,7 @@ export default function Auth({ register = false }: { register?: boolean }) {
           fetchPriority="high"
         />
         <div className="wordmark">
-          <Ticket aria-hidden size={22} strokeWidth={1.9} className="brand-icon" />
+          <img src="/favicon.svg" className="brand-icon" width="34" height="34" alt="" />
           <span>House List</span>
         </div>
         <div className="poster-caption" aria-hidden="true">

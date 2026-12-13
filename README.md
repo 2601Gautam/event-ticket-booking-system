@@ -45,6 +45,8 @@ Regenerate the charts from the committed report tables with `node scripts/phase-
 
 The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. House List is the React, TypeScript and Tailwind frontend. Neon is the production database target. The [database guide](docs/POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
+To send automatic [booking confirmation emails](docs/DEPLOYMENT.md#booking-confirmation-emails), configure the optional Brevo integration on the API. Email is disabled by default. A failed delivery leaves the booking available in My Bookings.
+
 For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
 ## Run the frontend
@@ -88,6 +90,8 @@ The root contains the README, contributor instructions and tooling configuration
 Vercel, Render and Neon are the planned frontend, API and database targets. [Frontend deployment instructions](docs/phases/5/PHASE5-IMPLEMENTATION.md#deployment-preparation) and [database isolation](docs/POSTGRESQL.md) cover environment setup. The [EC2 experiment](infra/ec2/README.md) stopped after inspection. Available memory was below the release threshold. No hosted Phase 8 benchmark was run.
 
 ## My AI Usage
+
+I used Codex to replace device alerts with optional email receipts. Tests used disposable PostgreSQL databases and simulated the email provider, including a failed send and simultaneous checkout retries. Live delivery still needs a configured sender and an inbox check.
 
 I used Codex to reorganize the project, check documentation links, and generate the phase charts from the archived measurements. The charts distinguish load sweeps from implementation changes.
 

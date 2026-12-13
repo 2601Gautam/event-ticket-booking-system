@@ -15,7 +15,17 @@ function replayId(owner: string, event: string, key: string) {
   return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-')
 }
 
+export type BookingReceipt = Readonly<{
+  reference: string
+  name: string
+  venue: string
+  startsAt: number
+  tickets: number
+  totalPrice: number
+}>
+
 export class TransactionalBookings {
+  private readonly onConfirmed?: (receipt: BookingReceipt) => void
   private readonly repository: TransactionalBookingRepository
   private readonly userId: string
   private readonly clock: () => number
@@ -24,11 +34,13 @@ export class TransactionalBookings {
   constructor(
     repository: TransactionalBookingRepository, userId: string,
     clock = Date.now, nextId: () => string = randomUUID,
+    onConfirmed?: (receipt: BookingReceipt) => void,
   ) {
     this.repository = repository
     this.userId = userId
     this.clock = clock
     this.nextId = nextId
+    this.onConfirmed = onConfirmed
   }
 
   mine(window?: ReadWindow): Promise<Booking[]> {
@@ -53,7 +65,7 @@ export class TransactionalBookings {
 
   async book(eventId: string, tickets: number, expectedUnitPrice?: number, key?: string): Promise<Booking> {
     const durableId = key === undefined ? undefined : replayId(this.userId,eventId,key)
-    return this.repository.withBookingTransaction(async transaction => {
+    const { booking, event } = await this.repository.withBookingTransaction(async transaction => {
       const event = await transaction.lockEvent(eventId)
       if (durableId) {
         const prior = await transaction.findBooking(durableId)
@@ -62,7 +74,7 @@ export class TransactionalBookings {
               prior.tickets !== tickets || (expectedUnitPrice !== undefined && prior.totalPrice / tickets !== expectedUnitPrice)) {
             throw new EngineError('IDEMPOTENCY_CONFLICT','This key already identifies a different purchase')
           }
-          return prior
+          return { booking: prior, event: undefined }
         }
       }
       if (!event) throw new EngineError('EVENT_NOT_FOUND', 'Unknown event')
@@ -75,7 +87,14 @@ export class TransactionalBookings {
         id: durableId ?? this.nextId(), eventId, userId: this.userId, tickets, totalPrice, bookedAt, status: 'confirmed',
       })
       await transaction.persist({ ...event, seats: event.seats - tickets }, booking)
-      return booking
+      return { booking, event }
     })
+
+    // Only new purchases have a snapshot. The transaction has committed and released its connection.
+    if (event) this.onConfirmed?.({
+      reference: booking.id, tickets: booking.tickets, totalPrice: booking.totalPrice,
+      name: event.name, venue: event.venue, startsAt: event.startsAt,
+    })
+    return booking
   }
 }

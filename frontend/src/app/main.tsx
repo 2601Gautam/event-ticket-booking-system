@@ -2,7 +2,7 @@ import { StrictMode, Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { LogOut, Ticket } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { SessionProvider, useSession } from './session'
 import { Empty, ErrorNotice, Loading, MissingPage } from '../shared/ui'
 import '@fontsource/inter/latin-400.css'
@@ -50,7 +50,7 @@ function Layout() {
           <div className="shell mast-content">
             <div className="mast-top">
               <Link to="/events" className="wordmark">
-                <Ticket aria-hidden size={20} strokeWidth={1.9} className="brand-icon" />
+                <img src="/favicon.svg" className="brand-icon" width="34" height="34" alt="" />
                 <span>House List</span>
               </Link>
               <div className="mast-utility">

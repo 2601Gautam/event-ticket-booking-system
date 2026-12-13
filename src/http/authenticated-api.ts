@@ -10,7 +10,7 @@ import { createApi } from './app.ts'
 import { currentActor, requireAuthentication } from './authorize.ts'
 import { PostgresStore } from '../infrastructure/postgres/postgres-store.ts'
 import { TransactionalEvents } from '../events/transactional-events.ts'
-import { TransactionalBookings } from '../bookings/transactional-bookings.ts'
+import { TransactionalBookings, type BookingReceipt } from '../bookings/transactional-bookings.ts'
 import { CachedEventCatalog } from '../events/cached-event-catalog.ts'
 import type { EventReadCache } from '../events/cached-event-catalog.ts'
 
@@ -22,6 +22,7 @@ interface AuthenticatedOptions {
   authCounter?: AuthCounter
   authAttemptLimit?: number
   secureSessionCookie?: boolean
+  sendReceipt?: (email: string, receipt: BookingReceipt) => Promise<void>
   catalogCache?: {
     cache: EventReadCache
     ttlMs: number
@@ -46,7 +47,13 @@ export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions
       addSeats: (id, seats) => catalog.afterCommit(events.addSeats(id, seats)),
     } : events,
     bookings: response => {
-      const booking = new TransactionalBookings(store, currentActor(response).id, options.clock)
+      const actor = currentActor(response)
+      const send = options.sendReceipt
+      const notify = send && ((receipt: BookingReceipt) => {
+        void Promise.resolve().then(() => send(actor.email, receipt))
+          .catch(() => console.warn('Booking confirmation email unavailable'))
+      })
+      const booking = new TransactionalBookings(store, actor.id, options.clock, undefined, notify)
       if (!catalog) return booking
       return {
         book: (...args) => catalog.afterCommit(booking.book(...args)),

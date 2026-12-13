@@ -154,13 +154,18 @@ export class PostgresStore implements AsyncRepository<EventRepository & BookingR
 
   async bookingHistory(id: string, window: ReadWindow) {
     const { rows } = await this.pool.query<BookingRow & {
-      event_name: string; event_start: Date; archived: boolean
-    }>(`SELECT b.*, e.name AS event_name, e.starts_at AS event_start, e.deleted_at IS NOT NULL AS archived
+      event_name: string; event_start: Date; archived: boolean; image_url: string | null; has_image_file: boolean
+    }>(`SELECT b.*, e.name AS event_name, e.starts_at AS event_start, e.deleted_at IS NOT NULL AS archived,
+      e.image_url, e.image_file IS NOT NULL AS has_image_file
       FROM bookings b JOIN events e ON e.id = b.event_id WHERE b.user_id = $1
       ORDER BY b.booked_at, b.id LIMIT $2 OFFSET $3`, [id, window.limit, window.offset])
     return rows.map(row => ({
       ...bookingFromRow(row),
-      event: { name: row.event_name, startsAt: row.event_start.toISOString(), archived: row.archived },
+      event: {
+        name: row.event_name, startsAt: row.event_start.toISOString(), archived: row.archived,
+        ...(!row.archived && row.image_url ? { imageUrl: row.image_url } : {}),
+        ...(!row.archived && row.has_image_file ? { hasImageFile: true } : {}),
+      },
     }))
   }
 

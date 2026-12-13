@@ -75,7 +75,7 @@ The React client generates a fresh UUID for each submission and blocks a second 
 
 - Protected `GET /api/auth/me` returns the current actor's public `id`, `email`, and `role`.
 - Protected `GET /api/events/:id` returns an active event by UUID. Archived or unknown IDs return 404. Started events can be read, but cannot be booked.
-- `GET /api/bookings/me?include=event` adds an owner-scoped event projection with `name`, `startsAt`, and `archived`. The existing response remains the default.
+- `GET /api/bookings/me?include=event` adds an owner-scoped event projection with `name`, `startsAt`, and `archived`. For non-archived events it also returns `imageUrl` or `hasImageFile` when available. Uploaded bytes stay on the authenticated image route. The existing response remains the default.
 - Booking requests may supply the displayed integer `expectedUnitPrice`. The server compares it while holding the event lock and returns `409 PRICE_CHANGED` before any write if it differs.
 
 The SPA uses bearer authorization for protected application requests. It opts into a browser session with persistSession set to true on POST /api/auth/login. The optional, host-only HttpOnly cookie is scoped to /api/auth. The browser sends it on the JSON POST requests /api/auth/session and /api/auth/logout. Session restore returns the currently verified actor, the existing bearer token and its remaining lifetime. Logout clears the cookie. Existing login clients that omit persistSession receive the same bearer response without a cookie.

@@ -80,7 +80,8 @@ export function EventImageField({event,selection,onChange,onBusy,disabled=false}
   }
 
   return <fieldset className="editor-group" disabled={disabled||busy}>
-    <legend>Event image <span className="muted">(optional)</span></legend>
+    <legend className="sr-only">Event image (optional)</legend>
+    <div className="editor-group-title" aria-hidden="true">Event image <span className="muted">(optional)</span></div>
     <div className="image-drop" role="group" aria-label="Image upload" data-active={active}
       onDragOver={dragOver}
       onDragLeave={e=>{if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget)) setActive(false)}}

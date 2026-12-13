@@ -20,13 +20,15 @@ beforeEach(()=>{
   HTMLDialogElement.prototype.showModal=function(){this.open=true}
   HTMLDialogElement.prototype.close=function(){this.open=false}
 })
-afterEach(cleanup)
+afterEach(()=>{cleanup();localStorage.clear();document.documentElement.dataset.theme='dark'})
 describe('account form',()=>{
-  it.each([false,true])('provides a clear link to switch forms (%s)',register=>{
+  it.each([false,true])('provides a clear link to switch forms and a theme switch (%s)',register=>{
     show(<Auth register={register}/>)
     const link=screen.getByRole('link',{name:register?'Sign in':'Create an account'})
     expect(link.getAttribute('href')).toBe(register?'/login':'/register')
     expect(screen.getByRole('heading',{level:1}).textContent).toContain(register?'Create an account':'Sign in')
+    fireEvent.click(screen.getByRole('button',{name:'Switch to light mode'}))
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
   it('rejects invalid email and short passwords, and allows password inspection',()=>{
     show(<Auth register/>)
@@ -160,4 +162,23 @@ it('dismisses a stale confirmation and reports a cancellation already completed 
   await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull())
   expect(screen.getByRole('status').textContent).toContain('already cancelled')
   expect(screen.queryByRole('button',{name:'Cancel booking'})).toBeNull()
+})
+it.each(['events','bookings'])('uses the correct poster sizes in %s',async page=>{
+  const events=['Acoustic night','Dance','Talk'].map((name,i)=>({
+    id:String(i),name,category:'Live',venue:'Studio',startsAt:'2040-01-01T12:00:00Z',
+    seats:10,price:500,imageUrl:i===1?'https://example.test/art.jpg':undefined,
+  }))
+  const bookings=events.map(event=>({event,eventId:event.id,id:event.id,tickets:1,totalPrice:500,status:'cancelled',bookedAt:event.startsAt}))
+  call.mockResolvedValue({data:page==='events'?events:bookings,page:{nextOffset:null}})
+  const {container}=show(page==='events'?<Events/>:<Bookings/>)
+  await screen.findByRole(page==='events'?'link':'heading',{name:'Acoustic night'})
+  const posters=container.querySelectorAll('.event-poster')
+  expect(posters.length).toBe(3)
+  expect(posters[0].classList.contains('featured-poster')).toBe(page==='events')
+  expect(container.querySelectorAll('.featured-poster').length).toBe(page==='events'?1:0)
+  expect(posters[1].classList.contains('featured-poster')).toBe(false)
+  const image=posters[1].querySelector('img')!
+  expect(image.src).toBe(events[1].imageUrl)
+  fireEvent.error(image)
+  expect(posters[1].textContent).toContain('Dance')
 })

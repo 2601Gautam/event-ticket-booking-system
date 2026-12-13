@@ -17,7 +17,7 @@ interface CatalogServices {
   eventDetail?: (id: string) => Promise<Event | undefined>
   eventImage?: (id: string) => Promise<Buffer | undefined>
   bookingContext?: (response: Response, window: ReadWindow) => Promise<(Booking & {
-    event: { name: string; startsAt: string; archived: boolean }
+    event: { name: string; startsAt: string; archived: boolean; imageUrl?: string; hasImageFile?: boolean }
   })[]>
   logError?: (error: unknown) => void
 }

@@ -77,3 +77,5 @@ After starting the backend, run `npm --prefix frontend ci` and `npm --prefix fro
 [Phase 6 database and API performance review](PHASE6-REVIEW.md)
 
 [Phase 7 caching decision and verification](PHASE7-REVIEW.md)
+
+[EC2 staging preparation and cost gates](infra/ec2/README.md) are part of Phase 8. AWS account verification is blocked. Nothing has been provisioned.

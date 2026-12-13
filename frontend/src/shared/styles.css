@@ -203,16 +203,15 @@
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--color-line);
-  background: var(--color-mast-bg);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
 }
 
 .mast-content {
   display: flex;
-  min-height: 66px;
-  align-items: center;
+  min-height: 58px;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 0 28px;
 }
 
 .mast-top {
@@ -226,8 +225,8 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.125rem;
+  gap: 9px;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   text-decoration: none;
@@ -238,15 +237,9 @@
   color: var(--color-ink);
 }
 
-.brand-mark {
-  background: var(--color-primary-bg);
-  color: var(--color-primary-fg);
-  border: 1px solid var(--color-line);
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
+.brand-icon {
+  color: var(--color-accent);
+  flex: none;
 }
 
 .mast-content .mast-utility {
@@ -256,7 +249,35 @@
 .mast-utility {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+}
+
+.mast-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--color-line);
+  margin-inline: 2px;
+}
+
+.mast-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.mast-logout:hover:not(:disabled) {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
 }
 
 .mast-content nav {
@@ -266,34 +287,42 @@
 
 nav {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 4px;
-  font-size: 0.9rem;
+  gap: 20px;
+  font-size: 0.89rem;
   font-weight: 500;
 }
 
 nav a {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 2px;
   align-items: center;
   text-decoration: none;
-  border-radius: var(--radius-control);
   color: var(--color-muted);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 nav a:hover {
   color: var(--color-ink);
-  background: var(--color-surface-2);
+  background: transparent;
 }
 
 nav a[aria-current="page"] {
   color: var(--color-ink);
-  background: var(--color-tint);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-ink);
 }
 
 .theme-switch {
@@ -301,16 +330,22 @@ nav a[aria-current="page"] {
   place-items: center;
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .theme-switch:hover {
-  background: var(--color-tint);
-  border-color: var(--color-rule);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.account-topbar .theme-switch {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .main {
@@ -1432,26 +1467,26 @@ dialog::backdrop {
   .mast-content {
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
-    padding-block: 10px 6px;
+    gap: 0;
+    padding-top: 6px;
   }
   .mast-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    min-height: 46px;
     gap: 12px;
   }
   nav {
     order: 4;
     margin-right: 0;
-    gap: 2px 6px;
-    font-size: 0.85rem;
+    gap: 16px;
+    font-size: 0.86rem;
     border-top: 1px solid var(--color-line);
-    padding-top: 4px;
   }
   nav a {
-    padding: 0 9px;
+    padding: 0 2px;
   }
 }
 

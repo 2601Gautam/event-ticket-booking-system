@@ -147,9 +147,7 @@ export default function Auth({ register = false }: { register?: boolean }) {
           fetchPriority="high"
         />
         <div className="wordmark">
-          <span className="brand-mark">
-            <Ticket aria-hidden size={18} strokeWidth={2} />
-          </span>
+          <Ticket aria-hidden size={22} strokeWidth={1.9} className="brand-icon" />
           <span>House List</span>
         </div>
         <div className="poster-caption" aria-hidden="true">

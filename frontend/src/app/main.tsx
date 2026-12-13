@@ -50,18 +50,19 @@ function Layout() {
           <div className="shell mast-content">
             <div className="mast-top">
               <Link to="/events" className="wordmark">
-                <span className="brand-mark">
-                  <Ticket aria-hidden size={18} strokeWidth={2} />
-                </span>
+                <Ticket aria-hidden size={20} strokeWidth={1.9} className="brand-icon" />
                 <span>House List</span>
               </Link>
               <div className="mast-utility">
                 <ThemeSwitch />
                 {user && (
-                  <button className="button ghost" disabled={loggingOut} onClick={() => void endSession()}>
-                    <LogOut aria-hidden size={16} />
-                    <span>{loggingOut ? 'Logging out…' : 'Log out'}</span>
-                  </button>
+                  <>
+                    <span className="mast-sep" aria-hidden="true" />
+                    <button className="mast-logout" disabled={loggingOut} onClick={() => void endSession()}>
+                      <LogOut aria-hidden size={15} />
+                      <span>{loggingOut ? 'Logging out…' : 'Log out'}</span>
+                    </button>
+                  </>
                 )}
               </div>
             </div>

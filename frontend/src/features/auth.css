@@ -48,14 +48,11 @@
 
 .house-photo .wordmark {
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
-.house-photo .brand-mark {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
+.house-photo .brand-icon {
+  color: #f3ba63;
 }
 
 .poster-caption {

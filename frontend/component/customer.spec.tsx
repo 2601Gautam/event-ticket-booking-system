@@ -163,3 +163,21 @@ it('dismisses a stale confirmation and reports a cancellation already completed 
   expect(screen.getByRole('status').textContent).toContain('already cancelled')
   expect(screen.queryByRole('button',{name:'Cancel booking'})).toBeNull()
 })
+it.each(['events','bookings'])('shows a featured poster and smaller artwork in %s',async page=>{
+  const events=['Acoustic night','Dance','Talk'].map((name,i)=>({
+    id:String(i),name,category:'Live',venue:'Studio',startsAt:'2040-01-01T12:00:00Z',
+    seats:10,price:500,imageUrl:i===1?'https://example.test/art.jpg':undefined,
+  }))
+  const bookings=events.map(event=>({event,eventId:event.id,id:event.id,tickets:1,totalPrice:500,status:'cancelled',bookedAt:event.startsAt}))
+  call.mockResolvedValue({data:page==='events'?events:bookings,page:{nextOffset:null}})
+  const {container}=show(page==='events'?<Events/>:<Bookings/>)
+  await screen.findByText('Acoustic night')
+  const posters=container.querySelectorAll('.event-poster')
+  expect(posters.length).toBe(3)
+  expect(posters[0].classList.contains('featured-poster')).toBe(true)
+  expect(posters[1].classList.contains('featured-poster')).toBe(false)
+  const image=posters[1].querySelector('img')!
+  expect(image.src).toBe(events[1].imageUrl)
+  fireEvent.error(image)
+  expect(posters[1].textContent).toContain('Dance')
+})

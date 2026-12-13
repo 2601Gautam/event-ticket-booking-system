@@ -27,10 +27,10 @@ export function securityMiddleware(origins: readonly string[], authAttemptLimit 
   const handler: RequestHandler = (_request, response) => {
     response.status(429).json({ error: { code: 'AUTH_RATE_LIMITED', message: 'Too many authentication requests' } })
   }
-  const isAuth = (path: string) => path === '/api/auth/register' || path === '/api/auth/login'
+  const limited = new Set(['/api/auth/register', '/api/auth/login', '/api/auth/forgot-password', '/api/auth/reset-password'])
   if (shared) {
     const guard: RequestHandler = async (req,res,next) => {
-      if (req.method !== 'POST' || !isAuth(req.path)) return next()
+      if (req.method !== 'POST' || !limited.has(req.path)) return next()
       res.set('Cache-Control','no-store')
       let retry
       try { retry = await shared(req.ip ?? '',authAttemptLimit) }
@@ -50,7 +50,7 @@ export function securityMiddleware(origins: readonly string[], authAttemptLimit 
     standardHeaders: false, legacyHeaders: false, handler,
   })
   const rateGuard: RequestHandler = (request, response, next) => {
-    if (request.method !== 'POST' || !isAuth(request.path)) return next()
+    if (request.method !== 'POST' || !limited.has(request.path)) return next()
     response.set('Cache-Control', 'no-store')
     return perIp(request, response, error => error ? next(error) : global(request, response, next))
   }

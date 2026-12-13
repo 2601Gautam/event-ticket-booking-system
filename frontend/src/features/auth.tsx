@@ -1,10 +1,39 @@
 import { useState, type FormEvent } from 'react'
 import { Link,Navigate,useLocation,useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, EyeOff } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, CircleCheck, CircleAlert } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
 import { ErrorNotice, Field } from '../shared/ui'
 import { useSession } from '../app/session'
+
+// Match the API's string length and UTF-8 byte limits without retaining passwords in state.
+function emailIssue(input:HTMLInputElement) {
+  const email=input.value.trim().toLowerCase()
+  if(!email) return 'Enter your email address.'
+  if(email.length>254) return 'Use 254 characters or fewer.'
+  if(input.validity.typeMismatch || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(email))
+    return 'Use an email like name@example.com.'
+  return ''
+}
+
+function passwordIssue(value:string) {
+  if(!value) return 'Enter your password.'
+  if(value.includes('\0')) return 'Remove the null character from your password.'
+  const remaining=12-value.length
+  if(remaining>0) return `Add ${remaining} more character${remaining===1?'':'s'} to reach 12.`
+  if(new TextEncoder().encode(value).length>256)
+    return 'Password is over the 256-byte limit. Shorten it or use fewer multibyte characters.'
+  return ''
+}
+
+function Feedback({id,issue,hint,success}:{id:string;issue?:string;hint:string;success:string}) {
+  const state=issue===undefined?'hint':issue?'issue':'valid'
+  return <small id={id} className={'credential-feedback '+state} aria-live="polite" aria-atomic="true">
+    {state==='valid'&&<CircleCheck size={15} aria-hidden/>}
+    {state==='issue'&&<CircleAlert size={15} aria-hidden/>}
+    <span>{issue===undefined?hint:issue||success}</span>
+  </small>
+}
 
 export default function Auth({register=false}:{register?:boolean}) {
   const {user,expired,signIn}=useSession()
@@ -14,12 +43,33 @@ export default function Auth({register=false}:{register?:boolean}) {
   const [pending,setPending]=useState(false)
   const [error,setError]=useState<unknown>(null)
   const [show,setShow]=useState(false)
+  const [emailError,setEmailError]=useState<string>()
+  const [passwordError,setPasswordError]=useState<string>()
+
+  function validate(input:HTMLInputElement) {
+    const isEmail=input.name==='email'
+    const issue=isEmail?emailIssue(input):passwordIssue(input.value)
+    input.setCustomValidity(issue)
+    if(isEmail) setEmailError(issue)
+    else setPasswordError(issue)
+    return !issue
+  }
+
   if(user) return <Navigate to={target} replace/>
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if(pending) return
-    const fields=new FormData(event.currentTarget)
-    const email=String(fields.get('email')), password=String(fields.get('password'))
+    const fields=event.currentTarget.elements
+    const address=fields.namedItem('email') as HTMLInputElement
+    const secret=fields.namedItem('password') as HTMLInputElement
+    const validEmail=validate(address)
+    const validPassword=validate(secret)
+    if(!validEmail || !validPassword) {
+      const firstInvalid=validEmail?secret:address
+      firstInvalid.focus()
+      return
+    }
+    const email=address.value.trim().toLowerCase(), password=secret.value
     setPending(true)
     setError(null)
     try {
@@ -40,12 +90,29 @@ export default function Auth({register=false}:{register?:boolean}) {
       <p className="intro">{register?'Create your account to book events.':'Explore upcoming events and manage your bookings.'}</p>
       {expired&&!register&&<p role="status" className="notice">Your session expired. Sign in to continue.</p>}
       {location.state?.registered&&<p role="status" className="notice success">Account created. Sign in to continue.</p>}
-      <form className="form" onSubmit={submit}>
-        <Field label="Email"><input name="email" type="email" required autoComplete="email" defaultValue={location.state?.email}/></Field>
-        <div className="password-control"><Field label="Password"><input name="password" type={show?'text':'password'} required minLength={register?12:undefined} aria-describedby={register?'password-help':undefined} autoComplete={register?'new-password':'current-password'}/></Field>
-        <button type="button" className="reveal" aria-label={show?'Hide password':'Show password'} aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button></div>
-        {register&&<small id="password-help">Use at least 12 characters.</small>}
-
+      <form className="form" noValidate onSubmit={submit} onChange={()=>setError(null)}>
+        <div>
+          <Field label="Email">
+            <input name="email" type="email" required autoComplete="email" defaultValue={location.state?.email}
+              aria-describedby="email-help" aria-invalid={!!emailError}
+              onChange={event=>validate(event.currentTarget)} onBlur={event=>validate(event.currentTarget)}/>
+          </Field>
+          <Feedback id="email-help" issue={emailError} hint="Use an address like name@example.com." success="Valid email format"/>
+        </div>
+        <div>
+          <div className="password-control">
+            <Field label="Password">
+              <input name="password" type={show?'text':'password'} required minLength={12}
+                aria-describedby="password-help" aria-invalid={!!passwordError}
+                autoComplete={register?'new-password':'current-password'}
+                onChange={event=>validate(event.currentTarget)} onBlur={event=>validate(event.currentTarget)}/>
+            </Field>
+            <button type="button" className="reveal" aria-label={show?'Hide password':'Show password'}
+              aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button>
+          </div>
+          <Feedback id="password-help" issue={passwordError} hint="At least 12 characters, up to 256 bytes."
+            success="Password meets the requirements"/>
+        </div>
         {error!=null&&<ErrorNotice error={error}/>}
         <button className="button primary" disabled={pending}>{pending?'Please wait…':register?'Create account':'Sign in'}<ArrowRight size={17} aria-hidden/></button>
       </form>

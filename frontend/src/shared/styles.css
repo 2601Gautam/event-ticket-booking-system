@@ -228,3 +228,17 @@ dialog::backdrop { background:#201e1ba6; }
   .skeleton-lines { animation:breathe 1.4s ease-in-out infinite alternate; }
   @keyframes breathe { to {opacity:.55} }
 }
+
+.credential-feedback {
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  margin-top:6px;
+  font-size:.8125rem;
+  line-height:1.45;
+  color:var(--color-muted);
+}
+.credential-feedback svg { flex:none; margin-top:2px; }
+.credential-feedback.valid { color:var(--color-good); }
+.credential-feedback.issue { color:#aa3224; }
+.account input[aria-invalid="true"] { border-color:var(--color-ember); }

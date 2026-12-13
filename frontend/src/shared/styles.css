@@ -37,8 +37,6 @@
     --color-primary-hover: #252b36;
     --color-primary-fg: #ffffff;
     --color-good: #136f4c;
-    --color-good-soft: #ecf7f2;
-    --color-good-border: #b6decb;
     --color-warn: #8f510b;
     --color-warn-soft: #fcf7ee;
     --color-warn-border: #e3c694;
@@ -66,8 +64,6 @@
     --color-primary-hover: #dfe3e8;
     --color-primary-fg: #111318;
     --color-good: #4cd49a;
-    --color-good-soft: #0f241c;
-    --color-good-border: #21543f;
     --color-warn: #f0b35c;
     --color-warn-soft: #1d170f;
     --color-warn-border: #594322;
@@ -491,26 +487,21 @@ small {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  background: var(--color-surface-2);
   color: var(--color-muted);
-  border: 1px solid var(--color-line);
 }
 
 .tag.accent {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  border-color: transparent;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
 }
 
 .tag.good {
-  background: var(--color-good-soft);
   color: var(--color-good);
-  border-color: var(--color-good-border);
+  font-variant-numeric: tabular-nums;
 }
 
 .field {
@@ -559,10 +550,14 @@ small {
 }
 
 .notice.success {
-  background: var(--color-good-soft);
-  border-color: var(--color-good-border);
-  color: var(--color-good);
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
   font-weight: 500;
+}
+
+.notice.success svg {
+  color: var(--color-good);
 }
 
 .empty {
@@ -943,29 +938,16 @@ dialog {
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.8rem;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.86rem;
   font-weight: 600;
   text-transform: capitalize;
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-line);
   color: var(--color-muted);
 }
 
 .status.success {
-  background: var(--color-good-soft);
-  border-color: var(--color-good-border);
   color: var(--color-good);
-}
-
-.status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-  border-radius: 2px;
 }
 
 .reference {

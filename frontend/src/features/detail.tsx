@@ -99,8 +99,8 @@ export default function Detail() {
         <section className="purchase" aria-label="Ticket booking">
           {booking ? (
             <div role="status">
-              <p className="tag good">
-                <Check size={14} strokeWidth={2.3} aria-hidden />
+              <p className="success icon-line">
+                <Check size={16} strokeWidth={2.3} aria-hidden />
                 Booking confirmed
               </p>
               <h2>Your tickets</h2>

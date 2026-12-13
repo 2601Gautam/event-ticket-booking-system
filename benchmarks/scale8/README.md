@@ -33,7 +33,7 @@ python benchmarks/scale8/report.py
 
 Stop on any script failure. If only one size qualifies use `-Only 4` or `-Only 8` for validation. Each controlled failure uses its own injected condition. The controller targets only the Compose project's worker IDs and local bridge. It resets only its exact rate keys, and the entire stack is disposable. Use teardown even after errors. Never substitute a non-lab database. A full run can take many minutes, including the natural one-minute global window. Avoid other traffic or simultaneous test runners. The migration SQL is applied to fresh temporary storage in order.
 
-[Benchmark methodology and limitations](../../PHASE8-BENCHMARK.md)
+[Benchmark methodology and limitations](../../docs/phases/8/PHASE8-BENCHMARK.md)
 
 ### Gateway regression
 

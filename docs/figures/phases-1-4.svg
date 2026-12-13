@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 332" width="870" height="332" role="img" aria-labelledby="title">
+  <title id="title">Phases 1–4. Each pair has its own zero-based scale.</title>
+  <rect width="870" height="332" fill="#faf9f6"/>
+  <path d="M435 20V312 M24 166H846" stroke="#d6d1ca"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#191919">
+  <g id="phase-1" transform="translate(24 20)">
+    <text y="15" fill="#a12d1e" font-size="15" font-weight="bold">PHASE 01</text>
+    <text x="394" y="15" text-anchor="end" fill="#55534c">10k events · in memory</text>
+    <text y="47" font-size="20" font-weight="bold">Event creation · operations/s</text>
+    <g transform="translate(0 83)">
+      <text>Scan</text>
+      <rect x="102" y="-12" width="0.53" height="13" fill="#52514c"/>
+      <text x="394" text-anchor="end" font-weight="bold">1,227</text>
+    </g>
+<g transform="translate(0 115)">
+      <text>Index</text>
+      <rect x="102" y="-12" width="202.00" height="13" fill="#bf3726"/>
+      <text x="394" text-anchor="end" font-weight="bold">470,798</text>
+    </g>
+  </g>
+<g id="phase-2" transform="translate(454 20)">
+    <text y="15" fill="#a12d1e" font-size="15" font-weight="bold">PHASE 02</text>
+    <text x="394" y="15" text-anchor="end" fill="#55534c">10k events · Docker</text>
+    <text y="47" font-size="20" font-weight="bold">Mixed API · requests/s</text>
+    <g transform="translate(0 83)">
+      <text>1 user</text>
+      <rect x="102" y="-12" width="57.50" height="13" fill="#52514c"/>
+      <text x="394" text-anchor="end" font-weight="bold">156</text>
+    </g>
+<g transform="translate(0 115)">
+      <text>50 users</text>
+      <rect x="102" y="-12" width="202.00" height="13" fill="#bf3726"/>
+      <text x="394" text-anchor="end" font-weight="bold">548</text>
+    </g>
+  </g>
+<g id="phase-3" transform="translate(24 186)">
+    <text y="15" fill="#a12d1e" font-size="15" font-weight="bold">PHASE 03</text>
+    <text x="394" y="15" text-anchor="end" fill="#55534c">1 client · isolated</text>
+    <text y="47" font-size="20" font-weight="bold">JWT verification · mean ms</text>
+    <g transform="translate(0 83)">
+      <text>Raw key</text>
+      <rect x="102" y="-12" width="202.00" height="13" fill="#52514c"/>
+      <text x="394" text-anchor="end" font-weight="bold">0.1408</text>
+    </g>
+<g transform="translate(0 115)">
+      <text>Reused key</text>
+      <rect x="102" y="-12" width="150.50" height="13" fill="#bf3726"/>
+      <text x="394" text-anchor="end" font-weight="bold">0.1049</text>
+    </g>
+  </g>
+<g id="phase-4" transform="translate(454 186)">
+    <text y="15" fill="#a12d1e" font-size="15" font-weight="bold">PHASE 04</text>
+    <text x="394" y="15" text-anchor="end" fill="#55534c">100 users · pool size</text>
+    <text y="47" font-size="20" font-weight="bold">Mixed API · requests/s</text>
+    <g transform="translate(0 83)">
+      <text>10 slots</text>
+      <rect x="102" y="-12" width="184.38" height="13" fill="#52514c"/>
+      <text x="394" text-anchor="end" font-weight="bold">750.4</text>
+    </g>
+<g transform="translate(0 115)">
+      <text>30 slots</text>
+      <rect x="102" y="-12" width="202.00" height="13" fill="#bf3726"/>
+      <text x="394" text-anchor="end" font-weight="bold">822.1</text>
+    </g>
+  </g>
+  </g>
+</svg>

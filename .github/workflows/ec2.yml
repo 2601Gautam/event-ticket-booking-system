@@ -1,0 +1,26 @@
+name: Approved EC2 staging release
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [deploy, rollback]
+        required: true
+permissions: {}
+concurrency:
+  group: ticket-ec2-staging
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.EC2_STAGING_ALLOWED == 'true'
+    environment: ec2-staging
+    runs-on: [self-hosted, linux, ticket-stage-private]
+    timeout-minutes: 15
+    steps:
+      - name: Request the single host-approved release
+        env:
+          OP: ${{ inputs.operation }}
+        run: |
+          set -eu
+          case "$OP" in deploy|rollback) ;; *) exit 1;; esac
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no -o ClearAllForwardings=yes ticket-stage "$OP $GITHUB_SHA"

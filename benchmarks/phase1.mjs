@@ -2,9 +2,9 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import os from 'node:os'
 import { performance } from 'node:perf_hooks'
-import { Events } from '../events.ts'
-import { Bookings } from '../bookings.ts'
-import { MemoryStore } from '../memory-store.ts'
+import { Events } from '../src/events/event-service.ts'
+import { Bookings } from '../src/bookings/booking-service.ts'
+import { MemoryStore } from '../src/infrastructure/memory-store.ts'
 
 const sizes = [100, 1000, 10000]
 const counts = [100, 1000, 10000]
@@ -134,7 +134,7 @@ function measure(workload, size, count) {
 }
 
 const target = process.argv[2]
-if (!target) throw new Error('Usage: node --expose-gc benchmark.mjs <output.json>')
+if (!target) throw new Error('Usage: node --expose-gc benchmarks/phase1.mjs <output.json>')
 const metadata = {
   commit: git('rev-parse', 'HEAD'), gitStatus: git('status', '--porcelain'),
   capturedAt: new Date().toISOString(), node: process.version, v8: process.versions.v8,

@@ -1,8 +1,11 @@
-import {readFileSync,writeFileSync} from 'node:fs'
-const read = file => JSON.parse(readFileSync(file, 'utf8'))
+import {mkdirSync, readFileSync,writeFileSync} from 'node:fs'
+const output = new URL('./generated/', import.meta.url)
+mkdirSync(output, { recursive: true })
+const writeReport = (file, data) => writeFileSync(new URL(file, output), data)
+const read = (file, phase = 3) => JSON.parse(readFileSync(new URL(`./results/phase${phase}/${file}`, import.meta.url), 'utf8'))
 const local=read('phase3-benchmark-local.json')
 const docker=read('phase3-benchmark-local.json.resources.json')
-const phase2=read('phase2-benchmark-docker.json')
+const phase2=read('phase2-benchmark-docker.json', 2)
 const cloud=read('phase3-benchmark-cloud.json')
 const loopback=read('phase3-benchmark-loopback.json')
 const jwtRuns=['before','after'].map(p=>read('phase3-jwt-'+p+'.json'))
@@ -83,7 +86,7 @@ lines.push('','## Bottlenecks and limits','',
 '- Argon2id hashing and verification are intentionally expensive and queue under bursts. The request and account limits cap this work rather than reducing hash cost.',
 '- Protected reads add one authoritative role lookup on the successful path. Actor lookup pressure and the 10-connection pool affect tail latency at high concurrency. The role is deliberately read on each request so demotion takes effect immediately.',
 '- These are short loopback campaigns with synthetic data and one actor. They do not establish production capacity. Cloud timings are network probes and exclude HTTP and password hashing.','')
-writeFileSync('PHASE3-PERFORMANCE.md',lines.join('\n'))
+writeReport('PHASE3-PERFORMANCE.md',lines.join('\n'))
 const max=Math.max(...rates.flat()), width=800, height=315
 const bars=vus.map((v,i)=>{
  const x=85+i*135
@@ -92,4 +95,4 @@ const bars=vus.map((v,i)=>{
   return '<rect x="'+(x+k*35)+'" y="'+(252-h)+'" width="29" height="'+h+'" fill="'+['#295faa','#b85528'][k]+'"><title>'+f(rs[i],1)+' ops/s</title></rect>'
  }).join('')
 }).join('')
-writeFileSync('phase3-mixed.svg','<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" role="img" aria-label="Mixed HTTP throughput"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#152339"><text x="30" y="30" font-size="21" font-weight="bold">Mixed HTTP throughput at 10,000 events</text><text x="30" y="55" fill="#295faa">Phase 2 control</text><text x="180" y="55" fill="#b85528">Phase 3 authenticated</text><text x="30" y="80">ops/s</text><path d="M70 75V252H765" stroke="#506078" fill="none"/>'+bars+'<text x="30" y="303">Scale maximum '+f(max,1)+' ops/s. Exact values are in the report.</text></g></svg>\n')
+writeReport('phase3-mixed.svg','<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" role="img" aria-label="Mixed HTTP throughput"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#152339"><text x="30" y="30" font-size="21" font-weight="bold">Mixed HTTP throughput at 10,000 events</text><text x="30" y="55" fill="#295faa">Phase 2 control</text><text x="180" y="55" fill="#b85528">Phase 3 authenticated</text><text x="30" y="80">ops/s</text><path d="M70 75V252H765" stroke="#506078" fill="none"/>'+bars+'<text x="30" y="303">Scale maximum '+f(max,1)+' ops/s. Exact values are in the report.</text></g></svg>\n')

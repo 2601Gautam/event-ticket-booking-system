@@ -1,43 +1,95 @@
-# Event Ticket Booking System
+# House List · Event Ticket Booking System
 
-An event catalog and booking engine with two execution paths. Phase 1 is a single-user TypeScript engine with in-memory storage. Phase 2 added Express and PostgreSQL persistence. Phase 3 protects the REST API with Argon2id passwords, short-lived JWTs, and role-based access. Phase 4 verifies PostgreSQL concurrency across independent API processes and reports overload behavior. Both execution paths use the same pricing, ownership, timing, and inventory rules.
+House List lets attendees search upcoming events, book tickets and cancel purchases. Administrators manage event details, images and seats. The React frontend calls a TypeScript REST API. PostgreSQL enforces inventory changes in the same transaction as each booking or cancellation.
 
-[Phase 8 local scaling experiment](PHASE8-SCALING.md) runs one to eight API replicas behind Nginx with a fixed aggregate PostgreSQL budget. Redis coordinates registration and login attempts. Catalog caching remains off by default. The experiment uses disposable local data and leaves the regular single-server startup unchanged.
+[Local setup](#run-the-backend-locally) · [Phase results](#performance-by-phase) · [REST API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Project progress](docs/PROGRESS.md)
 
-## Phase 8 review
+## Performance by phase
 
-[Engineering review and decisions](PHASE8-REVIEW.md) · [Deployment checklist](DEPLOYMENT.md) · [Final test results](qa/phase8-final/README.md) · [Scaling measurements](PHASE8-BENCHMARK.md)
+Each pair starts at zero and has its own scale. Higher throughput is better. Lower latency is better. The workloads change across phases, so compare bars only within a panel. The linked reports contain the original measurements and test conditions.
 
-On a growing local budget, four workers passed three 15-second trials at 100 virtual users after the gateway fix. The median was 1,115 successful responses/s, with 63 explicit overload responses in 50,052 requests. All measured workload inventories reconciled. Hosting, long-term stability and loads above the documented gates remain unverified. The production target stays single-worker.
+### Phases 1–4 · Booking engine, persistence and security
+
+![Four comparisons of event creation, mixed API load, JWT verification and pool size](docs/figures/phases-1-4.svg)
+
+| Phase | What we measured | Decision |
+|---|---|---|
+| [1 · In-memory engine](docs/PERFORMANCE.md) | At 10,000 initial events, creation rose from 1,227 to 470,798 operations/s. | Index event codes to avoid scanning the catalog on every insert. |
+| [2 · PostgreSQL and REST](docs/phases/2/PHASE2-PERFORMANCE.md) | Increasing load from 1 to 50 virtual users raised throughput from 156 to 548 requests/s. p95 rose from 11.4 to 114.3 ms. | Use this as the persistent API baseline. Both runs used the same implementation. |
+| [3 · Authentication](docs/phases/3/PHASE3-PERFORMANCE.md) | Reusing the signing key reduced mean JWT verification time from 0.1408 to 0.1049 ms in the single-client microbenchmark. | Reuse the key while verifying each token. The measurement excludes HTTP and database work. |
+| [4 · Concurrency](docs/phases/4/PHASE4-STRESS.md) | At 100 virtual users, 30 connections gained 9.6% mixed throughput over 10. Transaction p95 rose from 23.8 to 64.7 ms. | Keep the default pool at 10. The larger pool tripled the connection budget. |
+
+### Phases 5–8 · Browser, database, caching and scaling
+
+![Four comparisons of mobile loading, database load, repeated search and gateway policy](docs/figures/phases-5-8.svg)
+
+| Phase | What we measured | Decision |
+|---|---|---|
+| [5 · React frontend](docs/phases/5/PHASE5-RELEASE.md) | Median simulated mobile Largest Contentful Paint fell 67.6%, from 2,337 to 757 ms. Desktop search took 16.8% longer. | Load sign-in with the app shell. Treat Lighthouse results as lab measurements. |
+| [6 · Query profiling](docs/phases/6/PHASE6-REVIEW.md) | At 50 and 100 virtual users, throughput barely changed while mean trial p95 rose from 123 to 224 ms. | Keep the existing indexes pending a matched optimization run. [Baseline data](docs/phases/7/PHASE7-BENCHMARK.md) |
+| [7 · Managed cache](docs/phases/7/PHASE7-MANAGED-RESULTS.md) | On Neon and Upstash staging, repeated search p95 fell 62.6% and SQL calls halved. Diverse searches saved no SQL and lost 43.3% throughput. | Leave catalog caching off by default. PostgreSQL always decides seat availability. |
+| [8 · Load balancing](docs/phases/8/PHASE8-BENCHMARK.md) | With four local workers and 50 clients, median successful requests/s rose from 909 to 1,049. Median p95 fell from 152 to 83 ms across three trials per policy. | Stop Nginx from retrying explicit overload responses. |
+
+At 100 clients the original Phase 8 run stopped after one failed trial. The revised policy delivered a median of **1,115 successful requests/s** over three 15-second trials, with 63 overload responses in 50,052 requests. All measured inventories reconciled. These short local runs do not establish hosted capacity.
+
+[Scaling architecture](docs/phases/8/PHASE8-SCALING.md) · [Engineering review](docs/phases/8/PHASE8-REVIEW.md) · [Regression results](qa/phase8-final/README.md) · [Benchmark archive](benchmarks/results/)
+
+Regenerate the charts from the committed report tables with `node scripts/phase-charts.mjs` from the repository root.
 
 ## Run the backend locally
 
 1. Install Node.js 24 or later and Docker with Compose. Run `npm ci`.
 2. Copy `.env.example` to `.env` and supply separate local passwords and connection URLs.
 3. Start the development database with `docker compose up -d --wait postgres`. Run `npm run db:migrate`.
-4. Set `JWT_SIGNING_KEY` as described in the [API startup guide](API.md). Run `npm start`, then register a user or provision an administrator.
+4. Set `JWT_SIGNING_KEY` as described in the [API startup guide](docs/API.md). Run `npm start`, then register a user or provision an administrator.
 
-The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. House List is the React, TypeScript and Tailwind frontend. Neon is the production database target. The [database guide](POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
+The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. House List is the React, TypeScript and Tailwind frontend. Neon is the production database target. The [database guide](docs/POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
 For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
+## Run the frontend
+
+After starting the API, run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Open the URL printed by Vite. Use the [admin provisioning instructions](docs/API.md) for administrator accounts. Build with `npm --prefix frontend run build`.
+
+![Event discovery on desktop](qa/phase8-final/discovery.png)
+
+<details>
+<summary>Mobile ticket selection</summary>
+
+![Mobile ticket selection](qa/phase8-final/detail.png)
+
+</details>
+
 ## Verify
 
-- Run `npm run typecheck` and `npm test`.
-- Start the disposable workload database with `docker compose --profile workloads up -d --wait workload-db`. Point `PG_TEST_ADMIN_URL` at its dedicated loopback port and run `npm run test:postgres`. For a single complete run, export that variable before running `node --test --experimental-test-coverage`.
-- See the [Phase 3 test report](PHASE3-TEST-REPORT.md), [coverage report](PHASE3-COVERAGE.md), [security review](SECURITY-PHASE3.md), and [architecture](ARCHITECTURE.md). The Phase 4 release run passed 81 tests with no skips and passed type checking. See the [release test log](PHASE4-RELEASE-TESTS.txt) and [engineering review](PHASE4-REVIEW.md).
+- Run `npm run typecheck` and `npm test` from the root. For frontend checks run `npm --prefix frontend test` and run `npx vitest run` inside `frontend/`.
+- Start the disposable database with `docker compose --profile workloads up -d --wait workload-db`. Point `PG_TEST_ADMIN_URL` at its dedicated loopback port and run `npm run test:postgres`. Keep hosted credentials out of these tests.
+- See the [security review](docs/phases/3/SECURITY-PHASE3.md), [concurrency review](docs/phases/4/PHASE4-REVIEW.md) and [browser test instructions](docs/phases/5/PHASE5-RELEASE.md).
 
-## Performance
+## Repository map
 
-The Phase 1 in-memory benchmark covered 699,300 timed operations per version. The Phase 2 Docker campaign covered 28,800 timed operations across 258 trials with zero unexpected failures and zero inventory discrepancies. At 10,000 events, direct PostgreSQL booking averaged 7.33 ms and cancellation averaged 7.96 ms. Mixed HTTP throughput went from 156 operations per second at one virtual user to 548 at 50. p95 rose from 11.41 ms to 114.32 ms. These local results establish a baseline for the tested workloads.
+The root contains the README, contributor instructions and tooling configuration. Run the in-memory benchmark with `node --expose-gc benchmarks/phase1.mjs benchmark-output.json`. For direct TypeScript imports, use the [module paths](docs/ARCHITECTURE.md#layout-and-dependency-flow) in place of the old root wrappers.
 
-See [cumulative results](PERFORMANCE.md), the [Phase 2 comparison, charts, and reproduction instructions](PHASE2-PERFORMANCE.md), and the [raw Docker runs](phase2-benchmark-docker.json). The [Phase 3 report](PHASE3-PERFORMANCE.md) compares matched control and authenticated workloads and keeps the read-only Neon measurements separate.
+| Path | Contents |
+|---|---|
+| [src/](src/) | Domain rules, services, HTTP routes and storage adapters |
+| [frontend/](frontend/) | React, TypeScript and Tailwind application |
+| [prisma/](prisma/) | Database schema and migrations |
+| [tests/](tests/) | Backend unit, integration and PostgreSQL tests |
+| [infra/](infra/) | Local Nginx scaling setup and deferred EC2 configuration |
+| [benchmarks/](benchmarks/) | Runners, [archived data](benchmarks/results/) and [scaling lab](benchmarks/scale8/) |
+| [qa/](qa/) | Test logs, browser captures and accessibility evidence |
+| [docs/](docs/) | Operating guides and [phase reports](docs/phases/) |
+| [scripts/](scripts/) | Project utilities and chart generation |
+| [prompts/](prompts/) | Assessment conversation records |
 
-Phase 4 sustained 787.7 requests per second at 250 mixed virtual users in local Docker during three 15-second trials. The 10-connection default was retained. Separate staging measurements stopped at five virtual users after a trial exceeded its latency threshold. Booking and cancellation are atomic, and repeated cancellation restores inventory only once. Phase 8 adds an optional [booking replay key](API.md). Reconcile history before retrying a purchase made without a key. [Concurrency and performance report](PHASE4-STRESS.md)
+## Deployment status
 
-See the [Phase 8 scaling and reliability results](PHASE8-BENCHMARK.md) for the two resource budgets, workload limits and failure recovery observations.
+Vercel, Render and Neon are the planned frontend, API and database targets. [Frontend deployment instructions](docs/phases/5/PHASE5-IMPLEMENTATION.md#deployment-preparation) and [database isolation](docs/POSTGRESQL.md) cover environment setup. The [EC2 experiment](infra/ec2/README.md) stopped after inspection. Available memory was below the release threshold. No hosted Phase 8 benchmark was run.
 
 ## My AI Usage
+
+I used Codex to reorganize the project, check documentation links, and generate the phase charts from the archived measurements. The charts distinguish load sweeps from implementation changes.
 
 I used OpenAI Codex to review the assessment, write failing regression tests, implement shared limits and booking replay, and check the finished product. The review caught a gap between the browser and the API. A double-click test passed even though a duplicate HTTP submission lacked a durable key. Replaying the intercepted request made that gap visible. I also kept the first failed capacity run because a high response rate included thousands of gateway errors. These examples changed the evidence I look for when evaluating generated code. [Original conversation records and pasted requests](prompts/)
 
@@ -45,7 +97,7 @@ I used Codex for the local scaling tests, telemetry, fault injection, regression
 
 In Phase 8 I used Codex to trace per-process state, implement and test shared authentication limits, configure Nginx, verify PostgreSQL-backed booking retries, and measure local replica behavior. Early checks exposed delayed Redis recovery and a pool timeout returning HTTP 500. The owner chose local Redis only. No managed counter verification was performed.
 
-I used Codex to implement the staging-only Upstash adapter, instrument matched Neon workloads, run the regression suites and report both gains and regressions. [Managed experiment results](PHASE7-MANAGED-RESULTS.md)
+I used Codex to implement the staging-only Upstash adapter, instrument matched Neon workloads, run the regression suites and report both gains and regressions. [Managed experiment results](docs/phases/7/PHASE7-MANAGED-RESULTS.md)
 
 For Phase 7 I used Codex to analyze the preserved PostgreSQL baseline, generate comparable tables from raw results, and rerun the regression suites. The review showed that a fixed-query benchmark measures request cost but cannot establish realistic cross-user cache reuse. That distinction informed the decision to defer Redis. [Phase 7 conversation](prompts/codex-phase-7.jsonl)
 
@@ -61,19 +113,3 @@ I used OpenAI Codex for the Phase 3 security design, test-first authentication c
 The main benefit was the shorter feedback loop between a failing test, a verified fix, and a reviewable commit. Phase 1 event-management work grouped several behaviors into shared red–green cycles. Later work used separate failing-test and fix commits where applicable. Benchmark smoke runs exposed missing instrumentation and were excluded from the baseline after the harness was corrected. I approved the Phase 1 design and requested the follow-up architecture and database work.
 
 The [Phase 1 conversation](prompts/codex-phase-1.txt) and its [continuation through the Phase 2 review preparation](prompts/codex-phase-2.txt) and the [continuation through Phase 3 review preparation](prompts/codex-phase-3.txt) preserve the visible conversation, with permitted local-path and personal-information redactions.
-
-## Phase 5 frontend
-
-House List provides attendee discovery and booking alongside the admin event catalog. See [local development, deployment preparation, and limitations](PHASE5-IMPLEMENTATION.md).
-
-After starting the backend, run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Open the printed URL and register. Administrator accounts use the separate provisioning command in API.md. Build with `npm --prefix frontend run build`.
-
-![Desktop discovery](qa/phase8-final/discovery.png)
-
-![Mobile ticket selection](qa/phase8-final/detail.png)
-
-[Phase 5 acceptance, accessibility and benchmark results](PHASE5-RELEASE.md) · [Deployment instructions](PHASE5-IMPLEMENTATION.md#deployment-preparation)
-
-[Phase 6 database and API performance review](PHASE6-REVIEW.md)
-
-[Phase 7 caching decision and verification](PHASE7-REVIEW.md)

@@ -981,14 +981,39 @@ dialog::backdrop {
 }
 
 .admin-search {
-  grid-template-columns: minmax(0, 360px) auto;
-  justify-content: start;
-  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 20px;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   padding: 16px 18px;
   box-shadow: var(--shadow-sm);
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 13px;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.search-input-wrap input {
+  padding-left: 38px;
+}
+
+.admin-search-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .table-card {
@@ -1012,6 +1037,7 @@ dialog::backdrop {
   padding: 14px 16px;
   border-bottom: 1px solid var(--color-line);
   overflow-wrap: anywhere;
+  vertical-align: middle;
 }
 
 .catalog-table tbody tr:last-child th,
@@ -1019,15 +1045,35 @@ dialog::backdrop {
   border-bottom: 0;
 }
 
-.catalog-table th:nth-child(5),
-.catalog-table td:nth-child(5) {
-  text-align: right;
-  padding-right: 20px;
+.catalog-table th:nth-child(1) {
+  width: 28%;
 }
 
-.catalog-table td:nth-child(4),
-.catalog-table td:nth-child(5) {
+.catalog-table th:nth-child(2) {
+  width: 22%;
+}
+
+.catalog-table th:nth-child(3) {
+  width: 18%;
+}
+
+.catalog-table th:nth-child(4) {
+  width: 11%;
+}
+
+.catalog-table th:nth-child(5) {
+  width: 11%;
+}
+
+.catalog-table th:nth-child(6),
+.catalog-table td:nth-child(6) {
+  width: 10%;
+  text-align: right;
+}
+
+.catalog-table td:nth-child(4) {
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .catalog-table thead {
@@ -1035,21 +1081,27 @@ dialog::backdrop {
 }
 
 .catalog-table thead th {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
   color: var(--color-muted);
 }
 
-.catalog-table th:first-child {
-  width: 26%;
+.catalog-name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .catalog-table small {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-weight: 400;
-  margin-top: 2px;
+  margin-top: 4px;
+  color: var(--color-muted);
 }
 
 .catalog-table tbody tr {
@@ -1061,69 +1113,173 @@ dialog::backdrop {
   background: var(--color-surface-2);
 }
 
-.catalog-table td:last-child a,
+.catalog-action,
 .catalog-mobile a {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 5px;
   min-height: 44px;
   font-weight: 600;
   text-decoration: none;
+  color: var(--color-accent);
+}
+
+.catalog-action:hover,
+.catalog-mobile a:hover {
+  text-decoration: underline;
 }
 
 .catalog-mobile {
   display: none;
 }
 
-.editor,
+.catalog-mobile-card {
+  display: grid;
+  gap: 12px;
+}
+
+.catalog-mobile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.catalog-mobile-head h2 {
+  font-size: 1.08rem;
+  margin: 0 0 4px;
+}
+
+.catalog-mobile-head p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.catalog-mobile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+}
+
+.catalog-mobile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+  grid-template-rows: auto 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.editor {
+  display: contents;
+}
+
+.editor-main {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.editor-side {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
 .admin-inventory {
-  max-width: 920px;
+  grid-column: 2;
+  grid-row: 2;
 }
 
 .fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.editor-group {
+.editor-group,
+.editor-publish,
+.admin-inventory {
   min-width: 0;
   margin: 0;
-  padding: 20px 24px;
+  padding: 20px 22px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
 
-.editor-group legend {
-  float: left;
-  width: 100%;
-  padding: 0;
-  margin: 0 0 14px;
+.editor-group {
+  display: grid;
+  gap: 16px;
+}
+
+.editor-group-title {
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   letter-spacing: -0.015em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink);
 }
 
 .editor-group .muted {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
+  margin: 0;
 }
 
-.editor .actions {
-  justify-content: flex-end;
-  padding-top: 8px;
+.editor-publish .actions {
+  margin-top: 0;
+  justify-content: space-between;
+}
+
+.editor-publish .button.primary {
+  flex: 1 1 160px;
 }
 
 .admin-inventory {
-  margin-top: 28px;
-  padding: 22px 24px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 14px;
+}
+
+.inventory-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inventory-head h2 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.inventory-head p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.admin-inventory .actions {
+  margin-top: 2px;
 }
 
 .form-guide {
-  margin: 0 0 4px;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 .event-art {
@@ -1157,7 +1313,7 @@ dialog::backdrop {
 }
 
 .event-art-preview {
-  max-width: 360px;
+  max-width: 100%;
   margin-top: 12px;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-line);
@@ -1247,6 +1403,19 @@ dialog::backdrop {
   .purchase {
     position: sticky;
     top: 86px;
+  }
+}
+
+@media (max-width: 960px) {
+  .editor-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .editor-main,
+  .editor-side,
+  .admin-inventory {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -1343,10 +1512,12 @@ dialog::backdrop {
     border-radius: var(--radius-card);
     padding: 16px;
   }
-  .editor-group {
+  .editor-group,
+  .editor-publish,
+  .admin-inventory {
     padding: 16px;
   }
-  .editor .actions {
+  .editor-publish .actions {
     justify-content: space-between;
   }
 }

@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, ArrowUpRight, Check, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, Check, MapPin, Plus, Search, Ticket } from 'lucide-react'
 import { useApi } from '../app/session'
 import { ambiguous, eventImageContentType, type EventRecord, type Page } from '../shared/api'
 import { date, eventStart, localEventFields, minorUnits, money, quantity } from '../shared/format'
@@ -53,9 +53,26 @@ function Catalog() {
         }}
       >
         <Field label="Event name">
-          <input name="name" placeholder="Find an event" />
+          <span className="search-input-wrap">
+            <Search size={16} aria-hidden />
+            <input name="name" defaultValue={filter} placeholder="Find an event by name" />
+          </span>
         </Field>
-        <button className="button">Search</button>
+        <div className="admin-search-actions">
+          {filter && (
+            <button
+              type="button"
+              className="button ghost"
+              onClick={(e) => {
+                e.currentTarget.form?.reset()
+                setFilter('')
+              }}
+            >
+              Clear
+            </button>
+          )}
+          <button className="button primary">Search</button>
+        </div>
       </form>
       {results.isPending && <Loading />}
       {results.isError && (
@@ -84,17 +101,21 @@ function Catalog() {
                 {rows.map((event) => (
                   <tr key={event.id}>
                     <th scope="row">
-                      {event.name}
+                      <span className="catalog-name">{event.name}</span>
                       <small>
-                        {event.code} · {event.category}
+                        <code>{event.code}</code> · {event.category}
                       </small>
                     </th>
                     <td>{date(event.startsAt)}</td>
                     <td>{event.venue}</td>
                     <td>{money(event.price)}</td>
-                    <td>{event.seats}</td>
                     <td>
-                      <Link to={event.id + '/edit'} aria-label={'Manage ' + event.name}>
+                      <span className={event.seats > 0 ? 'tag good' : 'tag'}>
+                        {event.seats > 0 ? `${event.seats} left` : 'Sold out'}
+                      </span>
+                    </td>
+                    <td>
+                      <Link className="catalog-action" to={event.id + '/edit'} aria-label={'Manage ' + event.name}>
                         Manage <ArrowUpRight size={15} aria-hidden />
                       </Link>
                     </td>
@@ -105,16 +126,34 @@ function Catalog() {
           </div>
           <ul className="catalog-mobile ruled">
             {rows.map((event) => (
-              <li key={event.id}>
-                <h2>{event.name}</h2>
-                <p className="muted">
-                  {event.code} · {event.venue}
-                </p>
-                <p>{date(event.startsAt)}</p>
-                <p>
-                  {money(event.price)} · {event.seats} seats
-                </p>
-                <Link to={event.id + '/edit'}>Manage {event.name}</Link>
+              <li key={event.id} className="catalog-mobile-card">
+                <div className="catalog-mobile-head">
+                  <div>
+                    <h2>{event.name}</h2>
+                    <p className="muted">
+                      <code>{event.code}</code> · {event.category}
+                    </p>
+                  </div>
+                  <span className={event.seats > 0 ? 'tag good' : 'tag'}>
+                    {event.seats > 0 ? `${event.seats} seats` : 'Sold out'}
+                  </span>
+                </div>
+                <div className="catalog-mobile-meta">
+                  <span className="icon-line">
+                    <CalendarDays size={14} aria-hidden />
+                    {date(event.startsAt)}
+                  </span>
+                  <span className="icon-line">
+                    <MapPin size={14} aria-hidden />
+                    {event.venue}
+                  </span>
+                </div>
+                <div className="catalog-mobile-foot">
+                  <strong>{money(event.price)}</strong>
+                  <Link className="button" to={event.id + '/edit'}>
+                    Manage {event.name}
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -145,6 +184,11 @@ function Editor() {
       <div className="page-head">
         <div>
           <h1 className="admin-title">{id ? 'Edit event' : 'New event'}</h1>
+          <p className="muted">
+            {id
+              ? 'Update schedule, pricing, artwork, or seat inventory.'
+              : 'Configure event details, schedule, ticket pricing, and optional artwork.'}
+          </p>
         </div>
       </div>
       {id && result.isPending ? (
@@ -232,83 +276,108 @@ function EventForm({ event }: { event?: EventRecord }) {
   const schedule = event ? localEventFields(event.startsAt) : undefined
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   return (
-    <>
-      <form className="form editor" onSubmit={save}>
-        <p className="muted form-guide">All fields are required except the event image.</p>
-        <fieldset className="editor-group">
-          <legend>Event details</legend>
-          <div className="fields">
-            {(['name', 'code', 'venue', 'category'] as const).map((key) => (
-              <Field
-                key={key}
-                label={{ name: 'Event name', code: 'Event code', venue: 'Venue', category: 'Category' }[key]}
-              >
-                <input name={key} maxLength={200} required defaultValue={event?.[key]} />
+    <div className="editor-shell">
+      <form className="editor" onSubmit={save}>
+        <div className="editor-main">
+          <p className="muted form-guide">All fields are required except the event image.</p>
+          <fieldset className="editor-group">
+            <legend className="sr-only">Event details</legend>
+            <div className="editor-group-title" aria-hidden="true">
+              Event details
+            </div>
+            <div className="fields">
+              {(['name', 'code', 'venue', 'category'] as const).map((key) => (
+                <Field
+                  key={key}
+                  label={{ name: 'Event name', code: 'Event code', venue: 'Venue', category: 'Category' }[key]}
+                >
+                  <input name={key} maxLength={200} required defaultValue={event?.[key]} />
+                </Field>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="editor-group">
+            <legend className="sr-only">Schedule</legend>
+            <div className="editor-group-title" aria-hidden="true">
+              Schedule
+            </div>
+            <div className="fields">
+              <Field label="Event date">
+                <input name="eventDate" type="date" required defaultValue={schedule?.day} aria-describedby="time-hint" />
               </Field>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="editor-group">
-          <legend>Schedule</legend>
-          <div className="fields">
-            <Field label="Event date">
-              <input name="eventDate" type="date" required defaultValue={schedule?.day} aria-describedby="time-hint" />
-            </Field>
-            <Field label="Start time">
-              <input
-                name="eventTime"
-                type="time"
-                step={event ? 1 : 60}
-                required
-                defaultValue={schedule?.time}
-                aria-describedby="time-hint"
-              />
-            </Field>
-          </div>
-          <p id="time-hint" className="muted">
-            Date and time use this device’s timezone ({timezone}).
-          </p>
-        </fieldset>
-        <fieldset className="editor-group">
-          <legend>Tickets</legend>
-          <div className="fields">
-            <Field label="Ticket price">
-              <input
-                name="price"
-                inputMode="decimal"
-                placeholder="0.00"
-                required
-                defaultValue={event ? (event.price / 100).toFixed(2) : undefined}
-              />
-            </Field>
-            {!event && (
-              <Field label="Initial seats">
-                <input name="seats" type="number" min="0" step="1" placeholder="0" required />
+              <Field label="Start time">
+                <input
+                  name="eventTime"
+                  type="time"
+                  step={event ? 1 : 60}
+                  required
+                  defaultValue={schedule?.time}
+                  aria-describedby="time-hint"
+                />
               </Field>
-            )}
+            </div>
+            <p id="time-hint" className="muted">
+              Date and time use this device’s timezone ({timezone}).
+            </p>
+          </fieldset>
+          <fieldset className="editor-group">
+            <legend className="sr-only">Tickets</legend>
+            <div className="editor-group-title" aria-hidden="true">
+              Tickets
+            </div>
+            <div className="fields">
+              <Field label="Ticket price">
+                <input
+                  name="price"
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  required
+                  defaultValue={event ? (event.price / 100).toFixed(2) : undefined}
+                />
+              </Field>
+              {!event && (
+                <Field label="Initial seats">
+                  <input name="seats" type="number" min="0" step="1" placeholder="0" required />
+                </Field>
+              )}
+            </div>
+          </fieldset>
+          {error != null && <ErrorNotice error={error} />}
+        </div>
+        <div className="editor-side">
+          <EventImageField
+            event={event}
+            selection={image}
+            onChange={setImage}
+            onBusy={setPreparingImage}
+            disabled={pending || uncertain}
+          />
+          <div className="editor-publish">
+            <div className="actions">
+              <Link className="button" to="/admin/events">
+                Back to catalog
+              </Link>
+              <button className="button primary" disabled={pending || uncertain || preparingImage}>
+                {pending ? 'Please wait…' : 'Save event'}
+              </button>
+            </div>
           </div>
-        </fieldset>
-        {error != null && <ErrorNotice error={error} />}
-        <EventImageField
-          event={event}
-          selection={image}
-          onChange={setImage}
-          onBusy={setPreparingImage}
-          disabled={pending || uncertain}
-        />
-        <div className="actions">
-          <Link className="button" to="/admin/events">
-            Back to catalog
-          </Link>
-          <button className="button primary" disabled={pending || uncertain || preparingImage}>
-            {pending ? 'Please wait…' : 'Save event'}
-          </button>
         </div>
       </form>
       {event && (
         <section className="admin-inventory">
-          <h2>Inventory</h2>
-          <p className="muted">{event.seats} seats available</p>
+          <div className="inventory-head">
+            <div>
+              <h2>Inventory</h2>
+              <p className="muted icon-line">
+                <Ticket size={15} aria-hidden />
+                <span>{event.seats} seats available</span>
+              </p>
+            </div>
+            <span className={event.seats > 0 ? 'tag good' : 'tag'}>
+              {event.seats > 0 ? 'On sale' : 'Sold out'}
+            </span>
+          </div>
           {notice && (
             <p className="notice success" role="status">
               <Check size={17} aria-hidden />
@@ -393,6 +462,6 @@ function EventForm({ event }: { event?: EventRecord }) {
           </form>
         </Dialog>
       )}
-    </>
+    </div>
   )
 }

@@ -7,14 +7,14 @@ import { sharedAuthCounter } from '../infrastructure/redis/auth-counter.ts'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { createPool } from '../infrastructure/postgres/pool.ts'
-import { readApiConfig, shutdownServer } from './lifecycle.ts'
+import { runtimeSettings, shutdownServer } from './lifecycle.ts'
 import { createAuthenticatedApi } from './authenticated-api.ts'
 import { logUnexpected } from './http-error.ts'
 import { readEventCacheConfig } from '../infrastructure/redis/event-cache-config.ts'
 import { createUpstashEventCache } from '../infrastructure/redis/upstash-event-cache.ts'
 
-const config = readApiConfig()
-const pool = createPool()
+const { api: config, database, maxActive } = runtimeSettings()
+const pool = createPool(database)
 pool.on('error', error => logUnexpected(error))
 
 try {
@@ -23,7 +23,7 @@ try {
   if (proxy && !isIP(proxy)) throw Error('TRUSTED_PROXY_IP must identify one ingress address')
   const limits = sharedAuthCounter(process.env,config.signingKey)
   const probeQuery = {text:'SELECT 1',query_timeout:1000}
-  const edge = edgeRuntime({instance:hostname(),probe:async()=>{await pool.query(probeQuery)},
+  const edge = edgeRuntime({maxActive,instance:hostname(),probe:async()=>{await pool.query(probeQuery)},
     log:entry=>console.log(JSON.stringify(entry))})
   const cache = readEventCacheConfig()
   const app = createAuthenticatedApi(pool, {

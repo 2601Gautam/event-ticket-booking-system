@@ -1,40 +1,38 @@
-# House List · Event Ticket Booking System
+# House List Â· Event Ticket Booking System
 
 House List lets attendees search upcoming events, book tickets and cancel purchases. Administrators manage event details, images and seats. The React frontend calls a TypeScript REST API. PostgreSQL enforces inventory changes in the same transaction as each booking or cancellation.
 
-[Local setup](#run-the-backend-locally) · [Phase results](#performance-by-phase) · [REST API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Project progress](docs/PROGRESS.md)
-
-![Event discovery on desktop](qa/phase8-final/discovery.png)
+[Local setup](#run-the-backend-locally) Â· [Phase results](#performance-by-phase) Â· [REST API](docs/API.md) Â· [Architecture](docs/ARCHITECTURE.md) Â· [Deployment](docs/DEPLOYMENT.md) Â· [Project progress](docs/PROGRESS.md)
 
 ## Performance by phase
 
 Each pair starts at zero and has its own scale. Higher throughput is better. Lower latency is better. The workloads change across phases, so compare bars only within a panel. The linked reports contain the original measurements and test conditions.
 
-### Phases 1–4 · Booking engine, persistence and security
+### Phases 1â€“4 Â· Booking engine, persistence and security
 
 ![Four comparisons of event creation, mixed API load, JWT verification and pool size](docs/figures/phases-1-4.svg)
 
 | Phase | What we measured | Decision |
 |---|---|---|
-| [1 · In-memory engine](docs/PERFORMANCE.md) | At 10,000 initial events, creation rose from 1,227 to 470,798 operations/s. | Index event codes to avoid scanning the catalog on every insert. |
-| [2 · PostgreSQL and REST](docs/phases/2/PHASE2-PERFORMANCE.md) | Increasing load from 1 to 50 virtual users raised throughput from 156 to 548 requests/s. p95 rose from 11.4 to 114.3 ms. | Use this as the persistent API baseline. Both runs used the same implementation. |
-| [3 · Authentication](docs/phases/3/PHASE3-PERFORMANCE.md) | Reusing the signing key reduced mean JWT verification time from 0.1408 to 0.1049 ms in the single-client microbenchmark. | Reuse the key while verifying each token. The measurement excludes HTTP and database work. |
-| [4 · Concurrency](docs/phases/4/PHASE4-STRESS.md) | At 100 virtual users, 30 connections gained 9.6% mixed throughput over 10. Transaction p95 rose from 23.8 to 64.7 ms. | Keep the default pool at 10. The larger pool tripled the connection budget. |
+| [1 Â· In-memory engine](docs/PERFORMANCE.md) | At 10,000 initial events, creation rose from 1,227 to 470,798 operations/s. | Index event codes to avoid scanning the catalog on every insert. |
+| [2 Â· PostgreSQL and REST](docs/phases/2/PHASE2-PERFORMANCE.md) | Increasing load from 1 to 50 virtual users raised throughput from 156 to 548 requests/s. p95 rose from 11.4 to 114.3 ms. | Use this as the persistent API baseline. Both runs used the same implementation. |
+| [3 Â· Authentication](docs/phases/3/PHASE3-PERFORMANCE.md) | Reusing the signing key reduced mean JWT verification time from 0.1408 to 0.1049 ms in the single-client microbenchmark. | Reuse the key while verifying each token. The measurement excludes HTTP and database work. |
+| [4 Â· Concurrency](docs/phases/4/PHASE4-STRESS.md) | At 100 virtual users, 30 connections gained 9.6% mixed throughput over 10. Transaction p95 rose from 23.8 to 64.7 ms. | Keep the default pool at 10. The larger pool tripled the connection budget. |
 
-### Phases 5–8 · Browser, database, caching and scaling
+### Phases 5â€“8 Â· Browser, database, caching and scaling
 
 ![Four comparisons of mobile loading, database load, repeated search and gateway policy](docs/figures/phases-5-8.svg)
 
 | Phase | What we measured | Decision |
 |---|---|---|
-| [5 · React frontend](docs/phases/5/PHASE5-RELEASE.md) | Median simulated mobile Largest Contentful Paint fell 67.6%, from 2,337 to 757 ms. Desktop search took 16.8% longer. | Load sign-in with the app shell. Treat Lighthouse results as lab measurements. |
-| [6 · Query profiling](docs/phases/6/PHASE6-REVIEW.md) | At 50 and 100 virtual users, throughput barely changed while mean trial p95 rose from 123 to 224 ms. | Keep the existing indexes pending a matched optimization run. [Baseline data](docs/phases/7/PHASE7-BENCHMARK.md) |
-| [7 · Managed cache](docs/phases/7/PHASE7-MANAGED-RESULTS.md) | On Neon and Upstash staging, repeated search p95 fell 62.6% and SQL calls halved. Diverse searches saved no SQL and lost 43.3% throughput. | Leave catalog caching off by default. PostgreSQL always decides seat availability. |
-| [8 · Load balancing](docs/phases/8/PHASE8-BENCHMARK.md) | With four local workers and 50 clients, median successful requests/s rose from 909 to 1,049. Median p95 fell from 152 to 83 ms across three trials per policy. | Stop Nginx from retrying explicit overload responses. |
+| [5 Â· React frontend](docs/phases/5/PHASE5-RELEASE.md) | Median simulated mobile Largest Contentful Paint fell 67.6%, from 2,337 to 757 ms. Desktop search took 16.8% longer. | Load sign-in with the app shell. Treat Lighthouse results as lab measurements. |
+| [6 Â· Query profiling](docs/phases/6/PHASE6-REVIEW.md) | At 50 and 100 virtual users, throughput barely changed while mean trial p95 rose from 123 to 224 ms. | Keep the existing indexes pending a matched optimization run. [Baseline data](docs/phases/7/PHASE7-BENCHMARK.md) |
+| [7 Â· Managed cache](docs/phases/7/PHASE7-MANAGED-RESULTS.md) | On Neon and Upstash staging, repeated search p95 fell 62.6% and SQL calls halved. Diverse searches saved no SQL and lost 43.3% throughput. | Leave catalog caching off by default. PostgreSQL always decides seat availability. |
+| [8 Â· Load balancing](docs/phases/8/PHASE8-BENCHMARK.md) | With four local workers and 50 clients, median successful requests/s rose from 909 to 1,049. Median p95 fell from 152 to 83 ms across three trials per policy. | Stop Nginx from retrying explicit overload responses. |
 
 At 100 clients the original Phase 8 run stopped after one failed trial. The revised policy delivered a median of **1,115 successful requests/s** over three 15-second trials, with 63 overload responses in 50,052 requests. All measured inventories reconciled. These short local runs do not establish hosted capacity.
 
-[Scaling architecture](docs/phases/8/PHASE8-SCALING.md) · [Engineering review](docs/phases/8/PHASE8-REVIEW.md) · [Regression results](qa/phase8-final/README.md) · [Benchmark archive](benchmarks/results/)
+[Scaling architecture](docs/phases/8/PHASE8-SCALING.md) Â· [Engineering review](docs/phases/8/PHASE8-REVIEW.md) Â· [Regression results](qa/phase8-final/README.md) Â· [Benchmark archive](benchmarks/results/)
 
 Regenerate the charts from the committed report tables with `node scripts/phase-charts.mjs` from the repository root.
 
@@ -53,6 +51,8 @@ For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. Tha
 
 After starting the API, run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Open the URL printed by Vite. Use the [admin provisioning instructions](docs/API.md) for administrator accounts. Build with `npm --prefix frontend run build`.
 
+![Event discovery on desktop](qa/phase8-final/discovery.png)
+
 <details>
 <summary>Mobile ticket selection</summary>
 
@@ -67,6 +67,8 @@ After starting the API, run `npm --prefix frontend ci` and `npm --prefix fronten
 - See the [security review](docs/phases/3/SECURITY-PHASE3.md), [concurrency review](docs/phases/4/PHASE4-REVIEW.md) and [browser test instructions](docs/phases/5/PHASE5-RELEASE.md).
 
 ## Repository map
+
+The root contains the README, contributor instructions and tooling configuration. Run the in-memory benchmark with `node --expose-gc benchmarks/phase1.mjs benchmark-output.json`. For direct TypeScript imports, use the [module paths](docs/ARCHITECTURE.md#layout-and-dependency-flow) in place of the old root wrappers.
 
 | Path | Contents |
 |---|---|

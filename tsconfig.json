@@ -8,9 +8,6 @@
     "erasableSyntaxOnly": true
   },
   "include": [
-    "src/**/*.ts",
-    "events.ts",
-    "bookings.ts",
-    "memory-store.ts"
+    "src/**/*.ts"
   ]
 }

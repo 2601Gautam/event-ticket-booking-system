@@ -21,7 +21,7 @@ The three root implementation files mixed records, application orchestration, st
 
 The entry point constructs the services and adapter. Services depend on domain rules and their repository contracts. The adapter implements those contracts and consumes domain record types. Booking rules use the event record and its time predicate directly. The event domain has no dependency on bookings. The memory adapter is shared because booking writes update two records as one operation. A second adapter or generic repository would add indirection without serving another Phase 1 use case.
 
-There is no presentation layer in this phase. In-process callers use `createEngine({ userId })` and its `events` and `bookings` services. The composition root accepts an optional clock and ID generators. Event timestamps use epoch milliseconds, and prices use integer minor currency units. Existing root imports and the benchmark command are compatibility entry points.
+There is no presentation layer in this phase. In-process callers use `createEngine({ userId })` and its `events` and `bookings` services. The composition root accepts an optional clock and ID generators. Event timestamps use epoch milliseconds, and prices use integer minor currency units. Use the service and store paths in the table for direct imports. The former root forwarding files were removed during the repository cleanup.
 
 ## SOLID review
 
@@ -37,7 +37,7 @@ The current repository methods and service API are synchronous. PostgreSQL requi
 
 A future delivery adapter can derive the actor from authentication, enforce administrative authorization and map error codes to transport responses. The engine still enforces booking ownership. Cache catalog queries behind the read side once invalidation semantics are defined. Keep inventory decisions on authoritative state.
 
-Run `npm test` for unit and integration suites. Run `node --expose-gc benchmark.mjs benchmark-output.json` for a performance run. The checked-in performance results describe their original commits.
+Run `npm test` for unit and integration suites. Run `node --expose-gc benchmarks/phase1.mjs benchmark-output.json` for a performance run. The checked-in performance results describe their original commits.
 
 # Phase 2 architecture review
 

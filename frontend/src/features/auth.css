@@ -139,3 +139,12 @@
   @keyframes check-in { from {transform:scale(.5)} 65% {transform:scale(1.15)} }
 }
 .password-control input::-ms-reveal { display:none; }
+
+[data-theme="dark"] .account .account-input input {
+  background:var(--color-surface);
+  border-color:#79726a;
+  color:var(--color-ink);
+}
+[data-theme="dark"] .account .account-input input:is(:focus,[aria-invalid="true"]) {
+  border-color:var(--color-ember);
+}

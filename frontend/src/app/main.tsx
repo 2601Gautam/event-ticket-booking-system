@@ -10,6 +10,7 @@ import '@fontsource/inter/latin-600.css'
 import '@fontsource/instrument-serif/latin-400.css'
 import '../shared/styles.css'
 
+import ThemeSwitch from './theme-switch'
 import Auth from '../features/auth'
 const Events=lazy(()=>import('../features/events'))
 const Detail=lazy(()=>import('../features/detail'))
@@ -41,6 +42,7 @@ function Layout() {
       {user&&<nav aria-label="Main navigation">
         <NavLink to="/events">Explore</NavLink><NavLink to="/bookings">My bookings</NavLink>
         {user.actor.role==='ADMIN'&&<NavLink to="/admin/events">Manage events</NavLink>}
+        <ThemeSwitch/>
         <button className="quiet" disabled={loggingOut} onClick={()=>void endSession()}><LogOut aria-hidden size={16}/> {loggingOut?'Logging out…':'Log out'}</button>
       </nav>}
     </div></header>}

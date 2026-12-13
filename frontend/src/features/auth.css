@@ -51,9 +51,7 @@
   font-size: 1.2rem;
 }
 
-.house-photo .brand-icon {
-  color: #f3ba63;
-}
+.house-photo .brand-icon { width:40px; height:40px; }
 
 .poster-caption {
   width: 100%;

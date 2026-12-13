@@ -1,3 +1,4 @@
+import { newPasswordIssue } from './new-password.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 
@@ -32,6 +33,11 @@ export function credentials(email: unknown, password: unknown): Credentials {
   return { email: normalized, password }
 }
 
+export function requireNewPassword(input: Credentials) {
+  const issue = newPasswordIssue(input.password, input.email)
+  if (issue) throw new EngineError('INVALID_INPUT', issue)
+}
+
 export class Authentication {
   private readonly accounts: Accounts
   private readonly passwords: Passwords
@@ -44,6 +50,7 @@ export class Authentication {
   }
 
   async register(input: Credentials): Promise<Account> {
+    requireNewPassword(input)
     return this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
   }
 

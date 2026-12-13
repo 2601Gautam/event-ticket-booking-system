@@ -1,3 +1,4 @@
+import { minimumNewPasswordLength, newPasswordIssue } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link,Navigate,useLocation,useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, CircleCheck, CircleAlert } from 'lucide-react'
@@ -16,8 +17,9 @@ function emailIssue(input:HTMLInputElement) {
   return ''
 }
 
-function passwordIssue(value:string) {
+function passwordIssue(value:string,register:boolean,email:string) {
   if(!value) return 'Enter your password.'
+  if(register) return newPasswordIssue(value,email)
   if(value.includes('\0')) return 'Remove the null character from your password.'
   const remaining=12-value.length
   if(remaining>0) return `Add ${remaining} more character${remaining===1?'':'s'} to reach 12.`
@@ -46,13 +48,25 @@ export default function Auth({register=false}:{register?:boolean}) {
   const [emailError,setEmailError]=useState<string>()
   const [passwordError,setPasswordError]=useState<string>()
 
-  function validate(input:HTMLInputElement) {
-    const isEmail=input.name==='email'
-    const issue=isEmail?emailIssue(input):passwordIssue(input.value)
+  function validatePassword(input:HTMLInputElement) {
+    const address=input.form!.elements.namedItem('email') as HTMLInputElement
+    const issue=passwordIssue(input.value,register,address.value)
     input.setCustomValidity(issue)
-    if(isEmail) setEmailError(issue)
-    else setPasswordError(issue)
+    setPasswordError(issue)
     return !issue
+  }
+
+  function validateEmail(input:HTMLInputElement) {
+    const issue=emailIssue(input)
+    input.setCustomValidity(issue)
+    setEmailError(issue)
+    return !issue
+  }
+
+  function emailChanged(input:HTMLInputElement) {
+    validateEmail(input)
+    const secret=input.form!.elements.namedItem('password') as HTMLInputElement
+    if(register && secret.value) validatePassword(secret)
   }
 
   if(user) return <Navigate to={target} replace/>
@@ -62,8 +76,8 @@ export default function Auth({register=false}:{register?:boolean}) {
     const fields=event.currentTarget.elements
     const address=fields.namedItem('email') as HTMLInputElement
     const secret=fields.namedItem('password') as HTMLInputElement
-    const validEmail=validate(address)
-    const validPassword=validate(secret)
+    const validEmail=validateEmail(address)
+    const validPassword=validatePassword(secret)
     if(!validEmail || !validPassword) {
       const firstInvalid=validEmail?secret:address
       firstInvalid.focus()
@@ -95,22 +109,22 @@ export default function Auth({register=false}:{register?:boolean}) {
           <Field label="Email">
             <input name="email" type="email" required autoComplete="email" defaultValue={location.state?.email}
               aria-describedby="email-help" aria-invalid={!!emailError}
-              onChange={event=>validate(event.currentTarget)} onBlur={event=>validate(event.currentTarget)}/>
+              onChange={event=>emailChanged(event.currentTarget)} onBlur={event=>validateEmail(event.currentTarget)}/>
           </Field>
           <Feedback id="email-help" issue={emailError} hint="Use an address like name@example.com." success="Valid email format"/>
         </div>
         <div>
           <div className="password-control">
             <Field label="Password">
-              <input name="password" type={show?'text':'password'} required minLength={12}
+              <input name="password" type={show?'text':'password'} required minLength={register?minimumNewPasswordLength:12}
                 aria-describedby="password-help" aria-invalid={!!passwordError}
                 autoComplete={register?'new-password':'current-password'}
-                onChange={event=>validate(event.currentTarget)} onBlur={event=>validate(event.currentTarget)}/>
+                onChange={event=>validatePassword(event.currentTarget)} onBlur={event=>validatePassword(event.currentTarget)}/>
             </Field>
             <button type="button" className="reveal" aria-label={show?'Hide password':'Show password'}
               aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button>
           </div>
-          <Feedback id="password-help" issue={passwordError} hint="At least 12 characters, up to 256 bytes."
+          <Feedback id="password-help" issue={passwordError} hint={register?'Use 15 or more characters, up to 256 bytes. Try several unrelated words.':'At least 12 characters, up to 256 bytes.'}
             success="Password meets the requirements"/>
         </div>
         {error!=null&&<ErrorNotice error={error}/>}

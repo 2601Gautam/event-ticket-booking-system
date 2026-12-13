@@ -47,3 +47,31 @@ Size the pool for all simultaneous processes, including rolling replacements. Co
 Drain a retiring worker before removing it. Verify readiness and instance IDs after restart. Preserve a purchase key across transport retries and inspect history if its outcome is unknown. Never replay a write automatically at the gateway. If reverting, redeploy the previous compatible API and frontend together and return to one worker before disabling shared limits. Check existing image columns and migration history before rollback. The scaling code adds no database migration. Keep durable booking history and never roll back by clearing inventory.
 
 [Optional EC2 staging](../infra/ec2/README.md) requires verified cost coverage and separate approval. The host deployment is disabled and unverified.
+
+## Booking confirmation emails
+
+The API can send a plain-text receipt through [Brevo's transactional email API](https://developers.brevo.com/reference/send-transac-email) over HTTPS. [Render Free restricts outbound SMTP](https://render.com/docs/free). This integration uses port 443 and runs inside the existing API process. [Brevo Free](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) includes 300 sends per day across the account. Keep the free plan, check remaining sends and Render bandwidth, and leave email disabled during load tests. No separate worker or paid add-on is required.
+
+### Enable for one test inbox
+
+1. In a Brevo Free account, [add and verify a sender](https://help.brevo.com/hc/en-us/articles/208836149-Create-a-new-sender-From-name-and-From-email) under **Settings → Senders, Domains, IPs → Senders**. Use House List as the sender name. Check that the account can send transactional mail.
+2. [Create a dedicated API key](https://help.brevo.com/hc/en-us/articles/40159485019794-Create-and-manage-your-API-keys) under **Settings → SMTP & API → API Keys & MCP**. Limit access to sending transactional email where available. Keep separate keys for staging and production.
+3. Set the variables below in the ignored backend `.env` locally or under **Render → API web service → Environment**. Keep secrets out of Vercel, Vite, source control and logs. Replace the placeholders privately. Preserve existing database and authentication settings.
+
+```dotenv
+APP_ENV=staging
+BOOKING_EMAIL_ENABLED=true
+BREVO_API_KEY=<server-side API key>
+BOOKING_EMAIL_FROM=<verified sender address>
+BOOKING_EMAIL_TEST_RECIPIENT=<your test buyer's email address>
+BOOKING_EMAIL_CURRENCY=INR
+```
+
+4. Restart the API or save and deploy on Render. Sign in with that exact buyer address, book one staging ticket and check My Bookings, Brevo's transactional logs and the inbox. The allowlist skips all other accounts. It never redirects another buyer's receipt to the test inbox. Match the two-decimal currency to the frontend's `VITE_CURRENCY`.
+5. For general delivery on the production service, use the production key and sender, set `APP_ENV=production` and clear `BOOKING_EMAIL_TEST_RECIPIENT`. Keeping an address set restricts delivery even in production. Registration does not verify mailbox ownership, so keep the test restriction until the risk of unwanted mail and quota abuse is addressed. To disable delivery, set `BOOKING_EMAIL_ENABLED=false` and restart the API.
+
+### Delivery semantics
+
+Only a new purchase that commits triggers a send attempt. The server uses the signed-in account's stored address and the event snapshot from the purchase transaction. Brevo receives the address, event name, venue, UTC start time, ticket count, total and booking reference. Checkout never asks for device permission or an alternate recipient.
+
+Delivery is best effort. The database connection is released before the HTTPS request starts. The API does not wait for the provider, retry a timed-out send or resend on purchase replay. A process restart, timeout (three seconds), quota exhaustion or provider failure can leave a confirmed booking without an email. A provider acceptance is not proof of inbox delivery. Use My Bookings to check tickets and avoid placing another order because an email is missing.

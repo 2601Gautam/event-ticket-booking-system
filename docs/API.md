@@ -71,6 +71,8 @@ Run the complete Docker-isolated suite before changing a route contract. The [te
 
 The React client generates a fresh UUID for each submission and blocks a second submission after an ambiguous response. For `POST /api/events/:id/book`, send an optional `Idempotency-Key` of 1 to 128 ASCII letters, digits, underscores or hyphens. Generate a fresh random UUID per purchase intent and reuse it only for the same actor, event and payload. A successful retry returns 201 and the existing booking with its current status, even if later cancelled. Changing the quantity or supplying a different expected price returns 409 `IDEMPOTENCY_CONFLICT`. A rolled-back attempt consumes no key. Without a key, requests are independent purchases. After an ambiguous unkeyed response, reconcile booking history before retrying. Duplicate cancellation cannot restore seats twice.
 
+When [booking email](DEPLOYMENT.md#booking-confirmation-emails) is enabled, the API attempts delivery to the buyer's account address after a new purchase commits. The request body accepts no recipient override. A replay, failed purchase or cancellation never triggers another confirmation. HTTP 201 confirms the purchase only. Email delivery is asynchronous and best effort.
+
 ## Phase 5 frontend contracts
 
 - Protected `GET /api/auth/me` returns the current actor's public `id`, `email`, and `role`.

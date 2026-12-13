@@ -32,10 +32,11 @@ compose() {
 }
 activate() {
   compose "$1" config -q || return 1
-  compose "$1" up -d --wait --wait-timeout 100 --force-recreate || return 1
+  compose "$1" up -d --wait --wait-timeout 100 --force-recreate api || return 1
   for i in $(seq 1 "$workers"); do
     compose "$1" exec -T --index "$i" api node -e "Promise.all(['livez','readyz'].map(async p=>{if(!(await fetch('http://127.0.0.1:3000/'+p)).ok) process.exit(1)}))" || return 1
   done
+  compose "$1" up -d --no-deps --wait --force-recreate gateway || return 1
   local code
   code=$(curl --max-time 10 --resolve "$domain:443:127.0.0.1" -sS -o /dev/null -w '%{http_code}' "https://$domain/api/events") || return 1
   [[ "$code" == 401 ]]

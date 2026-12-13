@@ -50,7 +50,13 @@ Drain a retiring worker before removing it. Verify readiness and instance IDs af
 
 ## Booking confirmation emails
 
-The API can send a plain-text receipt through [Brevo's transactional email API](https://developers.brevo.com/reference/send-transac-email) over HTTPS. [Render Free restricts outbound SMTP](https://render.com/docs/free). This integration uses port 443 and runs inside the existing API process. [Brevo Free](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) includes 300 sends per day across the account. Keep the free plan, check remaining sends and Render bandwidth, and leave email disabled during load tests. No separate worker or paid add-on is required.
+The API sends ticket-style HTML and plain-text alternatives through [Brevo's transactional email API](https://developers.brevo.com/reference/send-transac-email) over HTTPS. [Render Free restricts outbound SMTP](https://render.com/docs/free). This integration uses port 443 and runs inside the existing API process. [Brevo Free](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) includes 300 sends per day across the account. Keep the free plan, check remaining sends and Render bandwidth, and leave email disabled during load tests. No separate worker or paid add-on is required.
+
+### Account email and password recovery
+
+The existing `BOOKING_EMAIL_ENABLED` switch now covers all five email types. Successful registration sends a welcome, explicit sign-in sends an alert, and a committed purchase sends a receipt. A password reset request can send a code and a successful change sends a security notice. Restoring an existing session, failing a sign-in or retrying a committed purchase sends nothing. All messages use the same sender and quota. Event and sign-in times are labeled UTC.
+
+Before rolling out, apply the [migration and column permissions](POSTGRESQL.md#account-recovery-upgrade) to the target database. Confirm all instances use the same JWT signing key within an environment, a distinct key between environments and the updated session check. Leave mail off during synthetic load tests. Set `BOOKING_EMAIL_FROM` to the exact address marked verified in Brevo. It can differ from the buyer's address. A provider rejection does not reverse a purchase, registration, login or password change.
 
 ### Enable for one test inbox
 
@@ -67,11 +73,11 @@ BOOKING_EMAIL_TEST_RECIPIENT=<your test buyer's email address>
 BOOKING_EMAIL_CURRENCY=INR
 ```
 
-4. Restart the API or save and deploy on Render. Sign in with that exact buyer address, book one staging ticket and check My Bookings, Brevo's transactional logs and the inbox. The allowlist skips all other accounts. It never redirects another buyer's receipt to the test inbox. Match the two-decimal currency to the frontend's `VITE_CURRENCY`.
+4. Restart the API or save and deploy on Render. Sign in with that exact buyer address, book one staging ticket and check My Bookings, Brevo's transactional logs and the inbox. The allowlist skips all other accounts, including OTP generation and password changes. The request screen always gives the same generic response. Use the matching account to test recovery. It never redirects another buyer's receipt to the test inbox. Match the two-decimal currency to the frontend's `VITE_CURRENCY`.
 5. For general delivery on the production service, use the production key and sender, set `APP_ENV=production` and clear `BOOKING_EMAIL_TEST_RECIPIENT`. Keeping an address set restricts delivery even in production. Registration does not verify mailbox ownership, so keep the test restriction until the risk of unwanted mail and quota abuse is addressed. To disable delivery, set `BOOKING_EMAIL_ENABLED=false` and restart the API.
 
 ### Delivery semantics
 
-Only a new purchase that commits triggers a send attempt. The server uses the signed-in account's stored address and the event snapshot from the purchase transaction. Brevo receives the address, event name, venue, UTC start time, ticket count, total and booking reference. Checkout never asks for device permission or an alternate recipient.
+For receipts, only a new purchase that commits triggers a send attempt. The server uses the signed-in account's stored address and the event snapshot from the purchase transaction. Brevo receives the address, event name, venue, UTC start time, ticket count, total and booking reference. Checkout never asks for device permission or an alternate recipient.
 
-Delivery is best effort. The database connection is released before the HTTPS request starts. The API does not wait for the provider, retry a timed-out send or resend on purchase replay. A process restart, timeout (three seconds), quota exhaustion or provider failure can leave a confirmed booking without an email. A provider acceptance is not proof of inbox delivery. Use My Bookings to check tickets and avoid placing another order because an email is missing.
+Delivery is best effort. When an OTP is delayed, allow a minute before requesting another code. Only the most recent code works. Check Brevo’s transactional log for delivery, errors or quota exhaustion. Keep the provider’s logs restricted because transactional emails can contain live reset codes. Never paste a real code into support tickets or logs. The database connection is released before the HTTPS request starts. The API does not wait for the provider, retry a timed-out send or resend on purchase replay. A process restart, timeout (three seconds), quota exhaustion or provider failure can leave a confirmed booking without an email. A provider acceptance is not proof of inbox delivery. Use My Bookings to check tickets and avoid placing another order because an email is missing.

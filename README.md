@@ -45,7 +45,7 @@ Regenerate the charts from the committed report tables with `node scripts/phase-
 
 The API listens on loopback and requires JWT authentication for event and booking routes. Phase 3 enforces USER and ADMIN roles and booking ownership. House List is the React, TypeScript and Tailwind frontend. Neon is the production database target. The [database guide](docs/POSTGRESQL.md) explains the shared migration history, separate roles, pooler configuration, and workload isolation.
 
-To send automatic [booking confirmation emails](docs/DEPLOYMENT.md#booking-confirmation-emails), configure the optional Brevo integration on the API. Email is disabled by default. A failed delivery leaves the booking available in My Bookings.
+For [account alerts, password recovery and booking receipts](docs/DEPLOYMENT.md#account-email-and-password-recovery), apply the [recovery migration and runtime grants](docs/POSTGRESQL.md#account-recovery-upgrade) and configure Brevo on the API. Email is disabled by default. Use **Forgot password?** on the sign-in screen to request a six-digit code. Outside production, only the test inbox can receive messages and recover its account.
 
 For Phase 1, import `createEngine` from `src/index.ts` and supply a user ID. That path keeps state in memory and loses it on restart.
 
@@ -66,6 +66,7 @@ After starting the API, run `npm --prefix frontend ci` and `npm --prefix fronten
 
 - Run `npm run typecheck` and `npm test` from the root. For frontend checks run `npm --prefix frontend test` and run `npx vitest run` inside `frontend/`.
 - Start the disposable database with `docker compose --profile workloads up -d --wait workload-db`. Point `PG_TEST_ADMIN_URL` at its dedicated loopback port and run `npm run test:postgres`. Keep hosted credentials out of these tests.
+- After a frontend production build, set `PG_TEST_ADMIN_URL` in your shell to a disposable local database server and run `node --test frontend/qa/recovery.mjs`. Set `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome. The check captures emails in memory and writes synthetic previews under `frontend/test-results/mail/`. No provider credentials are needed.
 - See the [security review](docs/phases/3/SECURITY-PHASE3.md), [concurrency review](docs/phases/4/PHASE4-REVIEW.md) and [browser test instructions](docs/phases/5/PHASE5-RELEASE.md).
 
 ## Repository map
@@ -91,7 +92,7 @@ Vercel, Render and Neon are the planned frontend, API and database targets. [Fro
 
 ## My AI Usage
 
-I used Codex to replace device alerts with optional email receipts. Tests used disposable PostgreSQL databases and simulated the email provider, including a failed send and simultaneous checkout retries. Live delivery still needs a configured sender and an inbox check.
+I used Codex to replace device alerts with optional email receipts and troubleshoot a sender mismatch. Brevo reported delivery of the earlier plain-text receipt. For the new HTML templates and password recovery flow, Codex used frontend-skill and Impeccable to guide layout, tests against disposable PostgreSQL to check concurrent resets, and Playwright with a captured test inbox to verify sign-in after a password change. Brevo sandbox checks validated the five request formats without sending real messages.
 
 I used Codex to reorganize the project, check documentation links, and generate the phase charts from the archived measurements. The charts distinguish load sweeps from implementation changes.
 

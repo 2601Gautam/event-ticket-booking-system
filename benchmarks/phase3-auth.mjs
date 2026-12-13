@@ -7,7 +7,7 @@ import { Authentication } from '../src/auth/authentication.ts'
 import { createAuthenticatedApi } from '../src/http/authenticated-api.ts'
 
 export async function measureAuthentication(pool, { key, clock, hash, owner, stats }) {
-  const secret = 'Disposable benchmark passphrase'
+  const secret = 'Disposable benchmark passphrase!'
   const password = secret
   const tokens = accessTokens(key, clock)
   const account = postgresAccounts(pool)

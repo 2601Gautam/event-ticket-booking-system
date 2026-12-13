@@ -2,7 +2,7 @@ import {test,expect,type Page,type APIRequestContext} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {inspect} from '../qa/screen'
 
-const password='Browser fixture only'
+const password='Browser fixture only!'
 async function buyer(request:APIRequestContext){
   const email=randomUUID()+'@example.test'
   expect((await request.post('/api/auth/register',{data:{email,password}})).ok()).toBe(true)

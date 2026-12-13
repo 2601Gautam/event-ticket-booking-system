@@ -1,0 +1,150 @@
+.credential-feedback {
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  margin-top:6px;
+  font-size:.8125rem;
+  line-height:1.45;
+  color:var(--color-muted);
+}
+.credential-feedback svg { flex:none; margin-top:2px; }
+.credential-feedback.valid { color:var(--color-good); }
+.credential-feedback.issue { color:#aa3224; }
+
+.password-rules {
+  display:grid;
+  gap:5px;
+  margin:12px 0 8px;
+  color:var(--color-muted);
+  font-size:.85rem;
+}
+.password-rules li { display:flex; align-items:center; gap:8px; }
+.password-rules svg { flex:none; }
+.password-rules .met { color:var(--color-good); }
+
+.account-main { outline:none; }
+.account-layout {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) minmax(455px,1fr);
+  min-height:100svh;
+  background:var(--color-paper);
+}
+.house-photo {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#381509;
+  color:#fffaf0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:clamp(30px,4vw,76px);
+}
+.house-photo img {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:58% 60%;
+}
+.house-photo .wordmark { font-size:2.65rem; line-height:1; gap:12px; }
+.house-photo .wordmark svg { transform:rotate(-20deg); }
+.poster-caption {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  width:100%;
+  font:400 clamp(3rem,7.2vw,8rem)/1 var(--font-display);
+  letter-spacing:-.035em;
+}
+.sound-bars { display:flex; gap:4px; align-items:center; }
+.sound-bars i { width:3px; background:currentColor; border-radius:2px; }
+.account {
+  width:min(100% - 88px,410px);
+  margin:auto;
+  padding:44px 0;
+}
+.account h1 {
+  font:400 clamp(3.15rem,4.7vw,4.35rem)/1.04 var(--font-display);
+  letter-spacing:-.035em;
+  margin:0;
+}
+.account h1 span { color:var(--color-ember); }
+.account .intro { color:var(--color-muted); margin:12px 0 0; line-height:1.55; font-size:.97rem; }
+.account .form { margin-top:32px; gap:4px; }
+.account .field { gap:8px; }
+.account-input { position:relative; display:flex; align-items:center; }
+.account-input > svg { position:absolute; left:16px; color:var(--color-muted); pointer-events:none; }
+.account .account-input input {
+  padding:13px 14px 13px 46px;
+  min-height:52px;
+  border:1px solid #928b82;
+  border-radius:8px;
+  background:#fff;
+}
+.account .account-input input[aria-invalid="true"] { border-color:var(--color-ember); }
+.account .account-input input:focus { border-color:var(--color-ink); }
+.account-input:focus-within > svg { color:var(--color-ember); }
+.password-control { position:relative; }
+.account .password-control input { padding-right:50px; }
+.reveal {
+  position:absolute; right:4px; bottom:4px;
+  width:44px; height:44px;
+  display:grid; place-items:center;
+  color:var(--color-muted);
+}
+.reveal:hover { color:var(--color-ink); }
+.credential-feedback { min-height:20px; }
+.account .primary {
+  border-radius:8px;
+  min-height:52px;
+  margin-top:4px;
+  gap:12px;
+  font-size:1rem;
+}
+.account-switch { text-align:center; font-size:.92rem; color:var(--color-muted); margin:26px 0 0; }
+.account-switch a { color:#ac2e1f; font-weight:600; text-decoration:none; }
+.account-switch a:hover { text-decoration:underline; }
+@media(max-width:950px) {
+  .sound-bars { display:none; }
+  .account { width:min(100% - 64px,410px); }
+}
+@media(max-width:740px) {
+  .account-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .house-photo { height:clamp(100px,17svh,155px); padding:24px; justify-content:center; }
+  .house-photo img { object-position:50% 59%; }
+  .account .intro { text-wrap:balance; }
+  .house-photo .wordmark { font-size:2.15rem; gap:8px; }
+  .house-photo .wordmark svg { width:30px; }
+  .poster-caption { display:none; }
+  .account { width:min(100% - 44px,420px); padding:32px 0; margin-block:0 auto; }
+  .account h1 { font-size:clamp(2.6rem,11.7vw,3.2rem); }
+  .account .form { margin-top:24px; }
+  .account-switch { margin-top:20px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .house-photo img { animation:stage-arrival 1.2s cubic-bezier(.18,.75,.23,1); }
+  .account { animation:form-arrival .46s cubic-bezier(.18,.75,.23,1); }
+  .sound-bars i { animation:sound-wave .68s ease-in-out 3; }
+  .password-rules .met svg { animation:check-in .3s ease-out; }
+  .account .primary svg { transition:transform .2s ease-out; }
+  .account .primary:is(:hover,:focus-visible) svg { transform:translateX(5px); }
+  .account-input input { transition:border-color .18s; }
+  @keyframes stage-arrival { from {transform:scale(1.06)} }
+  @keyframes form-arrival { from {transform:translateY(13px)} }
+  @keyframes sound-wave { 50% {transform:scaleY(.3)} }
+  @keyframes check-in { from {transform:scale(.5)} 65% {transform:scale(1.15)} }
+}
+.password-control input::-ms-reveal { display:none; }
+
+[data-theme="dark"] .account .account-input input {
+  background:var(--color-surface);
+  border-color:#79726a;
+  color:var(--color-ink);
+}
+[data-theme="dark"] .account .account-input input:is(:focus,[aria-invalid="true"]) {
+  border-color:var(--color-ember);
+}

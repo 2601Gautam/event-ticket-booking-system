@@ -1,3 +1,4 @@
+import { minimumPasswordLength, newPasswordIssue } from './new-password.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 
@@ -26,10 +27,15 @@ export interface AccessTokens {
 export function credentials(email: unknown, password: unknown): Credentials {
   const normalized = typeof email === 'string' ? email.trim().toLowerCase() : ''
   if (normalized.length > 254 || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(normalized) ||
-      typeof password !== 'string' || password.length < 12 || Buffer.byteLength(password) > 256 || password.includes('\0')) {
+      typeof password !== 'string' || password.length < minimumPasswordLength || Buffer.byteLength(password) > 256 || password.includes('\0')) {
     throw new EngineError('INVALID_INPUT', 'Invalid email or password')
   }
   return { email: normalized, password }
+}
+
+export function requireNewPassword(input: Credentials) {
+  const issue = newPasswordIssue(input.password, input.email)
+  if (issue) throw new EngineError('INVALID_INPUT', issue)
 }
 
 export class Authentication {
@@ -44,6 +50,7 @@ export class Authentication {
   }
 
   async register(input: Credentials): Promise<Account> {
+    requireNewPassword(input)
     return this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
   }
 

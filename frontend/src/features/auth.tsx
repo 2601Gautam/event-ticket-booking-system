@@ -1,11 +1,12 @@
 import { minimumPasswordLength, newPasswordIssue, passwordChecks } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link,Navigate,useLocation,useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, EyeOff, Circle, CircleCheck, CircleAlert } from 'lucide-react'
+import { ArrowRight, Mail, LockKeyhole, Ticket, Eye, EyeOff, Circle, CircleCheck, CircleAlert } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
 import { ErrorNotice, Field } from '../shared/ui'
 import { useSession } from '../app/session'
+import './auth.css'
 
 // Match the API's string length and UTF-8 byte limits without retaining passwords in state.
 function emailIssue(input:HTMLInputElement) {
@@ -115,42 +116,53 @@ export default function Auth({register=false}:{register?:boolean}) {
   }
   return <div className="account-layout">
     <div className="house-photo">
-      <img src="/images/venue-640.webp" srcSet="/images/venue-640.webp 640w, /images/venue-1280.webp 1280w"
-        sizes="(max-width: 700px) 100vw, 48vw" alt="" width="1280" height="720"/>
+      <img src="/images/stage-1122.webp" srcSet="/images/stage-640.webp 640w, /images/stage-1122.webp 1122w"
+        sizes="(max-width: 740px) 100vw, 50vw" alt="" width="1122" height="1402" fetchPriority="high"/>
+      <div className="wordmark"><Ticket aria-hidden size={36} strokeWidth={1.7}/>House List</div>
+      <div className="poster-caption" aria-hidden="true">
+        <span>See it <em>live.</em></span>
+        <div className="sound-bars">{[10,22,34,16,44,27,12,32,18,9].map((height,i)=>
+          <i key={i} style={{height,animationDelay:i*65+'ms'}}/>)}</div>
+      </div>
     </div>
     <section className="account">
-      <h1>{register?'Create an account':'Sign in'}</h1>
-      <p className="intro">{register?'Create your account to book events.':'Explore upcoming events and manage your bookings.'}</p>
+      <h1>{register?'Create an account':'Sign in'}<span aria-hidden="true">.</span></h1>
+      <p className="intro">{register?'Book shows and keep track of your tickets.':'Explore events and manage your tickets.'}</p>
       {expired&&!register&&<p role="status" className="notice">Your session expired. Sign in to continue.</p>}
       {location.state?.registered&&<p role="status" className="notice success">Account created. Sign in to continue.</p>}
       <form className="form" noValidate onSubmit={submit} onChange={()=>setError(null)}>
         <div>
           <Field label="Email">
-            <input name="email" type="email" required autoComplete="email" defaultValue={location.state?.email}
+            <span className="account-input"><Mail aria-hidden size={18}/>
+            <input placeholder="you@example.com" name="email" type="email" required autoComplete="email" defaultValue={location.state?.email}
               aria-describedby="email-help" aria-invalid={!!emailError}
               onChange={event=>emailChanged(event.currentTarget)} onBlur={event=>validateEmail(event.currentTarget)}/>
+            </span>
           </Field>
-          <Feedback id="email-help" issue={emailError} hint="Use an address like name@example.com." success="Valid email format"/>
+          <Feedback id="email-help" issue={emailError} hint="" success="Valid email format"/>
         </div>
         <div>
           <div className="password-control">
             <Field label="Password">
-              <input name="password" type={show?'text':'password'} required minLength={minimumPasswordLength}
+              <span className="account-input"><LockKeyhole aria-hidden size={18}/>
+              <input placeholder={register?'Choose a password':'Enter your password'} name="password" type={show?'text':'password'} required minLength={minimumPasswordLength}
                 aria-describedby={register?'password-rules password-help':'password-help'} aria-invalid={!!passwordError}
                 autoComplete={register?'new-password':'current-password'}
                 onChange={event=>validatePassword(event.currentTarget)} onBlur={event=>validatePassword(event.currentTarget)}/>
+              </span>
             </Field>
             <button type="button" className="reveal" aria-label={show?'Hide password':'Show password'}
               aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button>
           </div>
           {register&&<PasswordChecklist checks={checks}/>}
-          <Feedback id="password-help" issue={passwordError} hint={register?'Avoid common phrases and your email address.':`At least ${minimumPasswordLength} characters, up to 256 bytes.`}
+          <Feedback id="password-help" issue={passwordError} hint=""
             success="Password meets the requirements"/>
         </div>
         {error!=null&&<ErrorNotice error={error}/>}
         <button className="button primary" disabled={pending}>{pending?'Please wait…':register?'Create account':'Sign in'}<ArrowRight size={17} aria-hidden/></button>
       </form>
-      <p><Link to={register?'/login':'/register'} state={{from:target}}>{register?'Already registered? Sign in':'New to House List? Create an account'}</Link></p>
+      <p className="account-switch">{register?'Already have an account?':'New to House List?'}{' '}
+        <Link to={register?'/login':'/register'} state={{from:target}}>{register?'Sign in':'Create an account'}</Link></p>
     </section>
   </div>
 }

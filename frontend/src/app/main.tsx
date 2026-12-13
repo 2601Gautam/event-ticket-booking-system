@@ -29,21 +29,22 @@ function Layout() {
     finally { setLoggingOut(false) }
   }
   const location=useLocation()
+  const accountPage=!user && /^\/(login|register)\/?$/i.test(location.pathname)
   useEffect(()=>{
     window.scrollTo(0,0)
     document.getElementById('main')?.focus()
   },[location.pathname])
   return <>
     <a href="#main" className="skip">Skip to content</a>
-    <header className="mast"><div className="shell mast-content">
+    {!accountPage&&<header className="mast"><div className="shell mast-content">
       <Link to="/events" className="wordmark"><span className="brand-mark"><Ticket aria-hidden size={22}/></span> House List</Link>
       {user&&<nav aria-label="Main navigation">
         <NavLink to="/events">Explore</NavLink><NavLink to="/bookings">My bookings</NavLink>
         {user.actor.role==='ADMIN'&&<NavLink to="/admin/events">Manage events</NavLink>}
         <button className="quiet" disabled={loggingOut} onClick={()=>void endSession()}><LogOut aria-hidden size={16}/> {loggingOut?'Logging out…':'Log out'}</button>
       </nav>}
-    </div></header>
-    <main id="main" tabIndex={-1} className="shell main">
+    </div></header>}
+    <main id="main" tabIndex={-1} className={accountPage && restore.status==='ready'?'account-main':'shell main'}>
       {logoutError!=null&&<ErrorNotice error={logoutError}/>}
       {restore.status==='checking'?<Loading/>:restore.status==='failed'?
         <><ErrorNotice error={restore.error}/><button type="button" className="button" onClick={retryRestore}>Try again</button></>:

@@ -1,3 +1,5 @@
+> Archived experiment. The workflow is disabled. Do not follow these historical release steps. See [Render deployment](../../docs/DEPLOYMENT.md).
+
 # EC2 staging runbook · SSH verified, deployment blocked by memory
 
 ## 13 December 2026 · Existing Mumbai host

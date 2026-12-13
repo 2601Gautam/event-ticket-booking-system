@@ -1,5 +1,11 @@
 # Project progress
 
+### Phase 8 deployment preparation, 13 December 2026
+
+[Render Free runbook](DEPLOYMENT.md#hosted-single-worker-checklist) prepared on Windows with Node 24.16.0. Backend type checking passed. With disposable PostgreSQL 18, `node --test --test-concurrency=3` passed 133 of 135 with zero failures and two opt-in managed Upstash cases skipped. Frontend Node tests passed 4/4, Vitest 22/22 and the production build succeeded.
+
+A temporary install using only production dependencies and synthetic environment values returned 200 for liveness, 401 for anonymous events, 204 for allowed login preflight and 403 for an unlisted origin. It did not contact Neon. The one-shot hosted sampler was tested with simulated responses. GitHub Actions, Render, Vercel and real cold/warm measurements remain unverified.
+
 | Phase | Status | Evidence |
 |---|---|---|
 | 1. In-memory engine | Merged and tagged v0.1.0 | Event and booking rules, deterministic tests, original and indexed in-memory benchmarks |

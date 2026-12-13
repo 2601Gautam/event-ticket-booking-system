@@ -79,7 +79,7 @@ The root contains the README, contributor instructions and tooling configuration
 | [frontend/](frontend/) | React, TypeScript and Tailwind application |
 | [prisma/](prisma/) | Database schema and migrations |
 | [tests/](tests/) | Backend unit, integration and PostgreSQL tests |
-| [infra/](infra/) | Local Nginx scaling setup and deferred EC2 configuration |
+| [infra/](infra/) | Local Nginx scaling setup and archived EC2 configuration |
 | [benchmarks/](benchmarks/) | Runners, [archived data](benchmarks/results/) and [scaling lab](benchmarks/scale8/) |
 | [qa/](qa/) | Test logs, browser captures and accessibility evidence |
 | [docs/](docs/) | Operating guides and [phase reports](docs/phases/) |
@@ -88,9 +88,11 @@ The root contains the README, contributor instructions and tooling configuration
 
 ## Deployment status
 
-Vercel, Render and Neon are the planned frontend, API and database targets. [Frontend deployment instructions](docs/phases/5/PHASE5-IMPLEMENTATION.md#deployment-preparation) and [database isolation](docs/POSTGRESQL.md) cover environment setup. The [EC2 experiment](infra/ec2/README.md) stopped after inspection. Available memory was below the release threshold. No hosted Phase 8 benchmark was run.
+[Deploy on Render Free and Vercel](docs/DEPLOYMENT.md#hosted-single-worker-checklist) using the [single-worker Blueprint](render.yaml), GitHub Actions checks and Neon PostgreSQL. Redis is disabled in this profile. The [Docker and Nginx lab](benchmarks/scale8/README.md) remains local. No hosted latency or deployment is claimed.
 
 ## My AI Usage
+
+Codex prepared the Render release profile, archived the EC2 workflow and tested the production dependency install and local HTTP checks. Account limits and live deployment still require verification.
 
 I used Codex to replace device alerts with optional email receipts and troubleshoot a sender mismatch. Brevo reported delivery of the earlier plain-text receipt. For the new HTML templates and password recovery flow, Codex used frontend-skill and Impeccable to guide layout, tests against disposable PostgreSQL to check concurrent resets, and Playwright with a captured test inbox to verify sign-in after a password change. Brevo sandbox checks validated the five request formats without sending real messages.
 

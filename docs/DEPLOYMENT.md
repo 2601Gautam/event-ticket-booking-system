@@ -34,11 +34,75 @@ docker compose --env-file infra/scale/.env.local -f infra/scale/compose.yaml dow
 
 ## Hosted single-worker checklist
 
-1. Use separate environments for each API, browser origin, JWT signing key, database role and Neon branch. Confirm that direct and pooled endpoint names match within each environment and differ between environments. Run the migration job with Node 24, `npm ci`, the matching `DIRECT_URL` and `npm run db:migrate`. Keep that role out of the API. See [database permissions](POSTGRESQL.md).
-2. On Render set the project root to the repository root. Build with `npm ci`, start with `npm start`, and configure `/readyz` for readiness. Use the provider's PORT and RENDER settings. Set DATABASE_URL to the pooled runtime connection with TLS, PG_CONNECTION_MODE to transaction-pooler, CORS_ORIGINS to the exact HTTPS browser origin, and JWT_SIGNING_KEY to an independent base64url secret of at least 32 random bytes. Set the runtime role's lock, statement and idle-transaction limits separately. Pooler mode omits per-connection session settings. Keep the local container flag unset.
-3. Stay on one worker with AUTH_LIMIT_MODE=memory and EVENT_CACHE_ENABLED=false. Leave TRUSTED_PROXY_IP unset unless one ingress address is verified and it overwrites forwarding headers. Shared NAT or proxies can collapse IP buckets. A process restart clears memory counters. The code rejects multi-worker memory mode when REPLICA_COUNT declares multiple workers. No production Redis mode is enabled.
-4. On Vercel enable “Include source files outside of the Root Directory” for the shared password policy in `src/auth/new-password.ts`. Use root `frontend`, install `npm ci`, build `npm run build`, output `dist`. Set VITE_API_URL to the corresponding HTTPS API origin without the /api suffix and VITE_CURRENCY to the desired two-decimal currency. No credentials belong in Vite variables. Rebuild after changing the origin. HTTPS is required for secure cross-site cookies and the browser UUID generator outside loopback.
-5. Test readiness, allowed origins, account creation, reload, authentication, role checks and one synthetic purchase and cancellation on staging only. Avoid load generation on hosted services. Verify provider quotas before any future cloud campaign. There is no hosted multi-instance validation in this release.
+Use **one** deployment route. The [Blueprint](../render.yaml) describes one native Node web service. Alternatively enter the settings below manually. Creating both could exhaust shared hours. No cloud deployment or account balance has been verified here.
+
+### Budget gate before connecting Git
+
+Check current plan, usage, pending deploys, other projects and billing controls in each dashboard. Stop if any service requires a paid plan, payment method for overages or unverified quota. No keep-alive jobs, paid disks, background workers, preview services or autoscaling. Check any existing AWS instance, volume and IP separately. Archiving a workflow does not stop AWS billing.
+
+| Provider | Published allowances checked 13 December 2026 | Release guard |
+|---|---|---|
+| [Render Free](https://render.com/docs/free) on Hobby | [0.1 CPU and 512 MB](https://render.com/docs/compute-plans), 750 workspace hours/month, [5 GB bandwidth](https://render.com/docs/outbound-bandwidth), [500 starter build minutes](https://render.com/docs/build-pipeline) | Use a free workspace without a payment method. Render can bill bandwidth overages with a linked payment method. Without one, expect suspension or blocked builds at limits. A 31-day month can consume 744 hours for one always-active worker. |
+| [Vercel Hobby](https://vercel.com/docs/plans/hobby) | 100 GB fast data transfer and 1 million CDN requests | [Personal or non-commercial use only](https://vercel.com/legal/terms). Stop before commercial ticket sales. |
+| [Neon Free](https://neon.com/pricing) | 100 CU-hours/month, 1 GB storage and 5 GB egress per project | Keep scale-to-zero. Include uploaded posters, database branches and image reads in the budget. |
+| [Upstash Free](https://upstash.com/pricing/redis) | 250 MB, 500,000 commands/month, 10 GB bandwidth | No credentials or commands needed here. Keep the existing optional experiments isolated. |
+| [GitHub Actions Free](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard public runners free, private Free accounts include 2,000 minutes/month | Use standard Linux, block excess spending in billing, avoid paid runners and artifact uploads. |
+| [Brevo Free](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) | 300 sends/day shared | Leave off until the sender, free balance and account limits are verified. |
+
+These are published limits, not remaining balances. Check usage after releases and suspend traffic well before exhaustion. Frontend image downloads can consume API bandwidth even when the static bundle is hosted separately.
+
+### Release order
+
+1. Review and merge the complete code into main. Require the GitHub Actions **regression** check on main where available. [CI](../.github/workflows/ci.yml) runs type checking, backend tests with disposable PostgreSQL, frontend tests and the Vite build. It receives no hosted secrets. The provider Git integrations handle deployment. An initial service creation or manual release can bypass subsequent automatic gates, so verify the exact commit first.
+2. Migrate from a clean checkout of the release with Node 24.16.0 and no local .env. Check Neon project, branch, database and roles privately. The runtime hostname must match the direct endpoint after removing the -pooler suffix. Staging and production endpoints must differ. Confirm recoverability and review pending SQL on staging first. Supply only DIRECT_URL from a secure operator session using the direct TLS migration role. Run `npm ci`, `npx --no-install prisma migrate status`, inspect pending migrations, then `npm run db:migrate` and repeat status. Stop on failed or divergent history. Verify [runtime grants including password recovery](POSTGRESQL.md) and fresh pooled connections with role limits of 2 seconds lock, 5 seconds statement and 10 seconds idle in transaction. Clear DIRECT_URL afterwards. No new migration is needed for Render. Never reset, seed or run migrations in a web startup, PR or production build.
+3. Reserve the exact Vercel project origin before configuring CORS. Import the GitHub repository in Vercel under Hobby, branch main, root `frontend`, Vite, Node 24.x, install `npm ci`, build `npm run build`, output `dist`. Enable **Include source files outside of the Root Directory** for the shared password policy. Set Production `VITE_API_URL` to the HTTPS Render origin without trailing slash or /api and `VITE_CURRENCY=INR`. Rebuild when the origin changes. Do not point preview builds at production. Publish only after backend verification.
+4. In Render select **New > Web Service > Git Provider** and the repository. Use the settings below. Alternatively use **New > Blueprint** on reviewed main and inspect the resource preview for exactly one Free service before applying. With a Blueprint provide the three prompted settings and check optional email variables separately. Never upload the local .env.
+5. Check logs, verify the exact release and run the bounded smoke procedure below. For a schema change that is incompatible with the old process, pause automatic deploys and plan a compatible expansion first. For rollback select the previous compatible release on Render and Vercel, pause automatic redeployment and verify readiness. Never restore inventory by replaying requests.
+
+### Render dashboard
+
+| Setting | Value |
+|---|---|
+| Name, runtime, region | house-list-api if available, Node, Singapore for a nearby Asian Neon endpoint. Check actual database region first. |
+| Branch, root | main, leave Root Directory blank |
+| Instance | Free, one worker, no disk |
+| Build Command | `npm ci --omit=dev --no-audit --no-fund` |
+| Start Command | `npm start` runs TypeScript directly in Node 24 |
+| Pre-Deploy Command | Leave blank |
+| Health Check Path | `/livez` |
+| Auto-Deploy | [After CI Checks Pass](https://render.com/docs/deploys) once the budget gate and migration check pass. Otherwise Off. |
+
+| Environment variable | Value |
+|---|---|
+| NODE_VERSION / NODE_ENV | `24.16.0` / `production` |
+| APP_ENV | `production` or `staging` for an isolated release |
+| NODE_OPTIONS / UV_THREADPOOL_SIZE | `--max-old-space-size=192` / `2` |
+| DATABASE_URL | Private Neon pooled runtime connection, for example `postgresql://ROLE:ENCODED_PASSWORD@ep-EXAMPLE-pooler.REGION.aws.neon.tech/DB?sslmode=verify-full`. Use the actual DNS name, URL-encoded credentials and a least-privilege role. Only sslmode and optional channel_binding are accepted. |
+| PG_CONNECTION_MODE / PG_POOL_MAX | `transaction-pooler` / `4` (lower to 1-3 if needed). Allow eight connections during replacement plus operator headroom. |
+| JWT_SIGNING_KEY | Generate 32 or more random bytes with a secure generator, encode as unpadded base64url, keep private and unique per environment. Rotation invalidates sessions. |
+| CORS_ORIGINS | Exact HTTPS Vercel origin, e.g. `https://house-list.vercel.app` only if owned. Comma-separated for additional trusted origins. No path, slash or wildcard. |
+| AUTH_LIMIT_MODE / EVENT_CACHE_ENABLED | `memory` / `false` |
+| BOOKING_EMAIL_ENABLED | `false` disables mail and OTP recovery. For full functionality enable `true` with BREVO_API_KEY, BOOKING_EMAIL_FROM and BOOKING_EMAIL_CURRENCY=INR. Require BOOKING_EMAIL_TEST_RECIPIENT on staging. Omit it for general production delivery. See below. |
+
+Render supplies RENDER=true and PORT. The server binds 0.0.0.0 on that port. Leave API_PORT, INTERNAL_CONTAINER, TRUSTED_PROXY_IP, test/admin URLs, DIRECT_URL, Redis credentials and scaling lab variables unset. Never send secrets to Vite. Keep Express proxy trust disabled until a single verified ingress IP and header sanitization are confirmed. Then only that IP can be assigned to TRUSTED_PROXY_IP. [Proxy trust](https://expressjs.com/en/guide/behind-proxies.html) affects rate limits. With the conservative default multiple clients may share a 10-attempt/15-minute bucket and counters reset on restart. HTTPS session cookies are Secure, HttpOnly, SameSite=None and partitioned. Check browser cookie policies on reload.
+
+The worker admits 16 concurrent requests and limits V8 old space and native thread concurrency without changing password strength. These are initial safeguards, not an RSS guarantee. Observe process memory and 503s before raising limits. PostgreSQL stores users, reset state, events, images, inventory and bookings. Bundled assets are read-only and logs go to stdout. No writable application disk is required. On SIGTERM the worker enters drain mode, closes HTTP and releases its pool.
+
+### Single-instance hosted measurements
+
+After 15 minutes without inbound traffic Render Free can suspend. Allow the first request time to start. Routine /livez checks avoid waking Neon. Use /readyz once to verify PostgreSQL. If readiness fails, inspect startup and role configuration. Retry reads deliberately and preserve booking idempotency keys on unknown outcomes. Never schedule a warming ping.
+
+After verifying the release and quota headroom, run once from the repository root with Node 24. Replace both origins with owned values.
+
+```powershell
+$env:RENDER_SMOKE_URL = 'https://YOUR-SERVICE.onrender.com'
+$env:FRONTEND_ORIGIN = 'https://YOUR-PROJECT.vercel.app'
+$env:RENDER_SMOKE_APPROVED = 'yes'
+node scripts/render-smoke.mjs
+Remove-Item Env:RENDER_SMOKE_APPROVED
+```
+
+The script stops on unexpected responses. It checks first liveness, database readiness, anonymous denial, login preflight and three warm liveness reads. Record JSON under qa/render-single with commit, client region, UTC time and sleep evidence. Only call the first measurement cold when logs confirm wake-up. These timings measure the network and health route, not booking throughput. Keep them separate from [local scaling](../benchmarks/scale8/README.md). No hosted timings are available yet. On isolated staging only, additionally check synthetic registration, login, reload, role denial, one purchase and cancellation with inventory restored. Do not load test production.
 
 ## Capacity changes and rollback
 
@@ -46,7 +110,6 @@ Size the pool for all simultaneous processes, including rolling replacements. Co
 
 Drain a retiring worker before removing it. Verify readiness and instance IDs after restart. Preserve a purchase key across transport retries and inspect history if its outcome is unknown. Never replay a write automatically at the gateway. If reverting, redeploy the previous compatible API and frontend together and return to one worker before disabling shared limits. Check existing image columns and migration history before rollback. The scaling code adds no database migration. Keep durable booking history and never roll back by clearing inventory.
 
-[Optional EC2 staging](../infra/ec2/README.md) requires verified cost coverage and separate approval. The host deployment is disabled and unverified.
 
 ## Booking confirmation emails
 

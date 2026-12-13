@@ -1567,6 +1567,3 @@ dialog::backdrop {
   .poster-print span { letter-spacing:0; }
   .event-poster:not(.featured-poster) strong { font-size:15px; -webkit-line-clamp:3; }
 }
-
-.booking-alert { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-size:.9rem; }
-.booking-alert input[type=checkbox] { width:18px; height:18px; min-height:0; padding:0; flex:none; accent-color:var(--color-accent); }

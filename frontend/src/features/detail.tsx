@@ -2,7 +2,6 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, CalendarDays, Check, MapPin } from 'lucide-react'
-import { useBookingAlert } from '../shared/booking-alert'
 import { useApi } from '../app/session'
 import { ambiguous, type Booking, type EventRecord } from '../shared/api'
 import { date, money, quantity } from '../shared/format'
@@ -22,7 +21,6 @@ export default function Detail() {
   const [booking, setBooking] = useState<Booking | null>(null)
   const [error, setError] = useState<unknown>(null)
   const [unknown, setUnknown] = useState(false)
-  const alert = useBookingAlert()
   const lock = useRef(false)
   if (query.isPending)
     return (
@@ -58,7 +56,6 @@ export default function Detail() {
         body: { tickets, expectedUnitPrice: event.price },
       })
       setBooking(result.data)
-      void alert.notify(result.data)
     } catch (failure) {
       setError(failure)
       if (ambiguous(failure)) setUnknown(true)
@@ -102,7 +99,6 @@ export default function Detail() {
                 <Check size={16} strokeWidth={2.3} aria-hidden />
                 Booking confirmed
               </p>
-              {alert.unavailable && <p className="muted">Browser notification unavailable. Your tickets are saved.</p>}
               <h2>Your tickets</h2>
               <p>
                 {booking.tickets} × ticket · {money(booking.totalPrice)}
@@ -155,16 +151,6 @@ export default function Detail() {
                       <dd>{Number.isSafeInteger(total) && total >= 0 ? money(total) : '—'}</dd>
                     </div>
                   </dl>
-                  {alert.supported && (
-                    <div>
-                      <label className="booking-alert">
-                        <input type="checkbox" checked={alert.enabled} disabled={pending}
-                          onChange={e=>alert.optIn(e.currentTarget.checked)} />
-                        Notify me on this device when booked
-                      </label>
-                      {alert.unavailable && <small role="status">Notifications unavailable. You can still book here.</small>}
-                    </div>
-                  )}
                   <button className="button primary" disabled={pending}>
                     {pending ? 'Booking…' : 'Book tickets'}
                   </button>

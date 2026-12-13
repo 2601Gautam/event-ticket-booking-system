@@ -47,7 +47,3 @@ Size the pool for all simultaneous processes, including rolling replacements. Co
 Drain a retiring worker before removing it. Verify readiness and instance IDs after restart. Preserve a purchase key across transport retries and inspect history if its outcome is unknown. Never replay a write automatically at the gateway. If reverting, redeploy the previous compatible API and frontend together and return to one worker before disabling shared limits. Check existing image columns and migration history before rollback. The scaling code adds no database migration. Keep durable booking history and never roll back by clearing inventory.
 
 [Optional EC2 staging](../infra/ec2/README.md) requires verified cost coverage and separate approval. The host deployment is disabled and unverified.
-
-## Booking notifications
-
-Checkout offers an optional browser notification for each purchase on supported HTTPS or localhost pages. Permission is requested only when the buyer selects the checkbox. The page must remain open until booking confirmation. Denying permission or disabling system notifications does not affect the transaction or the on-page receipt. Some mobile browsers require a service worker and cannot display this alert. There is no background push, email provider, API key, worker or additional Render service. Browser delivery adds no infrastructure cost.

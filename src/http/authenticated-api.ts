@@ -1,4 +1,6 @@
 import type { Pool } from 'pg'
+import type { AccountMail } from '../auth/account-mail.ts'
+import { passwordRecovery } from '../auth/password-recovery.ts'
 import { Authentication } from '../auth/authentication.ts'
 import { accessTokens } from '../auth/access-tokens.ts'
 import { passwords } from '../auth/passwords.ts'
@@ -22,6 +24,7 @@ interface AuthenticatedOptions {
   authCounter?: AuthCounter
   authAttemptLimit?: number
   secureSessionCookie?: boolean
+  accountMail?: AccountMail
   sendReceipt?: (email: string, receipt: BookingReceipt) => Promise<void>
   catalogCache?: {
     cache: EventReadCache
@@ -31,7 +34,10 @@ interface AuthenticatedOptions {
 }
 
 export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions) {
-  const authentication = new Authentication(postgresAccounts(pool), passwords, accessTokens(options.signingKey, options.clock))
+  const accounts = postgresAccounts(pool)
+  const recovery = options.accountMail && passwordRecovery(accounts, passwords, options.signingKey, options.accountMail, options.clock)
+  const authentication = new Authentication(accounts, passwords,
+    accessTokens(options.signingKey, options.clock), options.accountMail, options.clock)
   const store = new PostgresStore(pool)
   const events = new TransactionalEvents(store, options.clock)
   const caching = options.catalogCache
@@ -66,7 +72,7 @@ export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions
     bookingContext: (response, window) => store.bookingHistory(currentActor(response).id, window),
     logError: logUnexpected,
     security: {
-      authRoutes: authRoutes(authentication, options.secureSessionCookie,options.reserveAccount), authenticate: requireAuthentication(authentication),
+      authRoutes: authRoutes(authentication, options.secureSessionCookie, options.reserveAccount, recovery), authenticate: requireAuthentication(authentication),
       beforeJson: securityMiddleware(options.origins ?? [], options.authAttemptLimit, options.authCounter),
     },
   })

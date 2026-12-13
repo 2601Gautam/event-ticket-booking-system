@@ -53,7 +53,7 @@ try {
   const { rows: history } = await direct.query(`SELECT migration_name FROM public._prisma_migrations
     WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL ORDER BY migration_name`)
   assert.deepEqual(history.map(row => row.migration_name), ['20261211000100_initial', '20261211000200_auth',
-    '20261212000100_event_image', '20261212000200_event_image_file'])
+    '20261212000100_event_image', '20261212000200_event_image_file', '20261213000100_password_recovery'])
 
   step = 'schema verification'
   const { rows: constraints } = await direct.query(`SELECT conname, convalidated, pg_get_constraintdef(oid) AS definition
@@ -62,7 +62,7 @@ try {
   for (const key of ['users_pkey','events_pkey','bookings_pkey','users_email_check','events_code_check',
     'events_code_key_check','events_name_check','events_venue_check','events_category_check','events_starts_at_check',
     'events_seats_check','events_price_check','bookings_tickets_check','bookings_total_price_check',
-    'bookings_status_check','bookings_booked_at_check','users_role_check','users_password_hash_check','event_image_file_size_check']) assert.ok(definitions.has(key))
+    'bookings_status_check','bookings_booked_at_check','users_role_check','users_reset_check','users_password_hash_check','event_image_file_size_check']) assert.ok(definitions.has(key))
   assert.match(definitions.get('bookings_user_id_fkey'), /REFERENCES users\(id\) ON DELETE RESTRICT/)
   assert.match(definitions.get('bookings_event_id_fkey'), /REFERENCES events\(id\) ON DELETE RESTRICT/)
   assert.match(definitions.get('users_role_check'), /USER.*ADMIN/)
@@ -72,12 +72,12 @@ try {
   }
   const { rows: columns } = await direct.query(`SELECT table_name, column_name, is_nullable, data_type
     FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('users','events','bookings')`)
-  assert.equal(columns.length, 24)
+  assert.equal(columns.length, 28)
   for (const [name,type] of [['image_url','text'],['image_file','bytea']]) {
     assert.ok(columns.some(c => c.table_name === 'events' && c.column_name === name && c.data_type === type))
   }
   for (const row of columns) {
-    assert.equal(row.is_nullable, ['password_hash','deleted_at','image_url','image_file'].includes(row.column_name) ? 'YES' : 'NO')
+    assert.equal(row.is_nullable, ['password_hash','deleted_at','image_url','image_file','reset_digest','reset_sent_at'].includes(row.column_name) ? 'YES' : 'NO')
     if (row.column_name.endsWith('_at')) assert.equal(row.data_type, 'timestamp with time zone')
   }
   const { rows: indexes } = await direct.query(`SELECT indexname,indexdef FROM pg_indexes
@@ -88,13 +88,13 @@ try {
   for (const key of ['events_active_start_idx','bookings_event_idx','bookings_owner_history_idx','bookings_confirmed_event_idx']) {
     assert.ok(byIndex.has(key))
   }
-  console.log('Four migrations and expected constraints, relationships, column nullability and indexes verified')
+  console.log('Five migrations and expected constraints, relationships, column nullability and indexes verified')
 
   step = 'temporary runtime permissions'
   await direct.query("CREATE ROLE " + role + " LOGIN PASSWORD '" + password + "'")
   createdRole = true
   await direct.query('GRANT USAGE ON SCHEMA public TO ' + role)
-  await direct.query('GRANT SELECT, INSERT (id, email, password_hash) ON public.users TO ' + role)
+  await direct.query('GRANT SELECT, INSERT (id, email, password_hash), UPDATE (password_hash, session_version, reset_digest, reset_sent_at, reset_attempts) ON public.users TO ' + role)
   await direct.query('GRANT SELECT, INSERT, UPDATE ON public.events, public.bookings TO ' + role)
   const url = new URL(targets.pooled)
   url.username = role
@@ -106,9 +106,10 @@ try {
     has_column_privilege('public.users','email','INSERT') AS register,
     has_column_privilege('public.users','role','INSERT') AS insert_role,
     has_column_privilege('public.users','role','UPDATE') AS update_role,
+    has_column_privilege('public.users','reset_digest','UPDATE') AS reset_code,
     has_table_privilege('public.bookings','INSERT') AS book,
     has_table_privilege('public.bookings','DELETE') AS hard_delete`)
-  assert.deepEqual(permissions, { ddl:false, full_insert:false, register:true, insert_role:false, update_role:false, book:true, hard_delete:false })
+  assert.deepEqual(permissions, { ddl:false, full_insert:false, register:true, insert_role:false, update_role:false, reset_code:true, book:true, hard_delete:false })
   console.log('Temporary pooled runtime permissions verified')
 
   step = 'synthetic authenticated API smoke'

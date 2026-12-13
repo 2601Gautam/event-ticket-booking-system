@@ -1,107 +1,23 @@
-import { minimumPasswordLength, newPasswordIssue, passwordChecks, tooShort } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Minus } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
-import { ErrorNotice, Field } from '../shared/ui'
+import { ErrorNotice } from '../shared/ui'
 import { useSession } from '../app/session'
 import ThemeSwitch from '../app/theme-switch'
+import { useCredentialFields } from './credential-fields'
+import PasswordRecovery from './password-recovery'
 import './auth.css'
 
-// Match the API's string length and UTF-8 byte limits without retaining passwords in state.
-function emailIssue(input: HTMLInputElement) {
-  const email = input.value.trim().toLowerCase()
-  if (!email) return 'Enter your email address.'
-  if (email.length > 254) return 'Use 254 characters or fewer.'
-  if (input.validity.typeMismatch || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(email))
-    return 'Use an email like name@example.com.'
-  return ''
-}
-
-function passwordIssue(value: string, register: boolean, email: string) {
-  if (!value) return 'Enter your password.'
-  if (register) return newPasswordIssue(value, email)
-  if (value.includes('\0')) return 'Remove the null character from your password.'
-  const remaining = minimumPasswordLength - value.length
-  if (remaining > 0) return `Add ${remaining} more character${remaining === 1 ? '' : 's'} to reach ${minimumPasswordLength}.`
-  if (new TextEncoder().encode(value).length > 256)
-    return 'Password is over the 256-byte limit. Shorten it or use fewer multibyte characters.'
-  return ''
-}
-
-function PasswordChecklist({ checks }: { checks: ReturnType<typeof passwordChecks> }) {
-  const rules = [
-    { label: `At least ${minimumPasswordLength} characters`, met: checks.remaining === 0 },
-    { label: 'One uppercase letter', met: checks.uppercase },
-    { label: 'One special character (!, @, #)', met: checks.special },
-  ]
-  const metCount = rules.filter((r) => r.met).length
-  return (
-    <>
-      <div className="password-meter" aria-hidden="true">
-        {rules.map((rule, index) => (
-          <span key={rule.label} className={index < metCount ? 'filled' : undefined} />
-        ))}
-      </div>
-      <ul id="password-rules" className="password-rules" aria-label="Password requirements">
-        {rules.map(({ label, met }) => {
-          const Icon = met ? Check : Minus
-          return (
-            <li key={label} className={met ? 'met' : undefined}>
-              <Icon size={15} strokeWidth={met ? 2.4 : 2} aria-hidden />
-              <span className="sr-only">{met ? 'Met: ' : 'Needed: '}</span>
-              {label}
-            </li>
-          )
-        })}
-      </ul>
-    </>
-  )
-}
-
-function Feedback({ id, issue, hint, success }: { id: string; issue?: string; hint: string; success: string }) {
-  const state = issue === undefined ? 'hint' : issue ? 'issue' : 'valid'
-  return (
-    <small id={id} className={'credential-feedback ' + state} aria-live="polite" aria-atomic="true">
-      <span>{issue === undefined ? hint : issue || success}</span>
-    </small>
-  )
-}
-
-export default function Auth({ register = false }: { register?: boolean }) {
+export default function Auth({ register = false, recover = false }: { register?: boolean; recover?: boolean }) {
   const { user, expired, signIn } = useSession()
   const location = useLocation()
   const navigate = useNavigate()
   const target = safeReturn(location.state?.from)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<unknown>(null)
-  const [show, setShow] = useState(false)
-  const [emailError, setEmailError] = useState<string>()
-  const [checks, setChecks] = useState(() => passwordChecks(''))
-  const [passwordError, setPasswordError] = useState<string>()
-
-  function validatePassword(input: HTMLInputElement) {
-    const address = input.form!.elements.namedItem('email') as HTMLInputElement
-    if (register) setChecks(passwordChecks(input.value))
-    const issue = passwordIssue(input.value, register, address.value)
-    input.setCustomValidity(issue)
-    setPasswordError(issue)
-    return !issue
-  }
-
-  function validateEmail(input: HTMLInputElement) {
-    const issue = emailIssue(input)
-    input.setCustomValidity(issue)
-    setEmailError(issue)
-    return !issue
-  }
-
-  function emailChanged(input: HTMLInputElement) {
-    validateEmail(input)
-    const secret = input.form!.elements.namedItem('password') as HTMLInputElement
-    if (register && secret.value) validatePassword(secret)
-  }
+  const { email, emailField, passwordField, validateEmail, validatePassword } = useCredentialFields(register, location.state?.email)
 
   if (user) return <Navigate to={target} replace />
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -165,90 +81,47 @@ export default function Auth({ register = false }: { register?: boolean }) {
           <ThemeSwitch />
         </div>
         <section className="account">
-          <h1>{register ? 'Create an account' : 'Sign in'}</h1>
-          <p className="intro">
-            {register ? 'Book shows and keep track of your tickets.' : 'Explore events and manage your tickets.'}
-          </p>
-          {expired && !register && (
-            <p role="status" className="notice">
-              <span>Your session expired. Sign in to continue.</span>
-            </p>
-          )}
-          {location.state?.registered && (
-            <p role="status" className="notice success">
-              <span>Account created. Sign in to continue.</span>
-            </p>
-          )}
-          <form className="form" noValidate onSubmit={submit} onChange={() => setError(null)}>
-            <div>
-              <Field label="Email">
-                <span className="account-input">
-                  <Mail aria-hidden size={17} />
-                  <input
-                    placeholder="you@example.com"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    defaultValue={location.state?.email}
-                    aria-describedby="email-help"
-                    aria-invalid={!!emailError}
-                    onChange={(event) => emailChanged(event.currentTarget)}
-                    onBlur={(event) => validateEmail(event.currentTarget)}
-                  />
-                </span>
-              </Field>
-              <Feedback id="email-help" issue={emailError} hint="" success="Valid email format" />
-            </div>
-            <div>
-              <div className="password-control">
-                <Field label="Password">
-                  <span className="account-input">
-                    <LockKeyhole aria-hidden size={17} />
-                    <input
-                      placeholder={register ? 'Choose a password' : 'Enter your password'}
-                      name="password"
-                      type={show ? 'text' : 'password'}
-                      required
-                      minLength={minimumPasswordLength}
-                      aria-describedby={register ? 'password-rules password-help' : 'password-help'}
-                      aria-invalid={!!passwordError}
-                      autoComplete={register ? 'new-password' : 'current-password'}
-                      onChange={(event) => validatePassword(event.currentTarget)}
-                      onBlur={(event) => validatePassword(event.currentTarget)}
-                    />
-                  </span>
-                </Field>
-                <button
-                  type="button"
-                  className="reveal"
-                  aria-label={show ? 'Hide password' : 'Show password'}
-                  aria-pressed={show}
-                  onClick={() => setShow(!show)}
-                >
-                  {show ? <EyeOff size={18} /> : <Eye size={18} />}
+          {recover ? <PasswordRecovery /> : (
+            <>
+              <h1>{register ? 'Create an account' : 'Sign in'}</h1>
+              <p className="intro">
+                {register ? 'Book shows and keep track of your tickets.' : 'Explore events and manage your tickets.'}
+              </p>
+              {expired && !register && !location.state?.reset && (
+                <p role="status" className="notice">
+                  <span>Your session expired. Sign in to continue.</span>
+                </p>
+              )}
+              {location.state?.reset && (
+                <p role="status" className="notice success">Password updated. Sign in with your new password.</p>
+              )}
+              {location.state?.registered && (
+                <p role="status" className="notice success">
+                  <span>Account created. Sign in to continue.</span>
+                </p>
+              )}
+              <form className="form" noValidate onSubmit={submit} onChange={() => setError(null)}>
+                {emailField}
+                {passwordField}
+                {!register && (
+                  <Link className="forgot-link" to="/forgot-password" state={{ email, from: target }}>
+                    Forgot password?
+                  </Link>
+                )}
+                {error != null && <ErrorNotice error={error} />}
+                <button className="button primary" disabled={pending}>
+                  <span>{pending ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</span>
+                  <ArrowRight size={17} aria-hidden />
                 </button>
-              </div>
-              {register && <PasswordChecklist checks={checks} />}
-              <Feedback
-                id="password-help"
-                issue={passwordError === tooShort ? undefined : passwordError}
-                hint=""
-                success="Password meets the requirements"
-              />
-            </div>
-            {error != null && <ErrorNotice error={error} />}
-            <button className="button primary" disabled={pending}>
-              <span>{pending ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</span>
-              <ArrowRight size={17} aria-hidden />
-            </button>
-          </form>
-          <p className="account-switch">
-            {register ? 'Already have an account?' : 'New to House List?'}{' '}
-            <Link to={register ? '/login' : '/register'} state={{ from: target }}>
-              {register ? 'Sign in' : 'Create an account'}
-            </Link>
-          </p>
+              </form>
+              <p className="account-switch">
+                {register ? 'Already have an account?' : 'New to House List?'}{' '}
+                <Link to={register ? '/login' : '/register'} state={{ from: target }}>
+                  {register ? 'Sign in' : 'Create an account'}
+                </Link>
+              </p>
+            </>
+          )}
         </section>
       </div>
     </div>

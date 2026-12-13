@@ -1,3 +1,25 @@
+# Hosted release and local experiments
+
+```mermaid
+flowchart LR
+  Git[GitHub main] --> CI[Actions regression checks]
+  CI -->|after checks pass| API[Render Free / one Express worker]
+  Git -->|Git integration| UI[Vercel / React]
+  UI -->|browser HTTPS and exact CORS| API
+  API -->|TLS / up to four connections| Pool[Neon transaction pooler]
+  Pool --> DB[(Neon PostgreSQL)]
+  Operator[Release operator] -->|direct migration role| DB
+  API -. optional HTTPS mail .-> Mail[Brevo]
+  subgraph Local scaling lab only
+    Driver[Load driver] --> Nginx
+    Nginx --> Workers[Express replicas]
+    Workers --> LocalDB[(Disposable PostgreSQL)]
+    Workers --> Redis[Local shared rate counters]
+  end
+```
+
+The [hosted configuration](DEPLOYMENT.md#hosted-single-worker-checklist) keeps provider validation at startup. Application services and transactions are unchanged. The single process uses memory counters. Staging-only Upstash experiments remain opt-in. A restart loses counters but leaves sessions verifiable with the same signing key and database session version. The local scaling results do not establish hosted capacity.
+
 # Phase 1 architecture
 
 ## Findings from the original implementation

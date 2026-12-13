@@ -5,7 +5,8 @@ import { Router } from 'express'
 import type { CookieOptions, Request, RequestHandler } from 'express'
 import { HttpError } from './http-error.ts'
 import type { Authentication } from '../auth/authentication.ts'
-import { credentials } from '../auth/authentication.ts'
+import type { passwordRecovery } from '../auth/password-recovery.ts'
+import { credentials, normalizedEmail } from '../auth/authentication.ts'
 import { currentActor, requireAuthentication } from './authorize.ts'
 import { body, noQuery } from './validation.ts'
 
@@ -28,7 +29,8 @@ function browserToken(request: Request, name: string) {
 
 export type ReserveAccount = (email: string) => Promise<{retry: number; release: () => Promise<void>}>
 
-export function authRoutes(authentication: Authentication, secureDeployment = false, reserve?: ReserveAccount) {
+export function authRoutes(authentication: Authentication, secureDeployment = false, reserve?: ReserveAccount,
+  recovery?: ReturnType<typeof passwordRecovery>) {
   const router = Router({ caseSensitive: true, strict: true })
   router.use((request, response, next) => {
     response.set('Cache-Control', 'no-store')
@@ -51,6 +53,18 @@ export function authRoutes(authentication: Authentication, secureDeployment = fa
     body(request, [])
     const { name, options } = sessionCookie(request, secureDeployment)
     response.clearCookie(name, options).status(204).end()
+  })
+  router.post('/forgot-password', async (request, response) => {
+    const input = body(request, ['email'])
+    if (!recovery) throw new HttpError(503, 'RESET_UNAVAILABLE', 'Password recovery is temporarily unavailable.')
+    await recovery.request(normalizedEmail(input.email))
+    response.status(202).json({ data: { message: 'If this account is eligible, a code will arrive by email.' } })
+  })
+  router.post('/reset-password', async (request, response) => {
+    const input = body(request, ['email', 'code', 'password'])
+    if (!recovery) throw new HttpError(503, 'RESET_UNAVAILABLE', 'Password recovery is temporarily unavailable.')
+    await recovery.change(credentials(input.email, input.password), input.code)
+    response.status(204).end()
   })
   router.post('/register', async (request, response) => {
     const input = body(request, ['email', 'password'])

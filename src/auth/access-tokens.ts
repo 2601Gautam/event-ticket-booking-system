@@ -15,9 +15,9 @@ export function accessTokens(key: Uint8Array, clock = Date.now): AccessTokens {
     return imported
   }
   return {
-    async issue(id) {
+    async issue(id, version = 0) {
       const now = Math.floor(clock() / 1000)
-      const accessToken = await new SignJWT({})
+      const accessToken = await new SignJWT(version ? { ver: version } : {})
         .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
         .setSubject(id).setIssuer(issuer).setAudience(audience)
         .setIssuedAt(now).setExpirationTime(now + ttl).sign(await signingKey())
@@ -32,7 +32,9 @@ export function accessTokens(key: Uint8Array, clock = Date.now): AccessTokens {
         })
         if (!payload.sub || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(payload.sub)) throw new Error()
         if (typeof payload.exp !== 'number') throw new Error()
-        return { id: payload.sub, expiresIn: (payload.exp * 1000 - now) / 1000 }
+        const version = payload.ver ?? 0
+        if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 0) throw new Error()
+        return { id: payload.sub, ...(version ? { version } : {}), expiresIn: (payload.exp * 1000 - now) / 1000 }
       } catch {
         throw new EngineError('UNAUTHENTICATED', 'Authentication required')
       }

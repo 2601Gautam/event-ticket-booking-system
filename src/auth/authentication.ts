@@ -1,4 +1,5 @@
 import { minimumPasswordLength, newPasswordIssue } from './new-password.ts'
+import { notify, type AccountMail } from './account-mail.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 
@@ -9,8 +10,8 @@ export type Login = Readonly<{ accessToken: string; tokenType: 'Bearer'; expires
 
 export interface Accounts {
   register(id: string, email: string, hash: string): Promise<Account>
-  credentials(email: string): Promise<(Account & { passwordHash: string | null }) | undefined>
-  actor(id: string): Promise<Account | undefined>
+  credentials(email: string): Promise<(Account & { passwordHash: string | null; version: number }) | undefined>
+  actor(id: string, version: number): Promise<Account | undefined>
 }
 
 export interface Passwords {
@@ -20,14 +21,21 @@ export interface Passwords {
 }
 
 export interface AccessTokens {
-  issue(id: string): Promise<Login>
-  verify(value: string): Promise<{ id: string; expiresIn: number }>
+  issue(id: string, version?: number): Promise<Login>
+  verify(value: string): Promise<{ id: string; expiresIn: number; version?: number }>
+}
+
+export function normalizedEmail(email: unknown) {
+  const normalized = typeof email === 'string' ? email.trim().toLowerCase() : ''
+  if (normalized.length > 254 || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(normalized)) {
+    throw new EngineError('INVALID_INPUT', 'Invalid email or password')
+  }
+  return normalized
 }
 
 export function credentials(email: unknown, password: unknown): Credentials {
-  const normalized = typeof email === 'string' ? email.trim().toLowerCase() : ''
-  if (normalized.length > 254 || !/^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/u.test(normalized) ||
-      typeof password !== 'string' || password.length < minimumPasswordLength || Buffer.byteLength(password) > 256 || password.includes('\0')) {
+  const normalized = normalizedEmail(email)
+  if (typeof password !== 'string' || password.length < minimumPasswordLength || Buffer.byteLength(password) > 256 || password.includes('\0')) {
     throw new EngineError('INVALID_INPUT', 'Invalid email or password')
   }
   return { email: normalized, password }
@@ -43,7 +51,12 @@ export class Authentication {
   private readonly passwords: Passwords
   private readonly tokens: AccessTokens
 
-  constructor(accounts: Accounts, passwords: Passwords, tokens: AccessTokens) {
+  private readonly mail?: AccountMail
+  private readonly clock: () => number
+
+  constructor(accounts: Accounts, passwords: Passwords, tokens: AccessTokens, mail?: AccountMail, clock = Date.now) {
+    this.mail = mail
+    this.clock = clock
     this.accounts = accounts
     this.passwords = passwords
     this.tokens = tokens
@@ -51,7 +64,9 @@ export class Authentication {
 
   async register(input: Credentials): Promise<Account> {
     requireNewPassword(input)
-    return this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
+    const account = await this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
+    notify(this.mail, input.email, { kind: 'welcome' })
+    return account
   }
 
   async login(input: Credentials): Promise<Login> {
@@ -63,7 +78,9 @@ export class Authentication {
     if (!await this.passwords.verify(account.passwordHash, input.password)) {
       throw new EngineError('INVALID_CREDENTIALS', 'Invalid email or password')
     }
-    return this.tokens.issue(account.id)
+    const session = await this.tokens.issue(account.id, account.version)
+    notify(this.mail, input.email, { kind: 'login', at: this.clock() })
+    return session
   }
 
   async authenticate(token: string): Promise<Account> {
@@ -71,8 +88,8 @@ export class Authentication {
   }
 
   async session(token: string): Promise<{ actor: Account; expiresIn: number }> {
-    const { id, expiresIn } = await this.tokens.verify(token)
-    const actor = await this.accounts.actor(id)
+    const { id, expiresIn, version = 0 } = await this.tokens.verify(token)
+    const actor = await this.accounts.actor(id, version)
     if (!actor) throw new EngineError('UNAUTHENTICATED', 'Authentication required')
     return { actor, expiresIn }
   }

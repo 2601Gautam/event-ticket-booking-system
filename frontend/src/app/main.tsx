@@ -35,7 +35,7 @@ function Layout() {
     }
   }
   const location = useLocation()
-  const accountPage = !user && /^\/(login|register)\/?$/i.test(location.pathname)
+  const accountPage = !user && /^\/(login|register|forgot-password)\/?$/i.test(location.pathname)
   useEffect(() => {
     window.scrollTo(0, 0)
     document.getElementById('main')?.focus()
@@ -125,6 +125,7 @@ createRoot(document.getElementById('root')!).render(
             <Route element={<Layout />}>
               <Route index element={<Navigate replace to="/events" />} />
               <Route path="/login" element={<Auth key="login" />} />
+              <Route path="/forgot-password" element={<Auth key="recovery" recover />} />
               <Route path="/register" element={<Auth key="register" register />} />
               <Route element={<Protect />}>
                 <Route path="/events" element={<Events />} />

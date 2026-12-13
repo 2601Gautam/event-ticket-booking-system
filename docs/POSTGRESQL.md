@@ -79,6 +79,17 @@ GRANT SELECT ON public.users TO ticket_runtime;
 GRANT INSERT (id, email, password_hash) ON public.users TO ticket_runtime;
 ```
 
+### Account recovery upgrade
+
+Before starting the updated API, run `npm run db:migrate` using the direct migration role. Migration `20261213000100_password_recovery` adds a session version, a binary HMAC digest, the most recent request time and an attempt count. Existing accounts start at version zero. Apply this grant as the operator, replacing the example role with the actual pooled API role.
+
+```sql
+GRANT UPDATE (password_hash, session_version, reset_digest, reset_sent_at, reset_attempts)
+ON public.users TO ticket_runtime;
+```
+
+Verify column access using `has_column_privilege`. The API role must still lack UPDATE on email, role and id. Before enabling recovery across replicas, update every API process and share the same signing key within the environment. Older versions ignore session revocation. If reverting to an older API after a reset, rotate the signing key across replicas before accepting traffic and leave the additive migration in place.
+
 Keep table-level INSERT and UPDATE on users, role mutation, and schema creation with the operator role. Public registration omits the role column and uses the database default. Provision administrators separately with the operator command in [the API guide](API.md). Verify effective privileges for the runtime role before starting an authenticated deployment.
 
 [Phase 6 index and query-plan review](phases/6/PHASE6-REVIEW.md). The checkpoint uses the current Prisma migrations. Local fixtures require loopback PostgreSQL. The Neon probe validates that staging and production endpoint pairs are distinct.

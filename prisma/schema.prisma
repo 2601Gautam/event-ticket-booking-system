@@ -8,6 +8,10 @@ model User {
   role      String    @default("USER")
   passwordHash String? @map("password_hash")
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  sessionVersion Int       @default(0) @map("session_version")
+  resetDigest    Bytes?    @map("reset_digest")
+  resetSentAt    DateTime? @map("reset_sent_at") @db.Timestamptz(3)
+  resetAttempts  Int       @default(0) @map("reset_attempts") @db.SmallInt
   bookings  Booking[]
 
   @@map("users")

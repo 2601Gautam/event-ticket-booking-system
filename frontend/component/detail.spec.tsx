@@ -41,7 +41,7 @@ it.each(['granted','denied','unavailable','failed','off'])('handles booking aler
   expect(permission).not.toHaveBeenCalled()
   if(mode!=='off') fireEvent.click(toggle)
   fireEvent.click(screen.getByRole('button',{name:'Book tickets'}))
-  if(mode==='failed') await screen.findByText('Booking status unknown')
+  if(mode==='failed') await screen.findByText('Booking failed')
   else await screen.findByText('Booking confirmed')
   expect(sent).toHaveBeenCalledTimes(mode==='granted'?1:0)
   expect(call.mock.calls.filter(([path])=>path.endsWith('/book'))).toHaveLength(1)

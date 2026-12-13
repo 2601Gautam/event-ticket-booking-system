@@ -23,7 +23,7 @@ const profiles={
   mobile:{width:390,height:844,rtt:150,kbps:1600,cpu:4,dpr:2},
 }
 const channel=process.env.PLAYWRIGHT_CHANNEL||'chromium'
-const password='Browser fixture only'
+const password='Browser fixture only!'
 const port=19338
 let api,server,browser
 async function req(path,data,token){

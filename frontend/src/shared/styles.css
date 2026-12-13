@@ -242,3 +242,14 @@ dialog::backdrop { background:#201e1ba6; }
 .credential-feedback.valid { color:var(--color-good); }
 .credential-feedback.issue { color:#aa3224; }
 .account input[aria-invalid="true"] { border-color:var(--color-ember); }
+
+.password-rules {
+  display:grid;
+  gap:5px;
+  margin:12px 0 8px;
+  color:var(--color-muted);
+  font-size:.85rem;
+}
+.password-rules li { display:flex; align-items:center; gap:8px; }
+.password-rules svg { flex:none; }
+.password-rules .met { color:var(--color-good); }

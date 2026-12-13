@@ -292,7 +292,7 @@ try {
   let token, secureBase
   if (phase3) {
     const key = randomBytes(32)
-    const hash = await passwords.hash('Disposable benchmark passphrase')
+    const hash = await passwords.hash('Disposable benchmark passphrase!')
     await pool.query("UPDATE users SET role='ADMIN', password_hash=$2 WHERE id=$1", [owner, hash])
     token = (await accessTokens(key, clock).issue(owner)).accessToken
     secureServer = createAuthenticatedApi(pool, { signingKey: key, clock }).listen(0, '127.0.0.1')

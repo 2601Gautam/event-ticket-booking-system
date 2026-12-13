@@ -1,4 +1,12 @@
-export const minimumNewPasswordLength = 15
+export const minimumPasswordLength = 8
+
+export function passwordChecks(value: string) {
+  return {
+    remaining: Math.max(0, minimumPasswordLength - Array.from(value.trim()).length),
+    uppercase: /\p{Lu}/u.test(value),
+    special: /[\p{P}\p{S}]/u.test(value),
+  }
+}
 
 const predictable = [
   'password', 'p@ssword', 'p@ssw0rd', 'passw0rd', 'letmein', 'iloveyou', 'welcome',
@@ -12,9 +20,12 @@ export function newPasswordIssue(value: string, email: string): string {
   if (new TextEncoder().encode(value).length > 256)
     return 'Password is over the 256-byte limit. Shorten it or use fewer multibyte characters.'
   if (value.includes('\0')) return 'Remove the null character from your password.'
-  const remaining = minimumNewPasswordLength - Array.from(value.trim()).length
+  const { remaining, uppercase, special } = passwordChecks(value)
   if (remaining > 0)
-    return `Add ${remaining} more character${remaining === 1 ? '' : 's'} to reach 15. Outer spaces don’t count.`
+    return `Add ${remaining} more character${remaining === 1 ? '' : 's'} to reach ${minimumPasswordLength}. Outer spaces don’t count.`
+
+  if (!uppercase) return 'Add an uppercase letter.'
+  if (!special) return 'Add a special character, such as !, @ or #.'
 
   const candidate = value.trim().normalize('NFKC').toLowerCase()
   const address = email.trim().toLowerCase()

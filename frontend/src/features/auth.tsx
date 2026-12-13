@@ -1,7 +1,7 @@
-import { minimumNewPasswordLength, newPasswordIssue } from '../../../src/auth/new-password'
+import { minimumPasswordLength, newPasswordIssue, passwordChecks } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link,Navigate,useLocation,useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, EyeOff, CircleCheck, CircleAlert } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Circle, CircleCheck, CircleAlert } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
 import { ErrorNotice, Field } from '../shared/ui'
@@ -21,11 +21,28 @@ function passwordIssue(value:string,register:boolean,email:string) {
   if(!value) return 'Enter your password.'
   if(register) return newPasswordIssue(value,email)
   if(value.includes('\0')) return 'Remove the null character from your password.'
-  const remaining=12-value.length
-  if(remaining>0) return `Add ${remaining} more character${remaining===1?'':'s'} to reach 12.`
+  const remaining=minimumPasswordLength-value.length
+  if(remaining>0) return `Add ${remaining} more character${remaining===1?'':'s'} to reach ${minimumPasswordLength}.`
   if(new TextEncoder().encode(value).length>256)
     return 'Password is over the 256-byte limit. Shorten it or use fewer multibyte characters.'
   return ''
+}
+
+function PasswordChecklist({checks}:{checks:ReturnType<typeof passwordChecks>}) {
+  const rules = [
+    {label:`At least ${minimumPasswordLength} characters`, met:checks.remaining===0},
+    {label:'One uppercase letter', met:checks.uppercase},
+    {label:'One special character (!, @, #)', met:checks.special},
+  ]
+  return <ul id="password-rules" className="password-rules" aria-label="Password requirements">
+    {rules.map(({label,met})=>{
+      const Icon=met?CircleCheck:Circle
+      return <li key={label} className={met?'met':undefined}>
+        <Icon size={16} aria-hidden/>
+        <span className="sr-only">{met?'Met: ':'Needed: '}</span>{label}
+      </li>
+    })}
+  </ul>
 }
 
 function Feedback({id,issue,hint,success}:{id:string;issue?:string;hint:string;success:string}) {
@@ -46,10 +63,12 @@ export default function Auth({register=false}:{register?:boolean}) {
   const [error,setError]=useState<unknown>(null)
   const [show,setShow]=useState(false)
   const [emailError,setEmailError]=useState<string>()
+  const [checks,setChecks]=useState(()=>passwordChecks(''))
   const [passwordError,setPasswordError]=useState<string>()
 
   function validatePassword(input:HTMLInputElement) {
     const address=input.form!.elements.namedItem('email') as HTMLInputElement
+    if(register) setChecks(passwordChecks(input.value))
     const issue=passwordIssue(input.value,register,address.value)
     input.setCustomValidity(issue)
     setPasswordError(issue)
@@ -116,15 +135,16 @@ export default function Auth({register=false}:{register?:boolean}) {
         <div>
           <div className="password-control">
             <Field label="Password">
-              <input name="password" type={show?'text':'password'} required minLength={register?minimumNewPasswordLength:12}
-                aria-describedby="password-help" aria-invalid={!!passwordError}
+              <input name="password" type={show?'text':'password'} required minLength={minimumPasswordLength}
+                aria-describedby={register?'password-rules password-help':'password-help'} aria-invalid={!!passwordError}
                 autoComplete={register?'new-password':'current-password'}
                 onChange={event=>validatePassword(event.currentTarget)} onBlur={event=>validatePassword(event.currentTarget)}/>
             </Field>
             <button type="button" className="reveal" aria-label={show?'Hide password':'Show password'}
               aria-pressed={show} onClick={()=>setShow(!show)}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button>
           </div>
-          <Feedback id="password-help" issue={passwordError} hint={register?'Use 15 or more characters, up to 256 bytes. Try several unrelated words.':'At least 12 characters, up to 256 bytes.'}
+          {register&&<PasswordChecklist checks={checks}/>}
+          <Feedback id="password-help" issue={passwordError} hint={register?'Avoid common phrases and your email address.':`At least ${minimumPasswordLength} characters, up to 256 bytes.`}
             success="Password meets the requirements"/>
         </div>
         {error!=null&&<ErrorNotice error={error}/>}

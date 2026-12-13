@@ -53,7 +53,7 @@ async function start(replicas,strategy) {
   await pause(400)
 }
 const run=randomUUID()
-const account={email:run+'@example.test',password:randomUUID()}
+const account={email:run+'@example.test',password:randomUUID()+"A!"}
 const eventId=randomUUID()
 const path='/api/events/'+eventId
 const reserve=path+'/book'
@@ -128,7 +128,7 @@ async function reliability(cookie) {
   save({kind:'correctness',replays:16,uniquePurchases:1,cancellations:12,restorations:1,
     attempts:100,sold:10,rejected:90,inventory:reconcile(10,10)})
   const authInstances=new Set()
-  const login={...account,password:randomUUID()}
+  const login={...account,password:randomUUID()+"A!"}
   for(let i=0;i<6;i++) {
     const reply=await expect('/api/auth/login',login,i===5?429:401,{Connection:'close','X-Forwarded-For':'192.0.2.'+(i+1)})
     if(i===5) assert.ok(reply.retry>0)

@@ -145,7 +145,7 @@ flowchart LR
     Services --> Rules[Domain ownership and inventory rules]
 ```
 
-[Phase 4 concurrency analysis](PHASE4-CONCURRENCY.md) records the multi-instance baseline, lock ordering and pool-sizing decision.
+[Phase 4 concurrency analysis](phases/4/PHASE4-CONCURRENCY.md) records the multi-instance baseline, lock ordering and pool-sizing decision.
 
 ## Phase 4 concurrency across API processes
 
@@ -161,7 +161,7 @@ flowchart LR
     Row --> Tx[Inventory and booking committed together]
 ```
 
-Independent API processes contend on PostgreSQL event rows. All inventory mutations lock the event first. Cancellation then locks and revalidates the booking before restoring seats. The transaction adapter releases its client after commit or rollback and discards broken connections. Database-deadlock victims surface as a sanitized temporary error without automatic replay. [Engineering review and decision record](PHASE4-REVIEW.md)
+Independent API processes contend on PostgreSQL event rows. All inventory mutations lock the event first. Cancellation then locks and revalidates the booking before restoring seats. The transaction adapter releases its client after commit or rollback and discards broken connections. Database-deadlock victims surface as a sanitized temporary error without automatic replay. [Engineering review and decision record](phases/4/PHASE4-REVIEW.md)
 
 ## Decision record — browser state and booking authority
 
@@ -171,11 +171,11 @@ The common sign-in path loads with the shell. Attendee discovery, detail, bookin
 
 ## Phase 6 decision record
 
-Retain the existing repository query and transaction boundaries at the measured checkpoint. Evaluate a literal-substring indexing candidate using equivalent plans, timings and write costs before adding a migration. [Evidence and trade-offs](PHASE6-REVIEW.md)
+Retain the existing repository query and transaction boundaries at the measured checkpoint. Evaluate a literal-substring indexing candidate using equivalent plans, timings and write costs before adding a migration. [Evidence and trade-offs](phases/6/PHASE6-REVIEW.md)
 
 ## Phase 7 decision record
 
-PostgreSQL remains the inventory authority for all API instances. The dependency flow below is the deployed architecture. [Caching decision](PHASE7-REVIEW.md)
+PostgreSQL remains the inventory authority for all API instances. The dependency flow below is the deployed architecture. [Caching decision](phases/7/PHASE7-REVIEW.md)
 
 ```mermaid
 flowchart LR
@@ -187,7 +187,7 @@ flowchart LR
 
 ## Managed catalog cache experiment
 
-Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](phases/7/PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](phases/7/PHASE7-UPSTASH-EXPERIMENT.md)
 
 ## Phase 8 replica boundary
 
@@ -200,7 +200,7 @@ flowchart LR
   Bridge --> Redis[(Redis)]
 ```
 
-The server composition root owns health, admission, proxy trust, shared counter injection and drain. Application services own booking replay under the existing event lock. The booking primary key is the durable receipt. The domain has no dependency on the gateway or Redis. See the [decisions and limitations](PHASE8-SCALING.md).
+The server composition root owns health, admission, proxy trust, shared counter injection and drain. Application services own booking replay under the existing event lock. The booking primary key is the durable receipt. The domain has no dependency on the gateway or Redis. See the [decisions and limitations](phases/8/PHASE8-SCALING.md).
 
 ### Purchase and replay across replicas
 
@@ -224,4 +224,4 @@ sequenceDiagram
   A-->>B: Return receipt or error through gateway
 ```
 
-Every worker follows the same sequence. A transport replay can reach a different worker. The event lock serializes the lookup and the write. Authentication counters stay outside the booking path. [Phase 8 ADRs, boundaries and failure review](PHASE8-REVIEW.md)
+Every worker follows the same sequence. A transport replay can reach a different worker. The event lock serializes the lookup and the write. Authentication counters stay outside the booking path. [Phase 8 ADRs, boundaries and failure review](phases/8/PHASE8-REVIEW.md)

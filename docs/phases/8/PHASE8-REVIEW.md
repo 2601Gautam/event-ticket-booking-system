@@ -6,12 +6,12 @@
 
 | Requirement | Implementation and checks |
 |---|---|
-| Persistent, protected REST API | Express and TypeScript with the existing Prisma migrations and PostgreSQL driver. [Route contracts](API.md) include register and login, protected upcoming events, combined search, create, update, delete, add seats, purchase, owner history and cancellation. |
-| Authentication and roles | Argon2id, signed expiring JWTs, current database role on protected requests and owner checks independent of role. [Security tests](tests/postgres/security-api.test.mjs) and [authorization tests](tests/postgres/authorization.test.mjs) run with real local PostgreSQL. Browser restoration uses the signed cookie without extending expiry. |
+| Persistent, protected REST API | Express and TypeScript with the existing Prisma migrations and PostgreSQL driver. [Route contracts](../../API.md) include register and login, protected upcoming events, combined search, create, update, delete, add seats, purchase, owner history and cancellation. |
+| Authentication and roles | Argon2id, signed expiring JWTs, current database role on protected requests and owner checks independent of role. [Security tests](../../../tests/postgres/security-api.test.mjs) and [authorization tests](../../../tests/postgres/authorization.test.mjs) run with real local PostgreSQL. Browser restoration uses the signed cookie without extending expiry. |
 | Event integrity | Unique IDs and canonical codes on creation and edit, validated metadata, date, price and inventory. Archive preserves history and rejects deletion with outstanding confirmed bookings. |
 | Ticket purchase | Positive whole quantities, upcoming event and current availability under a PostgreSQL row lock. Price and total use safe integer minor units. The stored record includes the actor, event, timestamp, quantity, total and status. Database failures roll back both writes. |
-| Cancellation | Only the owner can cancel a confirmed booking before the start. The service locks the event before the booking, rechecks status, restores inventory once and retains the original record. [Transactional tests](tests/postgres/transactional-bookings.test.mjs). |
-| React SPA | React, TypeScript and Tailwind with authenticated discovery and filters, ticket selection, disabled sold-out/started controls, history, cancellation and role-gated admin forms. [Browser flows](frontend/tests/flows.spec.ts) include responsive layouts, image handling and seat management. |
+| Cancellation | Only the owner can cancel a confirmed booking before the start. The service locks the event before the booking, rechecks status, restores inventory once and retains the original record. [Transactional tests](../../../tests/postgres/transactional-bookings.test.mjs). |
+| React SPA | React, TypeScript and Tailwind with authenticated discovery and filters, ticket selection, disabled sold-out/started controls, history, cancellation and role-gated admin forms. [Browser flows](../../../frontend/tests/flows.spec.ts) include responsive layouts, image handling and seat management. |
 | Delivery | README, application screenshots, setup, original conversation records, test logs, prior reports, comparison tables and ADRs are tracked. The repository is private. Use the Git bundle submission route unless public visibility is separately authorized. |
 
 The review found that the UI prevented double clicks but omitted the new transport replay key. A Playwright interception sent one browser request twice and initially failed on the absent header. The client now generates a UUID per purchase submission. The test verifies both response IDs, the single deduction and the final booking list after dropping the client response. Do not retry with a fresh key after uncertainty. A separate manual submission creates a distinct intent. No general exactly-once guarantee exists for unkeyed purchases or repeated seat additions.
@@ -51,6 +51,6 @@ The old per-process pool of ten could allow 80 connections at eight workers. A l
 
 ## Release controls
 
-[Deployment checklist](DEPLOYMENT.md) · [Final test report](qa/phase8-final/README.md) · [Architecture](ARCHITECTURE.md)
+[Deployment checklist](../../DEPLOYMENT.md) · [Final test report](../../../qa/phase8-final/README.md) · [Architecture](../../ARCHITECTURE.md)
 
 All incoming commits have Codex co-authorship. All Phase 8 commits preserve two empty lines before the trailer. The inherited artwork commit `79b270d` has one. No history was rewritten. Keep the PR open pending explicit owner approval. After approval, use a merge commit, verify both parents against the reviewed head and main, fast-forward local main, then check both tag namespaces for a collision before creating an annotated `v0.8.0`. Never move an existing tag.

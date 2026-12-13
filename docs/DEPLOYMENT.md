@@ -13,7 +13,7 @@ Only the local paths were exercised in Phase 8. The multi-worker lab is not a de
 
 ## Run locally
 
-For the normal app, follow [README](README.md#run-the-backend-locally). For a separate load-balanced API, install Docker Compose and Node 24. From the repository root in PowerShell, run the following in a fresh shell.
+For the normal app, follow [README](../README.md#run-the-backend-locally). For a separate load-balanced API, install Docker Compose and Node 24. From the repository root in PowerShell, run the following in a fresh shell.
 
 ```powershell
 node infra/scale/setup.mjs
@@ -26,7 +26,7 @@ npm --prefix frontend ci
 npm --prefix frontend run dev
 ```
 
-Setup refuses to overwrite previously generated credentials. Skip setup when the ignored lab file already exists. Leave VITE_API_URL empty for the Vite proxy. Use a fresh browser session and synthetic records. The lab is empty at startup and has no default administrator. Use the [benchmark instructions](benchmarks/scale8/README.md) only with a fresh lab and no manual traffic. Teardown destroys lab data.
+Setup refuses to overwrite previously generated credentials. Skip setup when the ignored lab file already exists. Leave VITE_API_URL empty for the Vite proxy. Use a fresh browser session and synthetic records. The lab is empty at startup and has no default administrator. Use the [benchmark instructions](../benchmarks/scale8/README.md) only with a fresh lab and no manual traffic. Teardown destroys lab data.
 
 ```powershell
 docker compose --env-file infra/scale/.env.local -f infra/scale/compose.yaml down
@@ -42,8 +42,8 @@ docker compose --env-file infra/scale/.env.local -f infra/scale/compose.yaml dow
 
 ## Capacity changes and rollback
 
-Size the pool for all simultaneous processes, including rolling replacements. Configure both REPLICA_COUNT and PG_TOTAL_BUDGET, then omit PG_POOL_MAX or keep it at or below the integer share. The lab uses 16 total. Do not copy that allowance to Neon without measuring actual headroom. See [staging guards](STAGING.md) and the [shared-counter isolation requirements](PHASE8-SCALING.md#free-service-boundary).
+Size the pool for all simultaneous processes, including rolling replacements. Configure both REPLICA_COUNT and PG_TOTAL_BUDGET, then omit PG_POOL_MAX or keep it at or below the integer share. The lab uses 16 total. Do not copy that allowance to Neon without measuring actual headroom. See [staging guards](STAGING.md) and the [shared-counter isolation requirements](phases/8/PHASE8-SCALING.md#free-service-boundary).
 
 Drain a retiring worker before removing it. Verify readiness and instance IDs after restart. Preserve a purchase key across transport retries and inspect history if its outcome is unknown. Never replay a write automatically at the gateway. If reverting, redeploy the previous compatible API and frontend together and return to one worker before disabling shared limits. Check existing image columns and migration history before rollback. The scaling code adds no database migration. Keep durable booking history and never roll back by clearing inventory.
 
-[Optional EC2 staging](infra/ec2/README.md) requires verified cost coverage and separate approval. The host deployment is disabled and unverified.
+[Optional EC2 staging](../infra/ec2/README.md) requires verified cost coverage and separate approval. The host deployment is disabled and unverified.

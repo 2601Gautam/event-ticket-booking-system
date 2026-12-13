@@ -55,4 +55,4 @@ node benchmarks/phase4-pool.mjs phase4-pool-rerun.json
 
 Use `node --env-file=.env benchmarks/phase4-neon.mjs phase4-neon-rerun.json` only with the existing staging and production endpoint configuration. Only the validated staging endpoints receive queries.
 
-See [baseline tests](PHASE4-BASELINE-TESTS.txt), [final regression report](PHASE4-TEST-REPORT.txt), [local raw results](phase4-pool-baseline.json) and [staging raw observations](phase4-neon-observation.json).
+See [baseline tests](../../../qa/phase4/PHASE4-BASELINE-TESTS.txt), [final regression report](../../../qa/phase4/PHASE4-TEST-REPORT.txt), [local raw results](../../../benchmarks/results/phase4/phase4-pool-baseline.json) and [staging raw observations](../../../benchmarks/results/phase4/phase4-neon-observation.json).

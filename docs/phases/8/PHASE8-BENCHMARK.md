@@ -1,6 +1,6 @@
 # Phase 8 • Horizontal scaling under load
 
-[Reproduce the campaign](benchmarks/scale8/README.md) · [Raw trials](benchmarks/scale8/raw) · [All workload and gate results](benchmarks/scale8/comparison.csv) · [Worker-level measurements](benchmarks/scale8/workers.csv)
+[Reproduce the campaign](../../../benchmarks/scale8/README.md) · [Raw trials](../../../benchmarks/scale8/raw) · [All workload and gate results](../../../benchmarks/scale8/comparison.csv) · [Worker-level measurements](../../../benchmarks/scale8/workers.csv)
 
 **Recommendation.** Retain round robin, the aggregate connection budget, shared login counters and PostgreSQL locking. With additional CPU available, four replicas are a reasonable starting point for another test. Restricting the whole API to two CPUs favors the simpler single worker for throughput. A redundant deployment may still be valuable for availability.
 
@@ -35,13 +35,13 @@ The following are medians of three trials at ten VUs, with 50% reads and 50% key
 
 **Growing resources.** Each worker received one CPU and 384 MiB. More resources improved short-trial throughput overall, with a dip at four workers. Measured aggregate API CPU rose from 1.01 to 3.82 cores and memory from 60 to 431 MiB. These gains include added hardware. Doubling worker count does not double database capacity.
 
-![Throughput, tails, efficiency and resource use](benchmarks/scale8/scaling.svg)
+![Throughput, tails, efficiency and resource use](../../../benchmarks/scale8/scaling.svg)
 
 **Routing.** Round robin was the control. Under the fixed budget, least connections gave 355, 453 and 301 requests/s with 2, 4 and 8 workers respectively. At eight it reduced p95 from 141 to 85 ms. At two it increased p95 from 56 to 62 ms. Jain's fairness index for final responses at ten VUs was 1.000 for round robin, and 0.998, 0.990 and 0.982 for least connections. There is no general case for changing the default. The experiment ran in a fixed sequence on shared hardware.
 
-The [first fixed two-worker recording](benchmarks/scale8/raw/run-fixed-2.jsonl) sent every short-trial response to one worker. Docker health alone was insufficient. The [replacement](benchmarks/scale8/raw/repeat-fixed-2.jsonl) requires three consecutive discovery batches matching the exact running container IDs and starts a fresh gateway. The replacement is used throughout. The raw pilot with unenrolled accounts and the corrected instrumentation check are also retained and excluded.
+The [first fixed two-worker recording](../../../benchmarks/scale8/raw/run-fixed-2.jsonl) sent every short-trial response to one worker. Docker health alone was insufficient. The [replacement](../../../benchmarks/scale8/raw/repeat-fixed-2.jsonl) requires three consecutive discovery batches matching the exact running container IDs and starts a fresh gateway. The replacement is used throughout. The raw pilot with unenrolled accounts and the corrected instrumentation check are also retained and excluded.
 
-![Load and threshold crossings](benchmarks/scale8/limits.svg)
+![Load and threshold crossings](../../../benchmarks/scale8/limits.svg)
 
 ## Bottlenecks by workload
 
@@ -58,23 +58,23 @@ Four workers shared two CPUs for the dedicated workloads. At ten clients the obs
 
 The event row is the serialization point. At ten clients, p95 for lock-taking SQL went from 2.34 ms distributed to 82.31 ms on one event. The longest directly observed pending lock in the hot workload at this level was at least 69.79 ms. Additional workers cannot parallelize the same inventory row. The protected transaction and lock order were retained. The read-heavy path also pays for authorization, the catalog query and larger serialized results. This campaign does not isolate their individual contributions.
 
-The 250-request flash sold ten seats and returned 240 expected rejections. It stopped at 561 ms p95. A 100-client duplicate trial submitted 300 requests for 30 intended purchases and produced 30 bookings. Concurrent cancellation trials used distinct, pre-seeded owner receipts and competing purchases on the same event. The earlier [duplicate cancellation test](benchmarks/phase8-verified.jsonl) remains separate.
+The 250-request flash sold ten seats and returned 240 expected rejections. It stopped at 561 ms p95. A 100-client duplicate trial submitted 300 requests for 30 intended purchases and produced 30 bookings. Concurrent cancellation trials used distinct, pre-seeded owner receipts and competing purchases on the same event. The earlier [duplicate cancellation test](../../../benchmarks/results/phase8/phase8-verified.jsonl) remains separate.
 
 ## Sustained traffic and overload
 
 Ten-client sets used three 10-second windows where the gates allowed. The four- and eight-worker growing configurations qualified for 15-second tests at 50 and 100 clients. The maximum passing median in the initial sustained series was **1,118 requests/s** on four workers at ten clients, with 13.4 ms p95. At 100 clients, eight workers completed three gated trials at a median **986 requests/s**, 493 new purchases/s, 142 ms p95 and 172 ms p99. Four workers at that level failed the first sustained trial. At 50 clients both passed, at 909 and 962 requests/s. Short trials and ten-to-fifteen second windows cannot establish production capacity or long-term stability.
 
-![Sustained trials passing every gate](benchmarks/scale8/sustained.svg)
+![Sustained trials passing every gate](../../../benchmarks/scale8/sustained.svg)
 
 The pool acquisition p95 on four workers rose from 0.047 ms at ten sustained clients to 44.6 ms at 50 and 109.9 ms at 100. At 100 the same aggregate budget split across eight workers recorded 9.95 ms. Queueing is highly sensitive to how long requests occupy each worker and how peers receive traffic. The sample does not justify spending more database connections.
 
 ### Respecting overload responses
 
-On four workers at 100 clients, the [original sustained test](benchmarks/scale8/raw/run-validation-4.jsonl) completed 1,228 responses/s but only **478 successful responses/s**. In its first 15-second trial, 11,182 requests returned 502 and 200 returned SERVICE_BUSY. All workers reached 60 waiting checkouts. The original GET policy let Nginx retry a 503 and count it against peer health. With a single failure sufficient for temporary exclusion, this can amplify pressure across peers. See the [Nginx retry semantics](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream).
+On four workers at 100 clients, the [original sustained test](../../../benchmarks/scale8/raw/run-validation-4.jsonl) completed 1,228 responses/s but only **478 successful responses/s**. In its first 15-second trial, 11,182 requests returned 502 and 200 returned SERVICE_BUSY. All workers reached 60 waiting checkouts. The original GET policy let Nginx retry a 503 and count it against peer health. With a single failure sufficient for temporary exclusion, this can amplify pressure across peers. See the [Nginx retry semantics](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream).
 
-An isolated [two-worker regression check](benchmarks/scale8/edge-check.mjs) measured two upstream calls for one busy GET. Removing only http_503 from the retry list reduced that to one and preserved Retry-After. Bounded failover for transport failures, 502 and 504 remains. Mutation retries remain off. A shared database outage can therefore surface immediately to a caller.
+An isolated [two-worker regression check](../../../benchmarks/scale8/edge-check.mjs) measured two upstream calls for one busy GET. Removing only http_503 from the retry list reduced that to one and preserved Retry-After. Bounded failover for transport failures, 502 and 504 remains. Mutation retries remain off. A shared database outage can therefore surface immediately to a caller.
 
-The [repeat](benchmarks/scale8/raw/after-validation-4.jsonl) used the same four workers, one CPU and 384 MiB each, a 16-connection budget, identical seed, schedule and 15-second windows on a fresh lab database.
+The [repeat](../../../benchmarks/scale8/raw/after-validation-4.jsonl) used the same four workers, one CPU and 384 MiB each, a 16-connection budget, identical seed, schedule and 15-second windows on a fresh lab database.
 
 | Clients | Policy | Runs | Median successful requests/s | Median p95 / p99 ms | Unexpected |
 |---:|---|---:|---:|---:|---:|
@@ -85,11 +85,11 @@ The [repeat](benchmarks/scale8/raw/after-validation-4.jsonl) used the same four 
 
 All 63 revised failures were explicit overload responses. No 502 occurred. The revised set at 100 clients passed all gates with a median 1,116 total responses/s, 557 unique purchases/s and 0.126% aggregate unexpected responses. This is the highest passing median in the 15-second validation series. The original 10-second screen at ten clients was slightly higher. At 50 clients, observed throughput rose 15.4% and p95 fell 45.6%. Neither run there had overload responses, so those changes illustrate background variability. Only the reduction in upstream work on an explicit 503 was isolated experimentally. Different database churn, scheduling and unequal repetitions prevent attributing the full 100-client difference to the policy.
 
-![Original and revised overload policy](benchmarks/scale8/backpressure.svg)
+![Original and revised overload policy](../../../benchmarks/scale8/backpressure.svg)
 
 ## Failure injection and recovery
 
-[Failure records](benchmarks/scale8/raw/recovery.jsonl) used four workers sharing two CPUs. An event-specific disposable PostgreSQL trigger paused the insert after the seat update. The controller identified the worker through the database, signaled that container and replayed the keyed request on a peer. Recovery is measured to the first observed success after release or after the restart command completed. Restart time is shown separately. Probe cadence, Docker, passive failure detection and DNS affect these observations.
+[Failure records](../../../benchmarks/scale8/raw/recovery.jsonl) used four workers sharing two CPUs. An event-specific disposable PostgreSQL trigger paused the insert after the seat update. The controller identified the worker through the database, signaled that container and replayed the keyed request on a peer. Recovery is measured to the first observed success after release or after the restart command completed. Restart time is shown separately. Probe cadence, Docker, passive failure detection and DNS affect these observations.
 
 | Fault | Outcome | Restart command | Observed recovery |
 |---|---|---:|---:|
@@ -101,7 +101,7 @@ All 63 revised failures were explicit overload responses. No 502 occurred. The r
 
 The stalls held an exclusive table lock in the disposable database. In the exhaustion case all four workers occupied their four slots and each recorded nine queued checkouts at peak. Checkout p95 reached 2,239 ms. The lock timeout fired before the checkout deadline. No failed purchase left a seat deduction. The Redis outage preserved the underlying counters. Loss of the Redis data itself would reset them. Failure injections are single observations.
 
-![Recovery and shared authentication latency](benchmarks/scale8/reliability.svg)
+![Recovery and shared authentication latency](../../../benchmarks/scale8/reliability.svg)
 
 ### Rate limits
 
@@ -109,9 +109,9 @@ Three bursts each sent 20 valid logins with distinct synthetic accounts and vary
 
 Each 20-request login burst issued 30 EVAL and ten ZREM commands. Each 20-request limited burst issued 20 EVAL. The raw INFO deltas also include operations inside Lua. Those command counts are local observations. They do not predict managed billing. Login p95 ranged from 508 to 1,063 ms, above the balanced workload target. The security test held load constant. It verified enforcement and does not certify authentication capacity.
 
-A separate [loopback guard comparison](benchmarks/scale8/raw/overhead.jsonl) interleaved 12 rejections per mode per trial across three trials. Median trial p50 increased from 1.82 ms in process to 5.42 ms with shared counters. The latter includes the HTTP bridge and Redis. Keep shared counters for multi-worker security even though they add latency.
+A separate [loopback guard comparison](../../../benchmarks/scale8/raw/overhead.jsonl) interleaved 12 rejections per mode per trial across three trials. Median trial p50 increased from 1.82 ms in process to 5.42 ms with shared counters. The latter includes the HTTP bridge and Redis. Keep shared counters for multi-worker security even though they add latency.
 
-![Memory and Redis rejection latency](benchmarks/scale8/counter.svg)
+![Memory and Redis rejection latency](../../../benchmarks/scale8/counter.svg)
 
 ## Measurement limits
 
@@ -121,4 +121,4 @@ The client uses nearest-rank percentiles. Summary tables use medians of trial st
 
 ## Regression evidence
 
-The [Node test log](qa/phase8-scale/backend.txt) records 108 passing tests and two explicitly skipped hosted Upstash checks. The run includes local PostgreSQL, security, transaction, replica and concurrency tests. [Vitest](qa/phase8-scale/vitest.txt) passed ten component tests and [Playwright](qa/phase8-scale/browser.txt) passed fourteen browser tests. TypeScript and the production frontend build passed. The browser suite uses the separate disposable local API fixture. The Nginx-specific integration check is separate and runs the actual template against two isolated HTTP fixtures.
+The [Node test log](../../../qa/phase8-scale/backend.txt) records 108 passing tests and two explicitly skipped hosted Upstash checks. The run includes local PostgreSQL, security, transaction, replica and concurrency tests. [Vitest](../../../qa/phase8-scale/vitest.txt) passed ten component tests and [Playwright](../../../qa/phase8-scale/browser.txt) passed fourteen browser tests. TypeScript and the production frontend build passed. The browser suite uses the separate disposable local API fixture. The Nginx-specific integration check is separate and runs the actual template against two isolated HTTP fixtures.

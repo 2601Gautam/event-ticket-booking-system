@@ -6,7 +6,7 @@ All 106 local regression tests passed, including security, migration, transactio
 
 ## Measured bottlenecks
 
-At 10,000 events, combined search examined all 10,000 rows and took 3.201 ms in the captured query plan. Authenticated list and search consumed two SQL calls per request. Mixed throughput increased from 543.75 to 551.63 requests/s between 50 and 100 virtual users, while mean trial p95 increased from 123.38 to 224.45 ms. The 192 original trials recorded zero unexpected errors and inventory discrepancies. The benchmark uses repeated fixed list and search parameters and cannot estimate cross-user cache reuse. [Baseline tables](PHASE7-BENCHMARK.md) · [Query plans and raw results](benchmarks/phase6-original.json)
+At 10,000 events, combined search examined all 10,000 rows and took 3.201 ms in the captured query plan. Authenticated list and search consumed two SQL calls per request. Mixed throughput increased from 543.75 to 551.63 requests/s between 50 and 100 virtual users, while mean trial p95 increased from 123.38 to 224.45 ms. The 192 original trials recorded zero unexpected errors and inventory discrepancies. The benchmark uses repeated fixed list and search parameters and cannot estimate cross-user cache reuse. [Baseline tables](PHASE7-BENCHMARK.md) · [Query plans and raw results](../../../benchmarks/results/phase6/phase6-original.json)
 
 ## Caching and deployment decision
 

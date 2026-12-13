@@ -31,4 +31,4 @@ The JWT key regression initially failed to load because of a duplicate import. I
 
 ## Review checkpoint
 
-The fail-closed factory regression verifies that the runtime app rejects missing security dependencies. The separate historical benchmark fixture does not participate in runtime composition. The [test](PHASE3-TEST-REPORT.md), [coverage](PHASE3-COVERAGE.md), and [staging](STAGING.md) reports record release verification.
+The fail-closed factory regression verifies that the runtime app rejects missing security dependencies. The separate historical benchmark fixture does not participate in runtime composition. The [test](PHASE3-TEST-REPORT.md), [coverage](PHASE3-COVERAGE.md), and [staging](../../STAGING.md) reports record release verification.

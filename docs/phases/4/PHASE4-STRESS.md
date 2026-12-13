@@ -2,7 +2,7 @@
 
 ## Method
 
-The Phase 3 campaign and the Phase 4 native PostgreSQL pre-optimization runs are preserved. This campaign uses the same booking transaction implementation and the existing deadlock-to-503 mapping. It does not compare workloads with different arrival patterns or inventory as if they measured a code improvement. [Phase 3 results](PHASE3-PERFORMANCE.md) · [Phase 4 pre-optimization report](PHASE4-CONCURRENCY.md)
+The Phase 3 campaign and the Phase 4 native PostgreSQL pre-optimization runs are preserved. This campaign uses the same booking transaction implementation and the existing deadlock-to-503 mapping. It does not compare workloads with different arrival patterns or inventory as if they measured a code improvement. [Phase 3 results](../3/PHASE3-PERFORMANCE.md) · [Phase 4 pre-optimization report](PHASE4-CONCURRENCY.md)
 
 Node 24.16.0 ran on Windows on a Ryzen 7 5800HS with 16 logical CPUs and 15.4 GiB RAM. The local benchmark used Docker PostgreSQL 18.3, limited to six CPU cores and 4 GiB, with temporary storage. PostgreSQL reported 100 connections and 128 MB shared buffers. The dedicated database received the existing Prisma migrations and was removed at the end. API processes and the load driver used the same host. JWTs were generated before timing.
 
@@ -34,7 +34,7 @@ node --env-file=.env benchmarks/phase4-stress.mjs phase4-stress-staging-rerun.js
 python benchmarks/report-phase4-stress.py phase4-stress-local-rerun.json phase4-stress-staging-rerun.json benchmarks/figures
 ```
 
-Run the staging command only with the existing separately configured Neon staging endpoint pair. The Python report script requires Matplotlib. To run the regression suite, set `PG_TEST_ADMIN_URL` to the dedicated loopback test administration URL from the [PostgreSQL setup](POSTGRESQL.md), then run `node --test --test-concurrency=4` and `npm run typecheck`. The campaign passed all **81 tests**, with zero failures and skips. [Regression execution report](PHASE4-STRESS-REGRESSION.txt)
+Run the staging command only with the existing separately configured Neon staging endpoint pair. The Python report script requires Matplotlib. To run the regression suite, set `PG_TEST_ADMIN_URL` to the dedicated loopback test administration URL from the [PostgreSQL setup](../../POSTGRESQL.md), then run `node --test --test-concurrency=4` and `npm run typecheck`. The campaign passed all **81 tests**, with zero failures and skips. [Regression execution report](../../../qa/phase4/PHASE4-STRESS-REGRESSION.txt)
 
 ## Capacity observed on local Docker
 
@@ -51,7 +51,7 @@ Table values are means of trial metrics. At least one hot 100-VU trial exceeded 
 
 The 250-VU sustained run reached 240 queued checkouts. Across its trials the API averaged about 103% of one CPU core and peaked near 215 MiB RSS. Database CPU averaged about 91% of one core and cgroup memory readings reached 290 MiB. Acquisition p95 was 203.5 ms and transaction p95 was 23.5 ms. The brief 100-VU two-process mixed comparison measured 1,055.8 requests/s and p95 188.3 ms using 20 connections across two processes. The corresponding single-process ramp averaged 789.5 requests/s and p95 144.2 ms. Both produced matching inventory. This comparison changes process count and total connection budget together. The two-process 100-user flash sale confirmed 10 bookings and rejected 90 for inventory in each trial.
 
-![Load progression graphs](benchmarks/figures/phase4-load.png)
+![Load progression graphs](../../../benchmarks/figures/phase4-load.png)
 
 ## Pool sizing and transaction choices
 
@@ -63,7 +63,7 @@ Keep the default 10 connections per process. Five connections traded away distri
 
 The regressions exercised actual deadlock and timeout handling. The load runs did not observe natural deadlocks or timeout signals, so they do not estimate retry cost. No automatic retries, new locking strategies or runtime optimizations were added. The measured contention and the Phase 4 correctness baseline support preserving the event-row lock and the event-before-booking acquisition order. With no implementation change, a before/after optimization graph would imply a comparison that was never run. The pool graph compares actual configurations under the same workload instead.
 
-![Pool sizing graphs](benchmarks/figures/phase4-pool.png)
+![Pool sizing graphs](../../../benchmarks/figures/phase4-pool.png)
 
 | Pool | Workload | Requests/s | HTTP p95 (ms) | Checkout p95 (ms) | Transaction p95 (ms) | Peak queued |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -84,7 +84,7 @@ The 30-connection mixed result was 9.6% higher in this three-trial sweep. HTTP p
 
 ## Local reconciliation
 
-Across 123 measured trials and 146,459 HTTP requests, the benchmark recorded 82,625 successful bookings, 16,737 successful cancellations and 2,850 expected stock rejections. All trials had zero unexpected errors, acquisition failures, inventory discrepancies, oversold seats, deadlocks, duplicate booking response IDs and duplicate successful cancellation effects. Booking and cancellation totals were checked against database rows after each measured workload. [Raw local trial data](phase4-stress-local.json)
+Across 123 measured trials and 146,459 HTTP requests, the benchmark recorded 82,625 successful bookings, 16,737 successful cancellations and 2,850 expected stock rejections. All trials had zero unexpected errors, acquisition failures, inventory discrepancies, oversold seats, deadlocks, duplicate booking response IDs and duplicate successful cancellation effects. Booking and cancellation totals were checked against database rows after each measured workload. [Raw local trial data](../../../benchmarks/results/phase4/phase4-stress-local.json)
 
 ## Neon staging
 
@@ -97,6 +97,6 @@ The second attempt verified the temporary pooled role on a fresh connection with
 | 1 | 121.6 | 2.9 | 17.2 | 766.8 | 17.2 | 766.8 |
 | 5 | 408.0 | 7.3 | 17.8 | 1,187.7 | 18.7 | 1,346.4 |
 
-These are matched request quotas and operation schedules from the same Windows client, with the local runs using Docker and the cloud runs using the Neon transaction pooler. The figures reflect round trips and possible connection setup in addition to database work. At five VUs, pooled application checkout p95 was about 0.1 ms, while transaction p95 over the cloud connection was 1,243.8 ms. The campaign cannot isolate the different cloud latency components or establish maximum cloud capacity. [Raw staging trial data](phase4-stress-staging.json)
+These are matched request quotas and operation schedules from the same Windows client, with the local runs using Docker and the cloud runs using the Neon transaction pooler. The figures reflect round trips and possible connection setup in addition to database work. At five VUs, pooled application checkout p95 was about 0.1 ms, while transaction p95 over the cloud connection was 1,243.8 ms. The campaign cannot isolate the different cloud latency components or establish maximum cloud capacity. [Raw staging trial data](../../../benchmarks/results/phase4/phase4-stress-staging.json)
 
-![Matched local and staging results](benchmarks/figures/phase4-local-staging.png)
+![Matched local and staging results](../../../benchmarks/figures/phase4-local-staging.png)

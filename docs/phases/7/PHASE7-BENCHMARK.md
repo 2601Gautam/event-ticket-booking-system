@@ -24,4 +24,4 @@ Source commit: cacbf67178f909da3a9794ddbbf72b70fa9a7401
 
 ## Fresh regression verification
 
-All 106 tests passed on isolated local PostgreSQL, including 83 backend tests, 3 frontend formatting tests, 10 component tests and 10 production-browser tests. Backend type checking and frontend production build passed. The last-seat and competing-cancellation browser tests passed. [Backend](qa/phase7/backend.txt) · [Browser](qa/phase7/browser.txt) · [Component](qa/phase7/component.txt) · [Formatting](qa/phase7/unit.txt)
+All 106 tests passed on isolated local PostgreSQL, including 83 backend tests, 3 frontend formatting tests, 10 component tests and 10 production-browser tests. Backend type checking and frontend production build passed. The last-seat and competing-cancellation browser tests passed. [Backend](../../../qa/phase7/backend.txt) · [Browser](../../../qa/phase7/browser.txt) · [Component](../../../qa/phase7/component.txt) · [Formatting](../../../qa/phase7/unit.txt)

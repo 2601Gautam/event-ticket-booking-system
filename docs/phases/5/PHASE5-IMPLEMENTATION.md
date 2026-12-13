@@ -7,7 +7,7 @@
 3. Run `npm --prefix frontend run dev` and open the Vite URL printed in the terminal. The development proxy forwards same-origin API requests to loopback port 3000 by default.
 4. Register for attendee access. Provision a separate administrator through the documented backend operator command.
 
-The React package contains route composition and in-memory session management in `src/app`, feature modules in `src/features`, and reusable controls, formatting and HTTP error handling in `src/shared`. TanStack Query handles cancellable reads, paged collections and post-mutation invalidation. React Router loads each feature on demand. Tailwind and shared CSS tokens implement the warm paper, charcoal and vermilion palette. Local Instrument Serif and Inter assets come from Fontsource under their bundled licenses. The decorative image is delivered in two WebP sizes. See [asset provenance](frontend/ASSETS.md).
+The React package contains route composition and in-memory session management in `src/app`, feature modules in `src/features`, and reusable controls, formatting and HTTP error handling in `src/shared`. TanStack Query handles cancellable reads, paged collections and post-mutation invalidation. React Router loads each feature on demand. Tailwind and shared CSS tokens implement the warm paper, charcoal and vermilion palette. Local Instrument Serif and Inter assets come from Fontsource under their bundled licenses. The decorative image is delivered in two WebP sizes. See [asset provenance](../../../frontend/ASSETS.md).
 
 ## Contract and security decisions
 
@@ -39,4 +39,4 @@ Event artwork uses an optional public HTTPS image link in the admin form. Apply 
 
 Image file uploads require the event_image_file migration in addition to the earlier image_url migration. Uploaded images are bounded JPEG bytes stored in PostgreSQL. Apply the migrations on the intended staging or production branch before starting the updated API. No external media service is required.
 
-The optional staging catalog cache is documented in [the managed experiment](PHASE7-UPSTASH-EXPERIMENT.md).
+The optional staging catalog cache is documented in [the managed experiment](../7/PHASE7-UPSTASH-EXPERIMENT.md).

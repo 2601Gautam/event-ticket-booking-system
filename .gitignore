@@ -18,3 +18,4 @@ Thumbs.db
 frontend/dist-qa-profile/
 frontend/test-results/
 frontend/playwright-report/
+benchmarks/generated/

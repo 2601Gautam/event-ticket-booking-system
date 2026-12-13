@@ -4,8 +4,8 @@ The original and indexed engines each completed 189 measured runs and 699,300 ti
 
 ## Reproduction
 
-- Original engine and benchmark commit `0dcaed1669eba6444236091378c5a12343e0db07`. [Raw baseline](benchmark-baseline.json)
-- Indexed engine commit `0284266e761b33d2373b9f89386c9d38d4ffeace`. [Raw indexed results](benchmark-indexed.json)
+- Original engine and benchmark commit `0dcaed1669eba6444236091378c5a12343e0db07`. [Raw baseline](../benchmarks/results/phase1/benchmark-baseline.json)
+- Indexed engine commit `0284266e761b33d2373b9f89386c9d38d4ffeace`. [Raw indexed results](../benchmarks/results/phase1/benchmark-indexed.json)
 - Both runs started from clean working trees on December 11, 2026. Windows 10.0.26300 x64, AMD Ryzen 7 5800HS, 16 logical CPUs, 16539348992 bytes RAM (15.4 GiB), Node v24.16.0, V8 13.6.233.17-node.49.
 - From the repository root at the relevant commit, run `node --expose-gc benchmark.mjs benchmark-output.json`. The harness exits with an error if a measured run has an unexpected operation failure or fails its inventory check.
 - The full matrix pairs each of 100, 1,000 and 10,000 initial events with each of 100, 1,000 and 10,000 sequential operations for all seven workloads. Each workload at each catalog size has a 100-operation warm-up and three fresh measured runs per operation count. Catalog setup, history preload, explicit GC and correctness checks are outside the timed loop. Seed 20261211 controls event selection. UUID values are generated normally and do not control selection.
@@ -68,7 +68,7 @@ Use Docker PostgreSQL and disposable databases for the primary Phase 2 compariso
 
 Later, use an isolated Neon project or benchmark branch with synthetic data and credentials that cannot access production. Report repeatable warm queries, connection checkout and fresh connection latency separately for pooled and direct endpoints. Record region, client location, compute configuration and time-to-first-query after verified compute suspension where applicable. Store cloud results separately and label network and cold-start measurements explicitly. No Neon measurements have been collected.
 
-The measured local PostgreSQL campaign is available in the [Phase 2 performance report](PHASE2-PERFORMANCE.md). Cloud measurements remain separate.
+The measured local PostgreSQL campaign is available in the [Phase 2 performance report](phases/2/PHASE2-PERFORMANCE.md). Cloud measurements remain separate.
 
 ## Phase 2 review rerun
 
@@ -76,7 +76,7 @@ The Docker wrapper reproduced all 258 trials and 28,800 operations on the same P
 
 ## Phase 3 authentication and HTTP
 
-The Phase 3 Docker baseline measured 192 protected and control trials totaling 25,200 requests with zero unexpected failures or inventory discrepancies. At 50 VUs, the same-campaign control measured 371.2 ops/s and 171.5 ms p95. Authenticated traffic measured 297.5 ops/s and 203.6 ms p95. The successful authenticated path adds a current-role database read. The later JWT-only optimization reduced single-user mean verification from 0.141 ms to 0.105 ms. Read-only staging pooled timing is reported separately from both Docker campaigns. [Phase 3 results and reproduction](PHASE3-PERFORMANCE.md)
+The Phase 3 Docker baseline measured 192 protected and control trials totaling 25,200 requests with zero unexpected failures or inventory discrepancies. At 50 VUs, the same-campaign control measured 371.2 ops/s and 171.5 ms p95. Authenticated traffic measured 297.5 ops/s and 203.6 ms p95. The successful authenticated path adds a current-role database read. The later JWT-only optimization reduced single-user mean verification from 0.141 ms to 0.105 ms. Read-only staging pooled timing is reported separately from both Docker campaigns. [Phase 3 results and reproduction](phases/3/PHASE3-PERFORMANCE.md)
 
 ## Release benchmark reproduction
 
@@ -84,34 +84,34 @@ The Docker rerun reproduced 192 protected and control trials and 25,200 requests
 
 ## Phase 4 concurrent workloads
 
-The Docker campaign measured 123 trials and 146,459 requests with zero unexpected failures and zero inventory discrepancies. Single-process mixed traffic sustained 787.7 requests/s at 250 VUs within the documented thresholds. The 10-connection default remains in place. Higher connection counts at 100 VUs sometimes improved distributed throughput, but lengthened hot-event transactions and increased the backend connection budget. The limited Neon staging campaign stopped after a five-VU trial exceeded its p95 threshold. [Phase 4 methods, graphs and results](PHASE4-STRESS.md)
+The Docker campaign measured 123 trials and 146,459 requests with zero unexpected failures and zero inventory discrepancies. Single-process mixed traffic sustained 787.7 requests/s at 250 VUs within the documented thresholds. The 10-connection default remains in place. Higher connection counts at 100 VUs sometimes improved distributed throughput, but lengthened hot-event transactions and increased the backend connection budget. The limited Neon staging campaign stopped after a five-VU trial exceeded its p95 threshold. [Phase 4 methods, graphs and results](phases/4/PHASE4-STRESS.md)
 
-[Phase 5 browser baseline, release comparison and workload definitions](PHASE5-RELEASE.md). The browser measurements add rendering and network simulation to the earlier backend-only evidence.
+[Phase 5 browser baseline, release comparison and workload definitions](phases/5/PHASE5-RELEASE.md). The browser measurements add rendering and network simulation to the earlier backend-only evidence.
 
-[Phase 6 original baseline checkpoint](PHASE6-BASELINE.md)
+[Phase 6 original baseline checkpoint](phases/6/PHASE6-BASELINE.md)
 
-[Phase 6 engineering review](PHASE6-REVIEW.md)
+[Phase 6 engineering review](phases/6/PHASE6-REVIEW.md)
 
-[Phase 7 caching decision and no-cache reference](PHASE7-CACHE-DECISION.md)
+[Phase 7 caching decision and no-cache reference](phases/7/PHASE7-CACHE-DECISION.md)
 
-[Phase 7 benchmark readiness and preserved no-cache results](PHASE7-BENCHMARK.md)
+[Phase 7 benchmark readiness and preserved no-cache results](phases/7/PHASE7-BENCHMARK.md)
 
-[Phase 7 engineering review and scaling implications](PHASE7-REVIEW.md)
+[Phase 7 engineering review and scaling implications](phases/7/PHASE7-REVIEW.md)
 
-[Managed Upstash experiment and correctness evidence](PHASE7-UPSTASH-EXPERIMENT.md)
+[Managed Upstash experiment and correctness evidence](phases/7/PHASE7-UPSTASH-EXPERIMENT.md)
 
 ## Managed catalog cache experiment
 
-Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](PHASE7-UPSTASH-EXPERIMENT.md)
+Keep Redis disabled by default. On the 32-event staging fixture, repeated filtered reads halved SQL and improved p95 by 62.6%. Diverse searches saved no SQL and lost 43.3% throughput. Authentication still reads PostgreSQL on every request. Inventory checks and mutations stay inside PostgreSQL transactions. [Measurements](phases/7/PHASE7-MANAGED-RESULTS.md) · [Adapter and consistency model](phases/7/PHASE7-UPSTASH-EXPERIMENT.md)
 
 ## Phase 8 local replica experiment
 
-With sixteen concurrent clients and a sixteen-connection aggregate budget, median throughput ranged from 541 requests/s on one replica to 888 on four with least connections. Eight with least connections yielded 770 requests/s. These short runs do not establish sustained capacity. [Trial ranges, tail latency, separate native smoke comparison and limitations](PHASE8-SCALING.md)
+With sixteen concurrent clients and a sixteen-connection aggregate budget, median throughput ranged from 541 requests/s on one replica to 888 on four with least connections. Eight with least connections yielded 770 requests/s. These short runs do not establish sustained capacity. [Trial ranges, tail latency, separate native smoke comparison and limitations](phases/8/PHASE8-SCALING.md)
 
 ## Phase 8 controlled budget comparison
 
-At ten clients in short balanced trials, splitting two CPUs across four workers gave 566 versus 559 requests/s on one, while p95 increased from 26 to 59 ms. Eight workers with one CPU each gave 906 requests/s compared with 377 on one CPU. The latter comparison includes seven additional CPU allowances. The original 100-client sustained test failed on four replicas and passed on eight at 986 requests/s. After removing retries on explicit 503s, four workers passed three 15-second windows at 100 clients with 1,115 successful responses/s and 63 overload responses in 50,052 requests. See the [full report](PHASE8-BENCHMARK.md) for the retry policy check, measured failures, resource costs, stop criteria and local-only scope. The earlier Phase 8 pilot used different inputs and remains separate.
+At ten clients in short balanced trials, splitting two CPUs across four workers gave 566 versus 559 requests/s on one, while p95 increased from 26 to 59 ms. Eight workers with one CPU each gave 906 requests/s compared with 377 on one CPU. The latter comparison includes seven additional CPU allowances. The original 100-client sustained test failed on four replicas and passed on eight at 986 requests/s. After removing retries on explicit 503s, four workers passed three 15-second windows at 100 clients with 1,115 successful responses/s and 63 overload responses in 50,052 requests. See the [full report](phases/8/PHASE8-BENCHMARK.md) for the retry policy check, measured failures, resource costs, stop criteria and local-only scope. The earlier Phase 8 pilot used different inputs and remains separate.
 
-The [Phase 8 release review](PHASE8-REVIEW.md) confirms that the former 1,228 responses/s failure at 100 clients included only 478 successes/s. Report successful responses separately from rejection and failure counts. The controlled benchmarks already used keyed purchases. The frontend now supplies the same header. These measurements remain local API results and do not measure browser or hosted latency.
+The [Phase 8 release review](phases/8/PHASE8-REVIEW.md) confirms that the former 1,228 responses/s failure at 100 clients included only 478 successes/s. Report successful responses separately from rejection and failure counts. The controlled benchmarks already used keyed purchases. The frontend now supplies the same header. These measurements remain local API results and do not measure browser or hosted latency.
 
-EC2 one-worker and two-worker trials remain pending verified eligibility, explicit approval and a verified deployment. [Protocol and stop conditions](infra/ec2/README.md).
+EC2 one-worker and two-worker trials remain pending verified eligibility, explicit approval and a verified deployment. [Protocol and stop conditions](../infra/ec2/README.md).

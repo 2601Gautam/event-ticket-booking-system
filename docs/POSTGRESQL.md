@@ -81,6 +81,6 @@ GRANT INSERT (id, email, password_hash) ON public.users TO ticket_runtime;
 
 Keep table-level INSERT and UPDATE on users, role mutation, and schema creation with the operator role. Public registration omits the role column and uses the database default. Provision administrators separately with the operator command in [the API guide](API.md). Verify effective privileges for the runtime role before starting an authenticated deployment.
 
-[Phase 6 index and query-plan review](PHASE6-REVIEW.md). The checkpoint uses the current Prisma migrations. Local fixtures require loopback PostgreSQL. The Neon probe validates that staging and production endpoint pairs are distinct.
+[Phase 6 index and query-plan review](phases/6/PHASE6-REVIEW.md). The checkpoint uses the current Prisma migrations. Local fixtures require loopback PostgreSQL. The Neon probe validates that staging and production endpoint pairs are distinct.
 
-Phase 7 retains the PostgreSQL runtime and migration setup. The caching decision adds no Redis environment variables or Upstash deployment steps. Keep the existing separation between Neon staging and production. [Phase 7 review](PHASE7-REVIEW.md)
+Phase 7 retains the PostgreSQL runtime and migration setup. The caching decision adds no Redis environment variables or Upstash deployment steps. Keep the existing separation between Neon staging and production. [Phase 7 review](phases/7/PHASE7-REVIEW.md)

@@ -50,12 +50,12 @@ Run from the repository root.
     ℹ ----------------------------------------------------------------
     ℹ end of coverage report
 
-[Phase 5 production browser, component and backend test reports](PHASE5-RELEASE.md)
+[Phase 5 production browser, component and backend test reports](../5/PHASE5-RELEASE.md)
 
-[Phase 6 regression verification](PHASE6-REVIEW.md)
+[Phase 6 regression verification](../6/PHASE6-REVIEW.md)
 
-[Phase 7 regression results](PHASE7-BENCHMARK.md#fresh-regression-verification)
+[Phase 7 regression results](../7/PHASE7-BENCHMARK.md#fresh-regression-verification)
 
 ## Phase 8
 
-[Final verification and first-run exceptions](qa/phase8-final/README.md) · [Performance and fault injection](PHASE8-BENCHMARK.md)
+[Final verification and first-run exceptions](../../../qa/phase8-final/README.md) · [Performance and fault injection](../8/PHASE8-BENCHMARK.md)

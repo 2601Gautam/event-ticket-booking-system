@@ -31,3 +31,10 @@ test('manual deployment requires a pinned release and host approval',()=>{
   assert.match(script,/rollback/)
   assert.doesNotMatch(script,/aws ec2 run-instances|--privileged/)
 })
+test('recurring EC2 probes allow Neon to idle while releases verify readiness',()=>{
+  const compose=file('infra/ec2/compose.yaml')
+  assert.ok(compose.includes('3000/livez'))
+  assert.ok(!compose.includes('3000/readyz'))
+  const release=file('infra/ec2/release.sh')
+  assert.ok(release.includes("['livez','readyz']"))
+})

@@ -1,0 +1,64 @@
+name: ticket-stage
+x-service: &bounded
+  restart: unless-stopped
+  logging:
+    driver: local
+    options:
+      max-size: "8m"
+      max-file: "3"
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 100
+services:
+  api:
+    <<: *bounded
+    logging:
+      driver: journald
+      options: {tag: ticket-api}
+    image: ticket-api:${RELEASE:?}
+    pull_policy: never
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    stop_grace_period: 35s
+    cpus: 0.65
+    mem_limit: 320m
+    environment:
+      APP_ENV: staging
+      INTERNAL_CONTAINER: "true"
+      CORS_ORIGINS: ${WEB_ORIGIN:?}
+      JWT_SIGNING_KEY: ${STAGE_KEY:?}
+      DATABASE_URL: ${STAGING_DATABASE_URL:?}
+      STAGING_DATABASE_URL: ${STAGING_DATABASE_URL:?}
+      PG_CONNECTION_MODE: transaction-pooler
+      PG_TOTAL_BUDGET: "6"
+      TRUSTED_PROXY_IP: 172.30.81.2
+      REPLICA_COUNT: ${WORKERS:?}
+      AUTH_LIMIT_MODE: ${LIMIT_MODE:?}
+      EVENT_CACHE_ENABLED: "false"
+      STAGING_UPSTASH_REDIS_REST_URL: ${STAGING_UPSTASH_REDIS_REST_URL:-}
+      STAGING_UPSTASH_REDIS_REST_TOKEN: ${STAGING_UPSTASH_REDIS_REST_TOKEN:-}
+    deploy:
+      replicas: ${WORKERS:?}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 7s
+      retries: 3
+  gateway:
+    <<: *bounded
+    image: nginx:stable-alpine
+    pull_policy: never
+    cpus: 0.25
+    mem_limit: 128m
+    ports: ["443:443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      api: {condition: service_healthy}
+    networks:
+      default: {ipv4_address: 172.30.81.2}
+networks:
+  default:
+    ipam:
+      config: [{subnet: 172.30.81.0/24, ip_range: 172.30.81.128/25}]

@@ -20,7 +20,7 @@ test('edge denies non-customer operations and preserves overload responses',()=>
   assert.match(config,/ssl_certificate_key/)
 })
 test('manual deployment requires a pinned release and host approval',()=>{
-  const workflow=file('.github/workflows/ec2.yml')
+  const workflow=file('infra/ec2/ec2.yml.disabled')
   assert.match(workflow,/workflow_dispatch:/)
   assert.doesNotMatch(workflow,/pull_request|push:|uses:|secrets\./)
   assert.match(workflow,/StrictHostKeyChecking=yes/)

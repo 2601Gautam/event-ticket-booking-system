@@ -1,6 +1,18 @@
-# EC2 staging runbook · blocked before provisioning
+# EC2 staging runbook · SSH verified, deployment blocked by memory
 
-No EC2 host, DNS changes, certificate, IAM role, GitHub runner, remote deployment or cloud benchmark was created. The installed AWS CLI default profile selected Mumbai. On 13 December 2026 GetAccountPlanState and GetFreeTierUsage returned UnrecognizedClientException and DescribeInstanceTypes returned AuthFailure. Plan, status, eligible products, balances and expiry remain unknown. The local release script does not create AWS resources or verify a billing balance.
+## 13 December 2026 · Existing Mumbai host
+
+The operator's AWS console showed a Free plan with 79 days remaining and USD 174.99 in credits at capture. The CLI rejected the configured credentials, so live balances, individual service allowances and the exact expiry remain unverified. The operator created the t3.micro. No resources were added during inspection. The cost example below describes a different machine.
+
+The ED25519 host fingerprint matched the operator's EC2 console log. A pinned SSH session confirmed Ubuntu 26.04.1 LTS on x86_64, two vCPUs, completed cloud-init and a running system. The 10 GiB disk had 6.6 GiB free on the root filesystem. Only SSH listened on non-loopback TCP addresses. Docker, Nginx and Certbot were absent.
+
+| Capacity check | Measured | Release requirement |
+|---|---:|---:|
+| Available RAM before Docker | 601,916 then 620,340 KiB | 770,000 KiB for one API worker |
+| Total RAM | 930,396 KiB | 1,750,000 KiB minimum for two workers |
+| Swap | 0 | No swap assumed |
+
+The API and gateway limits alone total 448 MiB for one worker. Docker, other host processes and image builds also need memory. Keep the existing release checks. Do not count swap as RAM. No installation, secret transfer, certificate issuance, deployment or hosted load test occurred. Continue local experiments until a configuration passes preflight within the approved budget. Recheck capacity after Docker startup before any release. Skip the launch instructions for an existing host.
 
 ## 1 · Resolve eligibility first
 

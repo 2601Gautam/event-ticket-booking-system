@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 
-const {metadata, results}=JSON.parse(readFileSync(new URL('./phase6-original.json',import.meta.url)))
+const {metadata, results}=JSON.parse(readFileSync(new URL('./results/phase6/phase6-original.json',import.meta.url)))
 const groups=new Map()
 for(const row of results.filter(row=>row.path==='authenticated'&&['list','search','mixed'].includes(row.name))){
   if(row.name!=='mixed'&&row.count!==100) continue

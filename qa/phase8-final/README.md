@@ -9,7 +9,7 @@ The unchanged backend, including all security, repository, transaction and concu
 | [Production build and Playwright](browser.txt) | 14 passed, including the replay check and all six layout widths |
 | Backend type checking and frontend production build | Both passed |
 | [NGINX regression](../../benchmarks/scale8/edge-check.mjs) | Busy GET reached two peers before the change and one after it, preserving Retry-After |
-| [Inventory and failure injection](../../PHASE8-BENCHMARK.md) | No inventory discrepancies, overselling or extra receipts in the measured trials |
+| [Inventory and failure injection](../../docs/phases/8/PHASE8-BENCHMARK.md) | No inventory discrepancies, overselling or extra receipts in the measured trials |
 
 **132 passing tests** across Node, Vitest and Playwright. Cloud execution was explicitly excluded. The local-only endpoint consistency check accepted matched pooled and direct pairs with distinct Neon staging and production targets. No remote login, quota check against an account, migration or deployment was performed.
 

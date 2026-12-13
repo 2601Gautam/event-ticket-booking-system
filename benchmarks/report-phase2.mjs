@@ -1,4 +1,7 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+const output = new URL('./generated/', import.meta.url)
+mkdirSync(output, { recursive: true })
+const writeReport = (file, data) => writeFileSync(new URL(file, output), data)
 const raw = JSON.parse(readFileSync(process.argv[2], 'utf8'))
 const resources = JSON.parse(readFileSync(process.argv[2] + '.resources.json', 'utf8'))
 const { results, metadata, plans, databaseStats } = raw
@@ -95,7 +98,7 @@ lines.push('','## Interpretation','',
 '- Server plans and client-observed times measure different boundaries. The slow-query threshold includes client scheduling and transport. Independent runs can also produce a lower HTTP number for some operations. Invalid HTTP requests stop at validation, while direct invalid purchases reach an application transaction. Treat apparent reversals as observed measurements, rather than as evidence that adding HTTP makes successful database work faster. A dedicated serialization microbenchmark would be required to isolate JSON costs.',
 '- A native PostgreSQL smoke run exposed incomplete query instrumentation for already-open connections. The harness was corrected before the Docker baseline. The smoke run is excluded from the comparison. No application optimization was applied in this campaign. Pagination, locking, pool size, and indexes were held constant. Cloud measurements and contention optimization remain separate.',
 '')
-writeFileSync('PHASE2-PERFORMANCE.md',lines.join('\n'))
+writeReport('PHASE2-PERFORMANCE.md',lines.join('\n'))
 function chart(file,title,labels,series,maxValue,transform,axisText,ticks){
  const width=850,height=350,left=75,bottom=292,top=60
  const group=(width-left-30)/labels.length
@@ -108,7 +111,7 @@ function chart(file,title,labels,series,maxValue,transform,axisText,ticks){
  })
  const grid=ticks.filter(v=>transform(v)<=maxValue).map(v=>{const y=bottom-(bottom-top)*transform(v)/maxValue;return `<path d="M${left} ${y}H820" stroke="#d9e1eb"/><text x="${left-5}" y="${y+4}" text-anchor="end">${v}</text>`}).join('')
  const legend=series.map((r,k)=>`<text x="${left+k*180}" y="49" fill="${r.color}">${r.name}</text>`).join('')
- writeFileSync(file,`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" role="img" aria-label="${title}"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" font-size="13" fill="#172436"><text x="25" y="26" font-weight="bold" font-size="19">${title}</text>${legend}${grid}<path d="M${left} ${top}V${bottom}H820" fill="none" stroke="#607080"/><text x="9" y="55">${axisText}</text>${contents.join('')}<text x="425" y="338" text-anchor="middle">Exact values in the report tables and bar tooltips</text></g></svg>\n`)
+ writeReport(file,`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" role="img" aria-label="${title}"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" font-size="13" fill="#172436"><text x="25" y="26" font-weight="bold" font-size="19">${title}</text>${legend}${grid}<path d="M${left} ${top}V${bottom}H820" fill="none" stroke="#607080"/><text x="9" y="55">${axisText}</text>${contents.join('')}<text x="425" y="338" text-anchor="middle">Exact values in the report tables and bar tooltips</text></g></svg>\n`)
 }
 const series = ['memory','postgres'].map((path,i)=>({ name:path,color:['#285EB1','#C05327'][i],values:names.map(n=>agg(n,path,largest).mean) }))
 const logarithm = n=>Math.max(0,Math.log10(n*10000))

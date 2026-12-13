@@ -1,4 +1,5 @@
 import { minimumPasswordLength, newPasswordIssue } from './new-password.ts'
+import { notify, type AccountMail } from './account-mail.ts'
 import { randomUUID } from 'node:crypto'
 import { EngineError } from '../shared/engine-error.ts'
 
@@ -43,7 +44,12 @@ export class Authentication {
   private readonly passwords: Passwords
   private readonly tokens: AccessTokens
 
-  constructor(accounts: Accounts, passwords: Passwords, tokens: AccessTokens) {
+  private readonly mail?: AccountMail
+  private readonly clock: () => number
+
+  constructor(accounts: Accounts, passwords: Passwords, tokens: AccessTokens, mail?: AccountMail, clock = Date.now) {
+    this.mail = mail
+    this.clock = clock
     this.accounts = accounts
     this.passwords = passwords
     this.tokens = tokens
@@ -51,7 +57,9 @@ export class Authentication {
 
   async register(input: Credentials): Promise<Account> {
     requireNewPassword(input)
-    return this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
+    const account = await this.accounts.register(randomUUID(), input.email, await this.passwords.hash(input.password))
+    notify(this.mail, input.email, { kind: 'welcome' })
+    return account
   }
 
   async login(input: Credentials): Promise<Login> {
@@ -63,7 +71,9 @@ export class Authentication {
     if (!await this.passwords.verify(account.passwordHash, input.password)) {
       throw new EngineError('INVALID_CREDENTIALS', 'Invalid email or password')
     }
-    return this.tokens.issue(account.id)
+    const session = await this.tokens.issue(account.id)
+    notify(this.mail, input.email, { kind: 'login', at: this.clock() })
+    return session
   }
 
   async authenticate(token: string): Promise<Account> {

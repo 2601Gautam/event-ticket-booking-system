@@ -1,5 +1,5 @@
 import express from 'express'
-import { bookingEmail } from '../infrastructure/brevo.ts'
+import { accountEmail, bookingEmail } from '../infrastructure/brevo.ts'
 import { hostname } from 'node:os'
 import { isIP } from 'node:net'
 import { edgeRuntime } from './edge-runtime.ts'
@@ -28,6 +28,7 @@ try {
   const cache = readEventCacheConfig()
   const app = createAuthenticatedApi(pool, {
     ...config, secureSessionCookie: config.host === '0.0.0.0',
+    accountMail: accountEmail(process.env),
     sendReceipt: bookingEmail(process.env),
     authCounter: limits?.consume, reserveAccount: limits?.reserveAccount,
     catalogCache: cache && {

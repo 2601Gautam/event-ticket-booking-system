@@ -1,4 +1,5 @@
 import type { Pool } from 'pg'
+import type { AccountMail } from '../auth/account-mail.ts'
 import { Authentication } from '../auth/authentication.ts'
 import { accessTokens } from '../auth/access-tokens.ts'
 import { passwords } from '../auth/passwords.ts'
@@ -22,6 +23,7 @@ interface AuthenticatedOptions {
   authCounter?: AuthCounter
   authAttemptLimit?: number
   secureSessionCookie?: boolean
+  accountMail?: AccountMail
   sendReceipt?: (email: string, receipt: BookingReceipt) => Promise<void>
   catalogCache?: {
     cache: EventReadCache
@@ -31,7 +33,8 @@ interface AuthenticatedOptions {
 }
 
 export function createAuthenticatedApi(pool: Pool, options: AuthenticatedOptions) {
-  const authentication = new Authentication(postgresAccounts(pool), passwords, accessTokens(options.signingKey, options.clock))
+  const authentication = new Authentication(postgresAccounts(pool), passwords,
+    accessTokens(options.signingKey, options.clock), options.accountMail, options.clock)
   const store = new PostgresStore(pool)
   const events = new TransactionalEvents(store, options.clock)
   const caching = options.catalogCache

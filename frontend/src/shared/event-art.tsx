@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {useQuery} from '@tanstack/react-query'
 import {useApi} from '../app/session'
-import {Ticket} from 'lucide-react'
+import type {ReactNode} from 'react'
 
 export function imageLink(value: string) {
   if (!URL.canParse(value)) return false
@@ -9,17 +9,17 @@ export function imageLink(value: string) {
   return url.protocol==='https:' && !url.username && !url.password
 }
 
-export function EventArt({url,label='',preview=false,lazy=false}:{url?:string;label?:string;preview?:boolean;lazy?:boolean}){
+export function EventArt({url,fallback,preview=false,lazy=false}:{url?:string;fallback?:ReactNode;preview?:boolean;lazy?:boolean}){
   const [failed,setFailed]=useState(false)
   return <div className={preview?'event-art event-art-preview':'event-art'}>
     {url&&!failed
       ? <img src={url} alt={preview?'Event image preview':''} width="1280" height="720" decoding="async"
           loading={lazy?'lazy':'eager'} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>
-      : <div className="event-art-placeholder" aria-hidden={!preview}><Ticket strokeWidth={1} size={36} aria-hidden/>{preview?'Image preview unavailable':label}</div>}
+      : fallback ?? <div className="event-art-placeholder">Image preview unavailable</div>}
   </div>
 }
 
-export function UploadedEventArt({id,preview=false,label=''}:{id:string;preview?:boolean;label?:string}){
+export function UploadedEventArt({id,preview=false,fallback}:{id:string;preview?:boolean;fallback?:ReactNode}){
   const call=useApi()
   const query=useQuery({
     queryKey:['event-image',id],
@@ -34,5 +34,21 @@ export function UploadedEventArt({id,preview=false,label=''}:{id:string;preview?
     return ()=>URL.revokeObjectURL(url)
   },[query.data])
   if(preview&&query.isPending) return <p className="muted" role="status">Loading event image…</p>
-  return <EventArt key={src??id} url={src} preview={preview} label={label}/>
+  return <EventArt key={src??id} url={src} preview={preview} fallback={fallback}/>
+}
+
+type PosterEvent = {name:string; startsAt:string; imageUrl?:string; hasImageFile?:boolean}
+
+export function EventPoster({id,event,featured=false}:{id:string;event?:PosterEvent;featured?:boolean}) {
+  const day=event && new Date(event.startsAt)
+  const tone=Array.from(id).reduce((n,c)=>n+c.charCodeAt(0),0)%4
+  const fallback=<div className={'poster-print tone-'+tone} aria-hidden="true">
+    <span>{day?.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>
+    <strong>{event?.name ?? 'Live event'}</strong>
+  </div>
+  return <div className={featured?'event-poster featured-poster':'event-poster'}>
+    {event?.hasImageFile
+      ? <UploadedEventArt id={id} fallback={fallback}/>
+      : <EventArt key={event?.imageUrl} url={event?.imageUrl} fallback={fallback} lazy={!featured}/>}
+  </div>
 }

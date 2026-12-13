@@ -173,12 +173,12 @@
 }
 
 .account .account-input input[aria-invalid="true"] {
-  border-color: var(--color-warn);
+  border-color: var(--color-ink);
 }
 
 .account .account-input input[aria-invalid="true"]:focus-visible {
-  border-color: var(--color-warn);
-  box-shadow: 0 0 0 3px var(--color-warn-soft);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px var(--color-line);
 }
 
 .account-input:focus-within > svg {
@@ -228,11 +228,11 @@
 }
 
 .credential-feedback.valid {
-  color: var(--color-good);
+  color: var(--color-ink);
 }
 
 .credential-feedback.issue {
-  color: var(--color-warn);
+  color: var(--color-ink);
 }
 
 .password-meter {
@@ -250,7 +250,7 @@
 }
 
 .password-meter span.filled {
-  background: var(--color-good);
+  background: var(--color-ink);
 }
 
 .password-rules {
@@ -274,7 +274,7 @@
 }
 
 .password-rules .met {
-  color: var(--color-good);
+  color: var(--color-ink);
   font-weight: 500;
 }
 

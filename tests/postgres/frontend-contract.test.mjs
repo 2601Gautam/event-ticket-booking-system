@@ -43,6 +43,12 @@ test('frontend reads verified identity, event details and owner-scoped booking c
   await bearer(api.get(url+'/image')).expect(404)
   await bearer(api.post('/api/events/'+event.id+'/book')).send({tickets:1,expectedUnitPrice:1}).expect(409)
   const booking = (await bearer(api.post('/api/events/'+event.id+'/book')).send({tickets:1,expectedUnitPrice:event.price}).expect(201)).body.data
+  await sendImage(picture.toString('base64')).expect(200)
+  const historyEvent = async () => (await bearer(api.get('/api/bookings/me?include=event')).expect(200)).body.data[0].event
+  assert.equal((await historyEvent()).hasImageFile,true)
+  await sendImage(null).expect(200)
+  await bearer(api.put(url)).send({imageUrl:'https://example.test/poster.webp'}).expect(200)
+  assert.equal((await historyEvent()).imageUrl,'https://example.test/poster.webp')
   await bearer(api.post('/api/bookings/'+booking.id+'/cancel')).expect(200)
   await bearer(api.delete('/api/events/'+event.id)).expect(204)
   await bearer(api.get('/api/events/'+event.id)).expect(404)

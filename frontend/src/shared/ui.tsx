@@ -1,12 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { AlertTriangle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { message } from './api'
 
 export function ErrorNotice({ error }: { error: unknown }) {
   return (
     <p role="alert" className="notice error">
-      <AlertTriangle aria-hidden size={18} />
       <span>{message(error)}</span>
     </p>
   )

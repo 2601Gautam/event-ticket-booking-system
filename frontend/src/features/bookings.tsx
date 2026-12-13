@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query'
-import { Info } from 'lucide-react'
+import { EventPoster } from '../shared/event-art'
 import { useApi } from '../app/session'
 import { ambiguous, ApiError, type Booking, type Page } from '../shared/api'
 import { date, money } from '../shared/format'
@@ -60,7 +60,6 @@ export default function Bookings() {
       </div>
       {notice && (
         <p className="notice" role="status">
-          <Info size={17} aria-hidden />
           <span>{notice}</span>
         </p>
       )}
@@ -82,8 +81,9 @@ export default function Bookings() {
         </Empty>
       )}
       <ul className="ruled">
-        {rows.map((booking) => (
-          <li key={booking.id} className="booking-row">
+        {rows.map((booking,index) => (
+          <li key={booking.id} className={index===0?'booking-row featured-booking':'booking-row'}>
+            <EventPoster id={booking.eventId} event={booking.event} featured={index===0}/>
             <div>
               <h2>{booking.event?.name ?? 'Event ' + booking.eventId}</h2>
               <p className="booking-date">{booking.event && date(booking.event.startsAt)}</p>

@@ -1,7 +1,7 @@
 import { minimumPasswordLength, newPasswordIssue, passwordChecks, tooShort } from '../../../src/auth/new-password'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, Check, Eye, EyeOff, Info, LockKeyhole, Mail, Minus, Ticket } from 'lucide-react'
+import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Minus, Ticket } from 'lucide-react'
 import { api } from '../shared/api'
 import { safeReturn } from '../shared/format'
 import { ErrorNotice, Field } from '../shared/ui'
@@ -64,8 +64,6 @@ function Feedback({ id, issue, hint, success }: { id: string; issue?: string; hi
   const state = issue === undefined ? 'hint' : issue ? 'issue' : 'valid'
   return (
     <small id={id} className={'credential-feedback ' + state} aria-live="polite" aria-atomic="true">
-      {state === 'valid' && <Check size={15} strokeWidth={2.2} aria-hidden />}
-      {state === 'issue' && <AlertTriangle size={15} strokeWidth={2} aria-hidden />}
       <span>{issue === undefined ? hint : issue || success}</span>
     </small>
   )
@@ -173,13 +171,11 @@ export default function Auth({ register = false }: { register?: boolean }) {
           </p>
           {expired && !register && (
             <p role="status" className="notice">
-              <Info size={17} aria-hidden />
               <span>Your session expired. Sign in to continue.</span>
             </p>
           )}
           {location.state?.registered && (
             <p role="status" className="notice success">
-              <Check size={17} aria-hidden />
               <span>Account created. Sign in to continue.</span>
             </p>
           )}

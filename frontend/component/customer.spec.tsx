@@ -171,7 +171,7 @@ it.each(['events','bookings'])('shows a featured poster and smaller artwork in %
   const bookings=events.map(event=>({event,eventId:event.id,id:event.id,tickets:1,totalPrice:500,status:'cancelled',bookedAt:event.startsAt}))
   call.mockResolvedValue({data:page==='events'?events:bookings,page:{nextOffset:null}})
   const {container}=show(page==='events'?<Events/>:<Bookings/>)
-  await screen.findByText('Acoustic night')
+  await screen.findByRole(page==='events'?'link':'heading',{name:'Acoustic night'})
   const posters=container.querySelectorAll('.event-poster')
   expect(posters.length).toBe(3)
   expect(posters[0].classList.contains('featured-poster')).toBe(true)

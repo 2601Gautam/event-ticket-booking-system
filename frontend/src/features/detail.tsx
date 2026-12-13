@@ -5,7 +5,7 @@ import { ArrowLeft, CalendarDays, Check, MapPin } from 'lucide-react'
 import { useApi } from '../app/session'
 import { ambiguous, type Booking, type EventRecord } from '../shared/api'
 import { date, money, quantity } from '../shared/format'
-import { EventArt, UploadedEventArt } from '../shared/event-art'
+import { EventPoster } from '../shared/event-art'
 import { ErrorNotice, Field, Loading } from '../shared/ui'
 
 export default function Detail() {
@@ -90,11 +90,7 @@ export default function Detail() {
               {event.venue}
             </span>
           </div>
-          {event.hasImageFile ? (
-            <UploadedEventArt id={event.id} />
-          ) : (
-            event.imageUrl && <EventArt key={event.imageUrl} url={event.imageUrl} />
-          )}
+          <EventPoster id={event.id} event={event} featured/>
         </div>
         <section className="purchase" aria-label="Ticket booking">
           {booking ? (

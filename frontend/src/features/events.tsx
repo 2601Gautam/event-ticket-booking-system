@@ -5,21 +5,10 @@ import { ArrowUpRight, CalendarDays, MapPin, SlidersHorizontal } from 'lucide-re
 import { useApi } from '../app/session'
 import type { EventRecord, Page } from '../shared/api'
 import { date, money, searchQuery, type Filters } from '../shared/format'
-import { EventArt, UploadedEventArt } from '../shared/event-art'
+import { EventPoster } from '../shared/event-art'
 import { Empty, ErrorNotice, Field, Loading } from '../shared/ui'
 
 const keys = ['name', 'venue', 'category', 'from', 'to', 'minPrice', 'maxPrice'] as const
-
-function EventDate({ value }: { value: string }) {
-  const day = new Date(value)
-  return (
-    <time className="date-block" dateTime={value}>
-      <span>{day.toLocaleDateString(undefined, { month: 'short' })}</span>
-      <strong>{day.toLocaleDateString(undefined, { day: '2-digit' })}</strong>
-      <span>{day.toLocaleDateString(undefined, { weekday: 'long' })}</span>
-    </time>
-  )
-}
 
 function BookingLink({ event, primary = false }: { event: EventRecord; primary?: boolean }) {
   const cls = primary ? 'button primary' : 'button'
@@ -59,7 +48,7 @@ export default function Events() {
     getNextPageParam: (p) => p.page.nextOffset ?? undefined,
   })
   const entries = [...new Map(list.data?.pages.flatMap((p) => p.data).map((event) => [event.id, event]) ?? []).values()]
-  const lead = !filter && entries.length ? entries[0] : undefined
+  const lead = entries[0]
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = new FormData(e.currentTarget)
@@ -142,14 +131,8 @@ export default function Events() {
         </>
       )}
       {lead && (
-        <section className={lead.hasImageFile || lead.imageUrl ? 'lead' : 'lead lead-type'} aria-label="Next event">
-          {lead.hasImageFile ? (
-            <UploadedEventArt id={lead.id} label={lead.category} />
-          ) : lead.imageUrl ? (
-            <EventArt key={lead.imageUrl} url={lead.imageUrl} label={lead.category} />
-          ) : (
-            <EventDate value={lead.startsAt} />
-          )}
+        <section className="lead" aria-label={filter?'First result':'Next event'}>
+          <EventPoster id={lead.id} event={lead} featured/>
           <div className="lead-body">
             <div>
               <span className="tag accent">{lead.category}</span>
@@ -193,11 +176,7 @@ export default function Events() {
                 <li className="event-row" key={event.id}>
                   <time dateTime={event.startsAt}>{date(event.startsAt)}</time>
                   <div className="event-row-info">
-                    {event.hasImageFile ? (
-                      <UploadedEventArt id={event.id} />
-                    ) : (
-                      event.imageUrl && <EventArt key={event.imageUrl} url={event.imageUrl} lazy />
-                    )}
+                    <EventPoster id={event.id} event={event}/>
                     <div>
                       <Link className="row-title" to={'/events/' + event.id}>
                         {event.name}

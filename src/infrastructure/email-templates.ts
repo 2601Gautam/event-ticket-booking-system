@@ -27,8 +27,8 @@ function letter({ title, intro, note, event, code, details = [] }: Letter) {
   ].filter(line => line !== undefined).join('\n')
   const rows = details.map(([label, value]) => `
     <tr>
-      <td style="padding:13px 10px 13px 0;border-top:1px solid #d9d7ca;color:#535c54;vertical-align:top;font-size:14px">${escapeHtml(label)}</td>
-      <td style="padding:13px 0;border-top:1px solid #d9d7ca;text-align:right;font-weight:bold;overflow-wrap:anywhere;word-break:break-word">${escapeHtml(value)}</td>
+      <td style="white-space:nowrap;overflow-wrap:normal;padding:13px 12px 13px 0;border-top:1px solid #d9d7ca;color:#535c54;vertical-align:top;font-size:14px">${escapeHtml(label)}</td>
+      <td style="padding:13px 0;border-top:1px solid #d9d7ca;text-align:right;font-weight:bold;overflow-wrap:anywhere;word-break:break-word">${escapeHtml(value).replace(/ · (\d\d:\d\d UTC)$/, '<br><span style="white-space:nowrap">$1</span>')}</td>
     </tr>`).join('')
   const htmlContent = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title></head>
@@ -37,7 +37,7 @@ function letter({ title, intro, note, event, code, details = [] }: Letter) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;table-layout:fixed;text-align:left;background:#fffaf0;border-radius:14px">
   <tr><td style="padding:24px 6% 30px;background:#0c594d;color:#fffaf0;border-radius:14px 14px 0 0">
     <div style="font-size:18px;font-weight:bold;letter-spacing:-.4px"><span style="display:inline-block;background:#fffaf0;color:#0c594d;border-radius:7px;letter-spacing:-2px;padding:4px 9px 4px 7px;margin-right:8px">HL</span> House List</div>
-    <h1 style="margin:30px 0 0;font:normal 36px/1.13 Georgia,serif;letter-spacing:-.8px">${escapeHtml(title)}</h1>
+    <h1 style="margin:30px 0 0;font:normal 34px/1.13 Georgia,serif;letter-spacing:-.8px">${escapeHtml(title)}</h1>
   </td></tr>
   <tr><td style="padding:26px 6%;overflow-wrap:anywhere">
     <p style="margin:0">${escapeHtml(intro)}</p>

@@ -20,13 +20,15 @@ beforeEach(()=>{
   HTMLDialogElement.prototype.showModal=function(){this.open=true}
   HTMLDialogElement.prototype.close=function(){this.open=false}
 })
-afterEach(cleanup)
+afterEach(()=>{cleanup();localStorage.clear();document.documentElement.dataset.theme='dark'})
 describe('account form',()=>{
-  it.each([false,true])('provides a clear link to switch forms (%s)',register=>{
+  it.each([false,true])('provides a clear link to switch forms and a theme switch (%s)',register=>{
     show(<Auth register={register}/>)
     const link=screen.getByRole('link',{name:register?'Sign in':'Create an account'})
     expect(link.getAttribute('href')).toBe(register?'/login':'/register')
     expect(screen.getByRole('heading',{level:1}).textContent).toContain(register?'Create an account':'Sign in')
+    fireEvent.click(screen.getByRole('button',{name:'Switch to light mode'}))
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
   it('rejects invalid email and short passwords, and allows password inspection',()=>{
     show(<Auth register/>)
